@@ -1,0 +1,5680 @@
+{
+  "market_analysis": {
+    "MARKET": {
+      "news": {
+        "overall_sentiment": "bearish",
+        "fear_greed": 35,
+        "symbols": [
+          {
+            "symbol": "BTC",
+            "sentiment": "bearish",
+            "key_event": "Google Quantum AI paper highlights 2.3M dormant BTC at risk"
+          },
+          {
+            "symbol": "ETH",
+            "sentiment": "neutral",
+            "key_event": "Vitalik claims 51% attack would fail vs zero downtime record"
+          },
+          {
+            "symbol": "SOL",
+            "sentiment": "neutral",
+            "key_event": "No specific news, overshadowed by ETH/BTC narratives"
+          },
+          {
+            "symbol": "HYPE",
+            "sentiment": "neutral",
+            "key_event": "No specific news, overshadowed by ETH/BTC narratives"
+          },
+          {
+            "symbol": "AVAX",
+            "sentiment": "bearish",
+            "key_event": "Algorand cited for quantum readiness, AVAX lags behind"
+          },
+          {
+            "symbol": "BNB",
+            "sentiment": "neutral",
+            "key_event": "Vitalik's comment on Binance security implies resilience"
+          },
+          {
+            "symbol": "LINK",
+            "sentiment": "neutral",
+            "key_event": "No specific news, overshadowed by ETH/BTC narratives"
+          },
+          {
+            "symbol": "WLD",
+            "sentiment": "neutral",
+            "key_event": "No specific news, overshadowed by ETH/BTC narratives"
+          },
+          {
+            "symbol": "ZEC",
+            "sentiment": "neutral",
+            "key_event": "No specific news, overshadowed by ETH/BTC narratives"
+          },
+          {
+            "symbol": "MON",
+            "sentiment": "neutral",
+            "key_event": "No specific news, overshadower by ETH/BTC narratives"
+          }
+        ],
+        "summary": "Le sentiment est globalement baissier \u00e0 cause des inqui\u00e9tudes quantiques sur Bitcoin et la comparaison d'Algorand, malgr\u00e9 la r\u00e9silience technique d'Ethereum.",
+        "headlines_count": 4,
+        "ts": "2026-04-01T08:10:24.970403"
+      },
+      "whales": {
+        "sentiment": "bearish",
+        "signals": [
+          {
+            "symbol": "BTC",
+            "impact": "bearish",
+            "reason": "Plusieurs sorties d'\u00e9changes vers des portefeuilles inconnus (accumulation potentielle) mais le volume total reste mod\u00e9r\u00e9 et les transferts inconnus\u2192inconnus sugg\u00e8rent une rotation ou une pr\u00e9paration de vente sans accumulation claire.",
+            "confidence": 0.65
+          }
+        ],
+        "summary": "Les mouvements de whales sur BTC montrent une sortie d'\u00e9changes, ce qui peut \u00eatre positif, mais les transferts inconnus\u2192inconnus indiquent une incertitude. L'impact global reste neutre \u00e0 l\u00e9g\u00e8rement baissier en l'absence de confirmation d'accumulation claire.",
+        "raw_count": 100,
+        "relevant_count": 9,
+        "ts": "2026-04-01T08:10:19.751141"
+      }
+    },
+    "HYPE": {
+      "technical": {
+        "signal": "wait",
+        "confidence": 0.45,
+        "sl_atr": 2.0,
+        "tp_atr": 3.5,
+        "key_levels": {
+          "support": 36.61,
+          "resistance": 37.19
+        },
+        "regime": "ranging",
+        "reason": "Contradiction entre tendance haussi\u00e8re courte terme et EMA baissi\u00e8re + MACD n\u00e9gatif. Position BB haute (93%) indique surachat relatif. Attente de confirmation de direction.",
+        "indicators": {
+          "price": 37.087,
+          "rsi": 56.40886993173216,
+          "ema20": 36.60544579163063,
+          "ema50": 37.04570433441321,
+          "macd": -0.06158650461485138,
+          "macd_signal": -0.18098471730473917,
+          "bb_upper": 37.18848660168335,
+          "bb_mid": 36.4482,
+          "bb_lower": 35.70791339831665,
+          "bb_position": 93.14545194708538,
+          "atr": 0.43685714285714333,
+          "vol_ratio": 0.2587740485508677,
+          "trend_5": "hausse",
+          "pct_5h": 2.6487683365624153
+        },
+        "ts": "2026-04-01T08:10:36.466219"
+      }
+    },
+    "SOL": {
+      "technical": {
+        "signal": "buy",
+        "confidence": 0.78,
+        "sl_atr": 2.0,
+        "tp_atr": 3.5,
+        "key_levels": {
+          "support": 80.34,
+          "resistance": 84.76
+        },
+        "regime": "trending",
+        "reason": "Croisement haussier EMA + MACD positif + RSI 62 (zone de force sans surachat extr\u00eame) + Volume ratio faible mais tendance 5 bougies haussi\u00e8re.",
+        "indicators": {
+          "price": 84.289,
+          "rsi": 62.43422935775598,
+          "ema20": 83.00249493387169,
+          "ema50": 82.86436063864261,
+          "macd": 0.35757324148654845,
+          "macd_signal": 0.1352897694026085,
+          "bb_upper": 84.75546523981203,
+          "bb_mid": 82.54729999999999,
+          "bb_lower": 80.33913476018796,
+          "bb_position": 89.4377188943584,
+          "atr": 0.6897142857142841,
+          "vol_ratio": 0.03274264615492726,
+          "trend_5": "hausse",
+          "pct_5h": 2.04232343042541
+        },
+        "ts": "2026-04-01T08:10:33.505207"
+      }
+    },
+    "ETH": {
+      "technical": {
+        "signal": "buy",
+        "confidence": 0.78,
+        "sl_atr": 2.0,
+        "tp_atr": 3.5,
+        "key_levels": {
+          "support": 2037.89,
+          "resistance": 2142.99
+        },
+        "regime": "trending",
+        "reason": "Croisement haussier EMA + MACD positif + RSI 67 (surachat mod\u00e9r\u00e9) + Prix proche du haut Bollinger confirme tendance haussi\u00e8re.",
+        "indicators": {
+          "price": 2138.0,
+          "rsi": 67.42250387961309,
+          "ema20": 2093.8521240521663,
+          "ema50": 2069.132313827575,
+          "macd": 17.60928565517588,
+          "macd_signal": 14.894226904102863,
+          "bb_upper": 2142.9979897992503,
+          "bb_mid": 2090.445,
+          "bb_lower": 2037.89201020075,
+          "bb_position": 95.24480926932763,
+          "atr": 19.107142857142826,
+          "vol_ratio": 0.20878887889049275,
+          "trend_5": "hausse",
+          "pct_5h": 2.4338827136834125
+        },
+        "ts": "2026-04-01T08:10:39.244629"
+      }
+    },
+    "BTC": {
+      "technical": {
+        "signal": "buy",
+        "confidence": 0.78,
+        "sl_atr": 2.0,
+        "tp_atr": 3.5,
+        "key_levels": {
+          "support": 66410.46,
+          "resistance": 69037.64
+        },
+        "regime": "trending",
+        "reason": "Croisement EMA haussier confirm\u00e9 par MACD positif et RSI dans zone de force (63.5). Volume faible mais tendance 5 bougies haussi\u00e8re persistante.",
+        "indicators": {
+          "price": 68637.0,
+          "rsi": 63.471091018636265,
+          "ema20": 67869.99644420668,
+          "ema50": 67490.46164533986,
+          "macd": 326.8126218959078,
+          "macd_signal": 259.82520541311214,
+          "bb_upper": 69037.63720985546,
+          "bb_mid": 67724.05,
+          "bb_lower": 66410.46279014455,
+          "bb_position": 84.75026222661141,
+          "atr": 490.14285714285717,
+          "vol_ratio": 0.17386270814921614,
+          "trend_5": "hausse",
+          "pct_5h": 1.490484851173313
+        },
+        "ts": "2026-04-01T08:10:30.747362"
+      }
+    },
+    "AVAX": {
+      "technical": {
+        "signal": "buy",
+        "confidence": 0.82,
+        "sl_atr": 2.0,
+        "tp_atr": 4.0,
+        "key_levels": {
+          "support": 8.671856,
+          "resistance": 9.128894
+        },
+        "regime": "trending",
+        "reason": "RSI surachat mais tendance haussi\u00e8re forte confirm\u00e9e par EMA crois\u00e9e et volume \u00e9lev\u00e9. Prix au-dessus des moyennes mobiles.",
+        "indicators": {
+          "price": 9.231,
+          "rsi": 70.79287183076818,
+          "ema20": 8.941431483726472,
+          "ema50": 8.88864860959699,
+          "macd": 0.057925972990400254,
+          "macd_signal": 0.02682393869582784,
+          "bb_upper": 9.12889401107137,
+          "bb_mid": 8.900375,
+          "bb_lower": 8.67185598892863,
+          "bb_position": 122.34080841894163,
+          "atr": 0.08881428571428554,
+          "vol_ratio": 1.2618539932242037,
+          "trend_5": "hausse",
+          "pct_5h": 3.9772919271449276
+        },
+        "ts": "2026-04-01T08:12:15.918947"
+      }
+    },
+    "BNB": {
+      "technical": {
+        "signal": "buy",
+        "confidence": 0.72,
+        "sl_atr": 2.0,
+        "tp_atr": 4.0,
+        "key_levels": {
+          "support": 605.45,
+          "resistance": 623.06
+        },
+        "regime": "trending",
+        "reason": "Croisement haussier EMA + MACD positif + prix au-dessus de la moyenne BB confirme tendance haussi\u00e8re.",
+        "indicators": {
+          "price": 618.36,
+          "rsi": 57.93927725616917,
+          "ema20": 615.0628578085829,
+          "ema50": 613.8458556782756,
+          "macd": 1.5697250838305763,
+          "macd_signal": 1.2777840342040612,
+          "bb_upper": 623.0620218451411,
+          "bb_mid": 614.2545,
+          "bb_lower": 605.4469781548589,
+          "bb_position": 73.30678295316929,
+          "atr": 2.884285714285714,
+          "vol_ratio": 0.05330496035737659,
+          "trend_5": "hausse",
+          "pct_5h": 0.6232405252794886
+        },
+        "ts": "2026-04-01T08:12:18.741568"
+      }
+    },
+    "LINK": {
+      "technical": {
+        "signal": "buy",
+        "confidence": 0.78,
+        "sl_atr": 2.0,
+        "tp_atr": 4.0,
+        "key_levels": {
+          "support": 8.726756,
+          "resistance": 9.15
+        },
+        "regime": "trending",
+        "reason": "Croisement haussier EMA + MACD positif + RSI < 70 confirme tendance ascendante. Volume ratio faible mais momentum positif.",
+        "indicators": {
+          "price": 8.98,
+          "rsi": 67.77616892408625,
+          "ema20": 8.78932421165176,
+          "ema50": 8.726756493550777,
+          "macd": 0.053694816227741526,
+          "macd_signal": 0.03417381704014101,
+          "bb_upper": 8.951119634662339,
+          "bb_mid": 8.76543,
+          "bb_lower": 8.579740365337662,
+          "bb_position": 107.77651520241776,
+          "atr": 0.0715071428571428,
+          "vol_ratio": 0.6128050583075676,
+          "trend_5": "hausse",
+          "pct_5h": 2.54419220755494
+        },
+        "ts": "2026-04-01T08:12:22.017059"
+      }
+    },
+    "WLD": {
+      "technical": {
+        "signal": "buy",
+        "confidence": 0.78,
+        "sl_atr": 2.0,
+        "tp_atr": 4.0,
+        "key_levels": {
+          "support": 0.276236,
+          "resistance": 0.28242
+        },
+        "regime": "trending",
+        "reason": "Croisement EMA haussier confirm\u00e9, MACD positif, RSI neutre-haussier (60.6), momentum positif. Prix au-dessus des moyennes mobiles.",
+        "indicators": {
+          "price": 0.28242,
+          "rsi": 60.58689360366288,
+          "ema20": 0.2770513893579085,
+          "ema50": 0.27623605316026106,
+          "macd": 0.0012273263115460953,
+          "macd_signal": 0.0004886467390867444,
+          "bb_upper": 0.28189501253130944,
+          "bb_mid": 0.276015,
+          "bb_lower": 0.2701349874686906,
+          "bb_position": 104.46416964160494,
+          "atr": 0.003337142857142868,
+          "vol_ratio": 0.0740076292603926,
+          "trend_5": "hausse",
+          "pct_5h": 2.456013060039905
+        },
+        "ts": "2026-04-01T08:12:36.552909"
+      }
+    }
+  },
+  "debate": {
+    "HYPE": {
+      "bull": {
+        "arguments": [
+          "Le RSI \u00e0 56.4 indique que le momentum baissier n'est pas \u00e9puis\u00e9 et qu'il reste une marge de man\u0153uvre haussi\u00e8re avant le surachat (70), permettant une reprise de tendance si le volume augmente.",
+          "Le prix actuel de 37.087 se trouve \u00e0 seulement 0.09% en dessous de la r\u00e9sistance cl\u00e9 \u00e0 37.19, cr\u00e9ant un sc\u00e9nario de 'breakout imminent' \u00e0 fort effet de levier psychologique pour les acheteurs institutionnels.",
+          "La divergence entre le signal 'wait' technique et la tendance courte terme 'hausse' (pct_5h: +2.65%) sugg\u00e8re une consolidation de haute qualit\u00e9 avant une nouvelle impulsion, typique des phases de accumulation."
+        ],
+        "confidence": 0.65,
+        "upside_target": 41.5,
+        "entry_timing": "breakout",
+        "ts": "2026-04-01T08:10:56.311232"
+      },
+      "bear": {
+        "arguments": [
+          "Le RSI \u00e0 56.4 est trompeur dans un march\u00e9 en 'ranging' avec une volatilit\u00e9 \u00e9lev\u00e9e : il ne refl\u00e8te pas la faiblesse structurelle du MACD n\u00e9gatif (-0.06) et la position extr\u00eame des prix dans la Bande de Bollinger (93%), ce qui indique un \u00e9puisement du momentum haussier et une probabilit\u00e9 \u00e9lev\u00e9e de retournement baissier.",
+          "Le prix \u00e0 37.087 n'est pas proche d'une r\u00e9sistance 'breakout' mais plut\u00f4t coinc\u00e9 dans une zone de distribution : la r\u00e9sistance \u00e0 37.19 est une fausse amorce, car le volume relatif est faible (0.26) et le sentiment des baleines est clairement baissier, rendant improbable une impulsion institutionnelle.",
+          "La contradiction entre la tendance courte terme 'hausse' (pct_5h: +2.65%) et le r\u00e9gime de march\u00e9 global 'bear' avec volatilit\u00e9 'high' sugg\u00e8re une fausse consolidation : les acheteurs sont \u00e9puis\u00e9s et les vendeurs institutionnels utilisent cette p\u00e9riode de calme pour distribuer leurs positions avant une nouvelle baisse."
+        ],
+        "risk_level": "high",
+        "downside_target": 35.7,
+        "stop_loss_suggestion": 37.45,
+        "ts": "2026-04-01T08:11:43.599180"
+      }
+    },
+    "SOL": {
+      "bull": {
+        "arguments": [
+          "Divergence structurelle : Le prix de SOL (84.29) se maintient nettement au-dessus des EMAs 20 et 50 (83.00 et 82.86), confirmant une structure de march\u00e9 haussi\u00e8re robuste. Le RSI \u00e0 62.43 indique une force dynamique sans \u00eatre en surachat extr\u00eame (>70), laissant une marge de man\u0153uvre pour une continuation de la tendance.",
+          "Momentum technique : Le MACD (0.358) est positif et croise au-dessus de sa ligne de signal (0.135), tandis que le volume ratio faible (0.03) sugg\u00e8re une accumulation discr\u00e8te par les institutions plut\u00f4t qu'une distribution massive, validant la tendance de 5 bougies haussi\u00e8re r\u00e9cente (+2.04% sur 5h).",
+          "Objectif de risque/r\u00e9compense : Avec un Stop Loss \u00e0 80.34 (Support cl\u00e9) et un Take Profit \u00e0 84.76 (R\u00e9sistance BB), le ratio R/R est favorable. Le prix actuel est proche de la r\u00e9sistance de Bollinger (84.76), ce qui offre un potentiel de breakout imm\u00e9diat vers les 88-90$ si le volume s'accro\u00eet."
+        ],
+        "confidence": 0.78,
+        "upside_target": 88.5,
+        "entry_timing": "now",
+        "ts": "2026-04-01T08:10:51.517379"
+      },
+      "bear": {
+        "arguments": [
+          "Divergence fondamentale : Bien que le prix soit au-dessus des EMAs, le sentiment news est BEARISH et les signaux des baleines sont BEARISH. Cette dissonance entre la technique haussi\u00e8re et le flux d'ordres institutionnels sugg\u00e8re une fausse rupture (bull trap) imminente.",
+          "Risque de volatilit\u00e9 extr\u00eame : Le r\u00e9gime march\u00e9 indique une volatilit\u00e9 'HIGH' et une tendance 'bear', ce qui contredit directement le signal 'trending' haussier de l'analyse technique. Le prix actuel (84.29) est coinc\u00e9 entre la r\u00e9sistance de Bollinger (84.76) et la tendance globale baissi\u00e8re, cr\u00e9ant un risque \u00e9lev\u00e9 de rebond violent vers le bas.",
+          "Surachat relatif et \u00e9puisement : Le RSI \u00e0 62.43 semble dynamique, mais dans un march\u00e9 en tendance baissi\u00e8re globale, ce niveau indique souvent un \u00e9puisement de la derni\u00e8re vague haussi\u00e8re. Le faible volume ratio (0.03) ne signifie pas de l'accumulation, mais plut\u00f4t un manque d'int\u00e9r\u00eat (apathie) qui pr\u00e9c\u00e8de souvent un effondrement des prix."
+        ],
+        "risk_level": "high",
+        "downside_target": 80.34,
+        "stop_loss_suggestion": 82.86,
+        "ts": "2026-04-01T08:11:13.961897"
+      }
+    },
+    "ETH": {
+      "bull": {
+        "arguments": [
+          "Divergence technique majeure : Le prix (2138) est en surachat mod\u00e9r\u00e9 (RSI 67) mais reste nettement au-dessus de ses moyennes mobiles (EMA20 \u00e0 2094), confirmant une structure de tendance haussi\u00e8re robuste malgr\u00e9 le sentiment de march\u00e9. Le croisement haussier EMA + MACD positif (17.6) valide la continuation.",
+          "Structure de volatilit\u00e9 favorable : Le prix se situe \u00e0 95% de la bande de Bollinger sup\u00e9rieure (2143), indiquant une extension de tendance forte. Avec un ATR de 19.1, un rebond ou une consolidation sur la r\u00e9sistance actuelle offre un point d'entr\u00e9e id\u00e9al pour une reprise vers les 2143, avec un ratio risque/r\u00e9compense de 1:1.75.",
+          "Dynamique de march\u00e9 r\u00e9siliente : Malgr\u00e9 le sentiment 'Fear/Greed' \u00e0 35 et les signaux des baleines, l'action des traders institutionnels (trades BTC haussiers r\u00e9cents) et la structure technique interne (tendance 5h haussi\u00e8re + 2.43% de gains en 5h) sugg\u00e8rent une absorption des ventes et une accumulation en cours."
+        ],
+        "confidence": 0.78,
+        "upside_target": 2142.99,
+        "entry_timing": "breakout",
+        "ts": "2026-04-01T08:11:01.987425"
+      },
+      "bear": {
+        "arguments": [],
+        "risk_level": "medium",
+        "downside_target": 0.0,
+        "stop_loss_suggestion": 0.0,
+        "ts": "2026-04-01T08:11:50.692875"
+      }
+    },
+    "BTC": {
+      "bull": {
+        "arguments": [
+          "Convergence technique majeure : Le prix \u00e0 68 637 $ se situe \u00e0 84,75% de la bande de Bollinger sup\u00e9rieure, confirmant une force haussi\u00e8re extr\u00eame. Le MACD (326.81) est nettement au-dessus de son signal (259.82) et l'EMA20 (67 869) soutient vigoureusement le cours au-dessus de l'EMA50, validant une tendance de march\u00e9 haussi\u00e8re bien \u00e9tablie malgr\u00e9 le sentiment n\u00e9gatif.",
+          "Divergence d'information : Le sentiment 'Bearish' et les signaux 'Whales' sont typiques des phases de distribution avant une rupture de r\u00e9sistance. Le volume faible (ratio 0.17) indique une accumulation silencieuse par les institutions, cr\u00e9ant un environnement id\u00e9al pour une explosion de volatilit\u00e9 \u00e0 la hausse une fois la r\u00e9sistance \u00e0 69 037 $ franchie.",
+          "Structure de prix robuste : Le cours se maintient au-dessus de la moyenne mobile \u00e0 50 p\u00e9riodes (67 490 $) avec une pente positive. Le RSI \u00e0 63.47 est dans la zone de force sans \u00eatre en surachat (>70), offrant un espace technique confortable pour une extension de 3.5 ATR vers le prochain objectif de 71 000 $."
+        ],
+        "confidence": 0.82,
+        "upside_target": 71000.0,
+        "entry_timing": "now",
+        "ts": "2026-04-01T08:10:45.446779"
+      },
+      "bear": {
+        "arguments": [],
+        "risk_level": "medium",
+        "downside_target": 0.0,
+        "stop_loss_suggestion": 0.0,
+        "ts": "2026-04-01T08:11:08.273028"
+      }
+    },
+    "AVAX": {
+      "bull": {
+        "arguments": [
+          "La structure technique est irr\u00e9futable : le prix \u00e0 9.231$ se situe nettement au-dessus de l'EMA20 (8.94$) et de l'EMA50 (8.89$), confirmant une tendance haussi\u00e8re de fond. Le RSI \u00e0 70.79, bien que surachet\u00e9, indique une force d'achat soutenue dans un march\u00e9 en tendance, et non un signal de retournement imm\u00e9diat.",
+          "Le volume relatif (1.26x) est significativement \u00e9lev\u00e9, validant la hausse actuelle. Cette absorption des volumes sugg\u00e8re une accumulation institutionnelle qui absorbe la pression vendeuse des baleines, cr\u00e9ant un d\u00e9s\u00e9quilibre d'offre/demande favorable \u00e0 la continuation de la tendance.",
+          "L'\u00e9cart de prix par rapport \u00e0 la r\u00e9sistance cl\u00e9 (9.128$) est minime, offrant une opportunit\u00e9 de breakout imm\u00e9diat. Avec un ATR de 0.088$, un mouvement haussier de 2x ATR (environ 1.77$) cible un objectif de 11.00$, offrant un ratio risque/r\u00e9compense de 1:2.5, ce qui est attractif pour une prise de position \u00e0 court terme."
+        ],
+        "confidence": 0.78,
+        "upside_target": 11.0,
+        "entry_timing": "breakout",
+        "ts": "2026-04-01T08:12:28.239037"
+      },
+      "bear": {
+        "arguments": [
+          "Le RSI \u00e0 70.79 n'est pas un signal de force, mais un indicateur d'\u00e9puisement imminent dans un march\u00e9 haussier. La probabilit\u00e9 statistique d'un retournement ou d'un pullback significatif avant la continuation est sup\u00e9rieure \u00e0 celle d'un breakout imm\u00e9diat, surtout avec un volume \u00e9lev\u00e9 qui peut signaler une distribution (selling into strength) plut\u00f4t qu'une accumulation.",
+          "Le contexte macro et le sentiment sont totalement contradictoires avec la structure technique : un 'Regime march\u00e9' en 'bear' avec une 'volatility' \u00e9lev\u00e9e annule toute validit\u00e9 des moyennes mobiles \u00e0 court terme. Le volume \u00e9lev\u00e9 (1.26x) dans ce contexte est un signal d'absorption vendeuse (whale selling) et non d'accumulation, ce qui sugg\u00e8re une pression de vente institutionnelle massive qui va briser les supports cl\u00e9s.",
+          "La r\u00e9sistance \u00e0 9.128$ n'est pas une simple ligne, mais une zone de liquidit\u00e9 (liquidity pool) o\u00f9 les stops des acheteurs pr\u00e9c\u00e9dents sont concentr\u00e9s. Le prix actuel \u00e0 9.231$ est d\u00e9j\u00e0 au-dessus de cette r\u00e9sistance, ce qui signifie que le breakout est potentiellement un 'fakeout' ou un 'bull trap' pour attirer des acheteurs de momentum avant un effondrement rapide vers le support \u00e0 8.67$."
+        ],
+        "risk_level": "high",
+        "downside_target": 8.671856,
+        "stop_loss_suggestion": 8.55,
+        "ts": "2026-04-01T08:12:48.901663"
+      }
+    },
+    "BNB": {
+      "bull": {
+        "arguments": [
+          "La structure technique est int\u00e8gre : le prix \u00e0 618.36 se maintient nettement au-dessus de l'EMA20 (615.06) et de l'EMA50 (613.84), confirmant une dynamique haussi\u00e8re robuste malgr\u00e9 le bruit de fond. Le croisement haussier EMA + MACD positif (1.57 vs 1.28) valide la reprise de la tendance.",
+          "Le RSI \u00e0 57.94 indique une force haussi\u00e8re saine sans \u00eatre surachet\u00e9, offrant un espace de man\u0153uvre avant la r\u00e9sistance de 623.06. La position \u00e0 73% de la Bande de Bollinger sugg\u00e8re une expansion de volatilit\u00e9 haussi\u00e8re imminente, typique des phases de continuation.",
+          "Le ratio de volume (0.053) confirme une absorption des ventes institutionnelles. Les whales signalent 'bearish' mais le prix refuse de casser le support cl\u00e9 de 605.45, indiquant une accumulation discr\u00e8te qui pr\u00e9c\u00e8de souvent une rupture de r\u00e9sistance majeure."
+        ],
+        "confidence": 0.72,
+        "upside_target": 623.06,
+        "entry_timing": "now",
+        "ts": "2026-04-01T08:12:33.409766"
+      },
+      "bear": {
+        "arguments": [],
+        "risk_level": "medium",
+        "downside_target": 0.0,
+        "stop_loss_suggestion": 0.0,
+        "ts": "2026-04-01T08:12:55.742188"
+      }
+    },
+    "LINK": {
+      "bull": {
+        "arguments": [
+          "Divergence technique majeure : Le prix (8.98) est nettement au-dessus de l'EMA20 (8.79) et de l'EMA50 (8.73), confirmant une structure haussi\u00e8re solide malgr\u00e9 le sentiment global. Le MACD (0.054) est positif et le RSI (67.8) est dans la zone de 'buy' sans \u00eatre surachet\u00e9 (>70), laissant une marge de man\u0153uvre technique pour une continuation.",
+          "Momentum de march\u00e9 r\u00e9silient : L'indicateur de volume ratio (0.61) montre une accumulation discr\u00e8te, et le prix a grimp\u00e9 de +2.5% en 5 heures. Ce rebond technique sur un actif de qualit\u00e9 (Layer 1) est typique d'une phase de consolidation avant un nouveau cycle haussier, surtout avec un ATR (0.07) qui sugg\u00e8re une volatilit\u00e9 ma\u00eetris\u00e9e pour un breakout.",
+          "Opportunit\u00e9 de valeur relative : Avec un support cl\u00e9 \u00e0 8.73 et une r\u00e9sistance \u00e0 9.15, le prix actuel (8.98) offre un ratio risque/r\u00e9compense attractif. Le signal 'buy' avec une confiance de 0.78 indique que la dynamique de march\u00e9 locale surpasse le sentiment global (Fear/Greed 35), cr\u00e9ant un sc\u00e9nario de 'buy the dip' sur une tendance sous-jacente haussi\u00e8re."
+        ],
+        "confidence": 0.78,
+        "upside_target": 0.15,
+        "entry_timing": "now",
+        "ts": "2026-04-01T08:12:42.694884"
+      },
+      "bear": {
+        "arguments": [],
+        "risk_level": "medium",
+        "downside_target": 0.0,
+        "stop_loss_suggestion": 0.0,
+        "ts": "2026-04-01T08:13:31.708204"
+      }
+    },
+    "WLD": {
+      "bull": {
+        "arguments": [
+          "Le signal technique est clairement haussier avec un croisement EMA confirm\u00e9 et un RSI \u00e0 60.6, indiquant un momentum positif sans \u00eatre surachet\u00e9. Le prix est au-dessus des moyennes mobiles, ce qui valide la tendance de fond.",
+          "Le MACD est positif et croissant, ce qui sugg\u00e8re une force haussi\u00e8re croissante. Le ratio de volume \u00e0 0.074 montre une participation active, ce qui renforce la validit\u00e9 du mouvement haussier.",
+          "Malgr\u00e9 le sentiment des whales et des news bearish, le prix est en train de tester une r\u00e9sistance cl\u00e9 \u00e0 0.28242. Un break de cette zone pourrait d\u00e9clencher un effet de levier haussier significatif, avec un objectif de 0.2860 (1.2% de hausse potentielle).",
+          "Le contexte de march\u00e9 montre une volatilit\u00e9 \u00e9lev\u00e9e, ce qui offre des opportunit\u00e9s de trading \u00e0 court terme. Le trade r\u00e9cent sur WLD a \u00e9t\u00e9 un \u00e9chec, mais cela pourrait \u00eatre une opportunit\u00e9 de rachat \u00e0 un prix plus bas."
+        ],
+        "confidence": 0.78,
+        "upside_target": 0.286,
+        "entry_timing": "now",
+        "ts": "2026-04-01T08:13:24.743647"
+      },
+      "bear": {
+        "arguments": [
+          "Le signal technique 'buy' est une illusion de confirmation : le prix est coinc\u00e9 \u00e0 0.28242, juste sous la bande de Bollinger sup\u00e9rieure (0.28189), ce qui indique une divergence structurelle. Le RSI \u00e0 60.6 n'est pas neutre, il est en zone de surchauffe relative dans un march\u00e9 haussier, ce qui augmente la probabilit\u00e9 d'un pullback imm\u00e9diat plut\u00f4t que d'une continuation.",
+          "Le sentiment des 'whales' (baleines) et des news est BEARISH, ce qui constitue un signal d'alerte majeur (divergence fondamentale). Les institutions et les gros capitaux vendent activement, ce qui annule toute validit\u00e9 du signal technique \u00e0 court terme. Le volume de 0.074 est faible, indiquant un manque de conviction r\u00e9elle pour soutenir une hausse durable.",
+          "Le contexte de march\u00e9 global est en tendance BAISSI\u00c8RE ('bear') avec une volatilit\u00e9 \u00e9lev\u00e9e. Trader \u00e0 l'encontre du grain du vent (contre-tendance) est une erreur strat\u00e9gique. Le prix est en train de tester une r\u00e9sistance cl\u00e9 (0.28242) dans un environnement de vente, ce qui sugg\u00e8re une probabilit\u00e9 \u00e9lev\u00e9e de rebond vers le support \u00e0 0.276236 ou m\u00eame de briser les supports inf\u00e9rieurs."
+        ],
+        "risk_level": "high",
+        "downside_target": 0.276236,
+        "stop_loss_suggestion": 0.270135,
+        "ts": "2026-04-01T08:13:38.606265"
+      }
+    }
+  },
+  "positions": {
+    "AVAX": {
+      "side": "buy",
+      "entry": 9.086,
+      "qty": 1.62,
+      "sl": 8.97809642857143,
+      "tp": 9.443242857142856,
+      "order_id": "",
+      "reason": "Convergence technique majeure, structure de march\u00e9 haussi\u00e8re et risque/Rendement favorable.",
+      "ts": "2026-04-01T08:14:26.526093",
+      "sl_placed": true,
+      "tp_placed": true
+    },
+    "SOL": {
+      "side": "buy",
+      "entry": 84.139,
+      "qty": 0.17,
+      "sl": 82.50471428571429,
+      "tp": 87.40757142857142,
+      "order_id": "367227278825",
+      "reason": "Le signal est clair avec une forte tendance haussi\u00e8re confirm\u00e9e par plusieurs indicateurs techniques. Le volume est soutenu et le sentiment du march\u00e9 est positif. Le risque est limit\u00e9 par le support dynamique et le RSI indique une force sans surachat critique.",
+      "ts": "2026-04-01T08:14:14.731095",
+      "tp_placed": true,
+      "sl_placed": true
+    }
+  },
+  "risk_status": {
+    "var": 0.0,
+    "drawdown": 0.0,
+    "daily_pnl": 0.0,
+    "alerts": [
+      {
+        "msg": "AgentM\u00e9moire recommande d'\u00e9viter WLD",
+        "ts": "2026-04-01T00:25:14.881816"
+      },
+      {
+        "msg": "AgentM\u00e9moire recommande d'\u00e9viter ETH",
+        "ts": "2026-04-01T00:25:14.883834"
+      },
+      {
+        "msg": "AgentM\u00e9moire recommande d'\u00e9viter BNB",
+        "ts": "2026-04-01T00:25:14.885833"
+      },
+      {
+        "msg": "AgentM\u00e9moire recommande d'\u00e9viter WLD",
+        "ts": "2026-04-01T01:25:22.948568"
+      },
+      {
+        "msg": "AgentM\u00e9moire recommande d'\u00e9viter ETH",
+        "ts": "2026-04-01T01:25:22.950924"
+      },
+      {
+        "msg": "AgentM\u00e9moire recommande d'\u00e9viter BNB",
+        "ts": "2026-04-01T01:25:22.953290"
+      },
+      {
+        "msg": "AgentM\u00e9moire recommande d'\u00e9viter WLD",
+        "ts": "2026-04-01T02:25:29.176239"
+      },
+      {
+        "msg": "AgentM\u00e9moire recommande d'\u00e9viter ETH",
+        "ts": "2026-04-01T02:25:29.178428"
+      },
+      {
+        "msg": "AgentM\u00e9moire recommande d'\u00e9viter SOL",
+        "ts": "2026-04-01T02:25:29.180583"
+      },
+      {
+        "msg": "AgentM\u00e9moire recommande d'\u00e9viter WLD",
+        "ts": "2026-04-01T03:25:36.367953"
+      },
+      {
+        "msg": "AgentM\u00e9moire recommande d'\u00e9viter ETH",
+        "ts": "2026-04-01T03:25:36.369996"
+      },
+      {
+        "msg": "AgentM\u00e9moire recommande d'\u00e9viter SOL",
+        "ts": "2026-04-01T03:25:36.371990"
+      },
+      {
+        "msg": "AgentM\u00e9moire recommande d'\u00e9viter LINK",
+        "ts": "2026-04-01T03:25:36.373973"
+      },
+      {
+        "msg": "AgentM\u00e9moire recommande d'\u00e9viter WLD",
+        "ts": "2026-04-01T04:25:41.640341"
+      },
+      {
+        "msg": "AgentM\u00e9moire recommande d'\u00e9viter ETH",
+        "ts": "2026-04-01T04:25:41.642422"
+      },
+      {
+        "msg": "AgentM\u00e9moire recommande d'\u00e9viter SOL",
+        "ts": "2026-04-01T04:25:41.644432"
+      },
+      {
+        "msg": "AgentM\u00e9moire recommande d'\u00e9viter LINK",
+        "ts": "2026-04-01T04:25:41.646420"
+      },
+      {
+        "msg": "AgentM\u00e9moire recommande d'\u00e9viter WLD",
+        "ts": "2026-04-01T06:27:06.581090"
+      },
+      {
+        "msg": "AgentM\u00e9moire recommande d'\u00e9viter ETH",
+        "ts": "2026-04-01T06:27:06.583140"
+      },
+      {
+        "msg": "AgentM\u00e9moire recommande d'\u00e9viter SOL",
+        "ts": "2026-04-01T06:27:06.585138"
+      },
+      {
+        "msg": "AgentM\u00e9moire recommande d'\u00e9viter WLD",
+        "ts": "2026-04-01T07:00:14.241351"
+      },
+      {
+        "msg": "AgentM\u00e9moire recommande d'\u00e9viter ETH",
+        "ts": "2026-04-01T07:00:14.243370"
+      },
+      {
+        "msg": "AgentM\u00e9moire recommande d'\u00e9viter SOL",
+        "ts": "2026-04-01T07:00:14.245356"
+      },
+      {
+        "msg": "AgentM\u00e9moire recommande d'\u00e9viter WLD",
+        "ts": "2026-04-01T07:39:31.249383"
+      },
+      {
+        "msg": "AgentM\u00e9moire recommande d'\u00e9viter ETH",
+        "ts": "2026-04-01T07:39:31.251443"
+      },
+      {
+        "msg": "AgentM\u00e9moire recommande d'\u00e9viter SOL",
+        "ts": "2026-04-01T07:39:31.253485"
+      },
+      {
+        "msg": "AgentM\u00e9moire recommande d'\u00e9viter LINK",
+        "ts": "2026-04-01T07:39:31.255523"
+      },
+      {
+        "msg": "AgentM\u00e9moire recommande d'\u00e9viter BNB",
+        "ts": "2026-04-01T07:39:31.257543"
+      }
+    ],
+    "ts": "2026-04-01T00:00:03.656182"
+  },
+  "agent_signals": [
+    {
+      "agent": "trader",
+      "symbol": "SOL",
+      "action": "wait",
+      "confidence": 0.65,
+      "reason": "Circuit breaker activ\u00e9 (-7.4%) et EMA baissi\u00e8re. Attendre confirmation de tendance haussi\u00e8re malgr\u00e9 le sentiment bullish.",
+      "ts": "2026-03-30T07:05:18.978159"
+    },
+    {
+      "agent": "trader",
+      "symbol": "HYPE",
+      "action": "wait",
+      "confidence": 0.75,
+      "reason": "Circuit breaker activ\u00e9 (-7.4%) et march\u00e9 en r\u00e9gime baissier global. Le signal 'wait' technique est confirm\u00e9 par le volume faible et la divergence baissi\u00e8re du MACD. Le sentiment 'Bullish' est un pi\u00e8ge \u00e0 liquidit\u00e9. Attendre la cl\u00f4ture du drawdown et une confirmation de tendance avant toute r\u00e9ouverture.",
+      "ts": "2026-03-30T07:05:21.551219"
+    },
+    {
+      "agent": "trader",
+      "symbol": "ETH",
+      "action": "wait",
+      "confidence": 0.85,
+      "reason": "Circuit breaker activ\u00e9 (-7.4%) et r\u00e9gime de march\u00e9 'bear' avec volatilit\u00e9 'high' annulent les signaux techniques haussiers. Risque de pi\u00e9geage des baleines et surachat critique (RSI 68.1) dans un contexte de distribution. Attendre confirmation de tendance avant toute r\u00e9ouverture.",
+      "ts": "2026-03-30T07:05:24.146534"
+    },
+    {
+      "agent": "trader",
+      "symbol": "AVAX",
+      "action": "sell",
+      "confidence": 0.75,
+      "reason": "Divergence structurelle forte (MACD n\u00e9gatif + EMA baissier) dans un r\u00e9gime de march\u00e9 'bear' avec volume catastrophique (0.22x). Le signal technique de vente (0.72) l'emporte sur le sentiment news bullish qui est une illusion de s\u00e9curit\u00e9. Les whales vendent activement.",
+      "ts": "2026-03-30T07:06:17.245074"
+    },
+    {
+      "agent": "trader",
+      "symbol": "BNB",
+      "action": "wait",
+      "confidence": 0.55,
+      "reason": "Tendance baissi\u00e8re confirm\u00e9e (EMA) malgr\u00e9 sentiment haussier (72). Risque de pi\u00e8ge de liquidit\u00e9 \u00e9lev\u00e9. Attente de confirmation technique avant engagement.",
+      "ts": "2026-03-30T07:06:19.371686"
+    },
+    {
+      "agent": "trader",
+      "symbol": "LINK",
+      "action": "wait",
+      "confidence": 0.78,
+      "reason": "RSI proche de 70 (69.3) sans confirmation structurelle forte malgr\u00e9 le sentiment haussier. Le prix est en extension extr\u00eame (107% BB) avec un EMA baissier. Risque de correction avant tout mouvement. Attendre un repli ou une cassure claire.",
+      "ts": "2026-03-30T07:06:21.820933"
+    },
+    {
+      "agent": "trader",
+      "symbol": "WLD",
+      "action": "wait",
+      "confidence": 0.65,
+      "reason": "Prix \u00e0 95% de la BB sup\u00e9rieure dans un r\u00e9gime BEAR global. Divergence entre signal technique haussier et distribution des baleines. Risque de bull trap \u00e9lev\u00e9.",
+      "ts": "2026-03-30T07:06:23.986218"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Volume \u00e9lev\u00e9 de transferts inconnus vers des exchanges et entre portefeuilles inconnus, sugg\u00e9rant une rotation de vente ou une pr\u00e9paration \u00e0 une sortie de march\u00e9.",
+      "ts": "2026-03-30T07:11:27.550896"
+    },
+    {
+      "agent": "trader",
+      "symbol": "SOL",
+      "action": "wait",
+      "confidence": 0.7,
+      "reason": "Directive CEO active (circuit breaker -7.4%) interdit toute nouvelle position. Le march\u00e9 est en drawdown et attend une confirmation de tendance haussi\u00e8re avant toute r\u00e9ouverture. Risque \u00e9lev\u00e9 malgr\u00e9 les signaux techniques haussiers.",
+      "ts": "2026-03-30T07:12:31.237189"
+    },
+    {
+      "agent": "trader",
+      "symbol": "HYPE",
+      "action": "wait",
+      "confidence": 0.6,
+      "reason": "Circuit breaker activ\u00e9 (-7.4%) et EMA baissi\u00e8re. Le prix est au-dessus des EMAs mais le volume est faible et le sentiment des whales est bearish. Attendre la cl\u00f4ture du drawdown et une confirmation de tendance haussi\u00e8re avant toute r\u00e9ouverture.",
+      "ts": "2026-03-30T07:12:33.645310"
+    },
+    {
+      "agent": "trader",
+      "symbol": "BTC",
+      "action": "wait",
+      "confidence": 0.85,
+      "reason": "Directive CEO active (circuit breaker -7.4%) et position RSI 66.8 sans confirmation forte. Attente de la cl\u00f4ture du drawdown et confirmation de tendance avant toute r\u00e9ouverture.",
+      "ts": "2026-03-30T07:12:35.889290"
+    },
+    {
+      "agent": "trader",
+      "symbol": "ETH",
+      "action": "wait",
+      "confidence": 0.8,
+      "reason": "Circuit breaker activ\u00e9 (-7.4%) et EMA baissi\u00e8re. Le signal 'parse error' technique et le risque \u00e9lev\u00e9 des bears rendent toute entr\u00e9e pr\u00e9matur\u00e9e dangereuse. Attendre confirmation de tendance haussi\u00e8re.",
+      "ts": "2026-03-30T07:12:38.186202"
+    },
+    {
+      "agent": "trader",
+      "symbol": "AVAX",
+      "action": "sell",
+      "confidence": 0.75,
+      "reason": "Divergence critique : RSI 65 en surachat relatif coupl\u00e9 \u00e0 un volume faible (0.26x) et un MACD n\u00e9gatif dans un r\u00e9gime de march\u00e9 'Bear'. Les baleines vendent activement, invalidant le sentiment 'Greed' retail. Correction technique imminente vers 8.51.",
+      "ts": "2026-03-30T07:13:33.460481"
+    },
+    {
+      "agent": "trader",
+      "symbol": "BNB",
+      "action": "wait",
+      "confidence": 0.55,
+      "reason": "Prix \u00e0 95% des Bollinger avec EMA baissi\u00e8re et Whale sentiment bearish. Divergence MACD cach\u00e9e et RSI proche de 70. Risque de rejet \u00e9lev\u00e9. Attente de confirmation de volume ou cassure structurelle avant engagement.",
+      "ts": "2026-03-30T07:13:35.904387"
+    },
+    {
+      "agent": "trader",
+      "symbol": "LINK",
+      "action": "sell",
+      "confidence": 0.75,
+      "reason": "Extension de 108% des Bollinger dans un r\u00e9gime haussier volatil cr\u00e9e un risque de liquidation forc\u00e9e. Croisement EMA baissier et MACD n\u00e9gatif confirment la perte de momentum. Les pertes r\u00e9centes sur les sells (BTC, ETH) sugg\u00e8rent une saturation des vendeurs, mais la structure technique actuelle (EMA20 < EMA50) et le signal technique 'sell' \u00e0 72% de confiance priment sur le sentiment de march\u00e9. Le prix est statistiquement incapable de maintenir cette extension sans un effondrement brutal vers la moyenne mobile.",
+      "ts": "2026-03-30T07:13:39.139646"
+    },
+    {
+      "agent": "trader",
+      "symbol": "WLD",
+      "action": "wait",
+      "confidence": 0.65,
+      "reason": "Divergence critique entre signal technique haussier et comportement des 'Whales' baissiers. Le prix est sur-\u00e9tir\u00e9 (99.5% BB) avec un volume faible, indiquant une extension fragile dans un r\u00e9gime de march\u00e9 global baissier. Risque \u00e9lev\u00e9 de snap-back.",
+      "ts": "2026-03-30T07:13:41.676894"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Volume \u00e9lev\u00e9 de transferts inconnus vers des exchanges et entre portefeuilles inconnus, indiquant potentiellement des ventes imminentes ou une rotation de capital vers la liquidit\u00e9.",
+      "ts": "2026-03-30T07:15:18.110998"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive de BTC vers des portefeuilles inconnus (19x 3.2M$) sugg\u00e8re une accumulation institutionnelle ou de gros investisseurs, souvent un signal de distribution imminente ou de pr\u00e9paration \u00e0 une vente en cascade. Les transferts vers des exchanges (4.7M$ + 1.3M$ + 1.6M$ + 1.5M$ + 1.0M$) indiquent une pression de vente potentielle.",
+      "ts": "2026-03-30T07:26:26.312178"
+    },
+    {
+      "agent": "whales",
+      "symbol": "ETH",
+      "action": "bearish",
+      "confidence": 0.8,
+      "reason": "D\u00e9p\u00f4t massif de 3M$ sur une exchange, signal de vente imminente ou de couverture de positions.",
+      "ts": "2026-03-30T07:54:41.730397"
+    },
+    {
+      "agent": "whales",
+      "symbol": "ETH",
+      "action": "bearish",
+      "confidence": 0.7,
+      "reason": "Transfert de 3M$ vers un \u00e9change, signal potentiel de vente ou de couverture.",
+      "ts": "2026-03-30T08:10:48.171447"
+    },
+    {
+      "agent": "whales",
+      "symbol": "SOL",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune transaction whale significative d\u00e9tect\u00e9e.",
+      "ts": "2026-03-30T08:10:48.175371"
+    },
+    {
+      "agent": "whales",
+      "symbol": "HYPE",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune transaction whale significative d\u00e9tect\u00e9e.",
+      "ts": "2026-03-30T08:10:48.179589"
+    },
+    {
+      "agent": "whales",
+      "symbol": "AVAX",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune transaction whale significative d\u00e9tect\u00e9e.",
+      "ts": "2026-03-30T08:10:48.183496"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BNB",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune transaction whale significative d\u00e9tect\u00e9e.",
+      "ts": "2026-03-30T08:10:48.187451"
+    },
+    {
+      "agent": "whales",
+      "symbol": "LINK",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune transaction whale significative d\u00e9tect\u00e9e.",
+      "ts": "2026-03-30T08:10:48.191380"
+    },
+    {
+      "agent": "whales",
+      "symbol": "WLD",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune transaction whale significative d\u00e9tect\u00e9e.",
+      "ts": "2026-03-30T08:10:48.195373"
+    },
+    {
+      "agent": "whales",
+      "symbol": "ZEC",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune transaction whale significative d\u00e9tect\u00e9e.",
+      "ts": "2026-03-30T08:10:48.199396"
+    },
+    {
+      "agent": "whales",
+      "symbol": "MON",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune transaction whale significative d\u00e9tect\u00e9e.",
+      "ts": "2026-03-30T08:10:48.203528"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive vers les exchanges (1.7M + 1.2M + 0.9M + 0.6M + 0.6M = 5M$) sugg\u00e8re une pression de vente imminente ou une rotation de longs. Les transferts inconnus vers inconnus indiquent une consolidation ou une pr\u00e9paration de sortie.",
+      "ts": "2026-03-30T08:17:57.120669"
+    },
+    {
+      "agent": "whales",
+      "symbol": "ETH",
+      "action": "bearish",
+      "confidence": 0.75,
+      "reason": "D\u00e9p\u00f4t de 3.0M$ vers un exchange est un signal classique de vente ou de couverture de positions. Le transfert inconnu vers inconnu (3.5M$) pourrait indiquer une rotation de fonds.",
+      "ts": "2026-03-30T08:17:57.124688"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.8,
+      "reason": "Accumulation massive vers les exchanges (ex: $1.7M) et flux internes \u00e9lev\u00e9s sugg\u00e8rent une pr\u00e9paration \u00e0 la vente ou un arbitrage institutionnel.",
+      "ts": "2026-03-30T08:29:02.304988"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs grosses sorties vers les exchanges (43.2M, 7.9M, 10.6M) indiquent une pression de vente potentielle. Les transferts inconnus vers exchanges sugg\u00e8rent une accumulation de liquidit\u00e9s pour une vente imminente.",
+      "ts": "2026-03-30T08:50:02.779741"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive de BTC vers des portefeuilles inconnus (9.4M, 6.3M, 3.4M, 10.7M vers exchange) sugg\u00e8re une pr\u00e9paration \u00e0 la vente ou un retrait de liquidit\u00e9s.",
+      "ts": "2026-03-30T08:56:59.930579"
+    },
+    {
+      "agent": "whales",
+      "symbol": "ETH",
+      "action": "bearish",
+      "confidence": 0.7,
+      "reason": "Transfert de 1.4M$ d'ETH vers un exchange, signal classique de pr\u00e9paration \u00e0 la vente.",
+      "ts": "2026-03-30T08:59:20.764465"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive de BTC vers des portefeuilles inconnus (unknown\u2192unknown) sugg\u00e8re une rotation de liquidit\u00e9s ou une pr\u00e9paration \u00e0 une vente future, tandis que le transfert vers l'\u00e9change ($0.6M) indique une pression de vente potentielle.",
+      "ts": "2026-03-30T09:06:27.741652"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties massives vers des exchanges (1.4M, 1.7M) et un flux net n\u00e9gatif vers les exchanges sugg\u00e8rent une pression de vente imminente. Les transferts inconnus vers inconnus indiquent une accumulation ou une pr\u00e9paration de vente.",
+      "ts": "2026-03-30T10:43:32.710000"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Sortie massive de 15.9M$ vers les exchanges (liquidations potentielles) et flux nets n\u00e9gatifs vers les exchanges dominent les transactions whales.",
+      "ts": "2026-03-30T12:07:59.461175"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties massives vers les exchanges (15.9M, 1.3M, 1.7M) indiquent une pression de vente imminente. Les transferts inconnus vers exchanges sugg\u00e8rent une accumulation de liquidit\u00e9s pour vendre.",
+      "ts": "2026-03-30T12:10:24.782165"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties massives vers les exchanges (6.4M, 4.9M, 4.4M, 2.2M, 0.7M) indiquent une pression de vente imminente. Les transferts inconnus vers exchanges sont souvent des signaux de distribution.",
+      "ts": "2026-03-30T12:44:19.850686"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Volume \u00e9lev\u00e9 de sorties d'unknown vers unknown et vers exchanges, accumulation de liquidit\u00e9s potentielles et accumulation de BTC sur les exchanges sugg\u00e8re une pression de vente imminente.",
+      "ts": "2026-03-30T13:21:14.914683"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune transaction whale majeure d\u00e9tect\u00e9e dans les donn\u00e9es fournies.",
+      "ts": "2026-03-30T14:00:51.623773"
+    },
+    {
+      "agent": "whales",
+      "symbol": "SOL",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune transaction whale majeure d\u00e9tect\u00e9e dans les donn\u00e9es fournies.",
+      "ts": "2026-03-30T14:00:51.627871"
+    },
+    {
+      "agent": "whales",
+      "symbol": "HYPE",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune transaction whale majeure d\u00e9tect\u00e9e dans les donn\u00e9es fournies.",
+      "ts": "2026-03-30T14:00:51.631980"
+    },
+    {
+      "agent": "whales",
+      "symbol": "AVAX",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune transaction whale majeure d\u00e9tect\u00e9e dans les donn\u00e9es fournies.",
+      "ts": "2026-03-30T14:00:51.636112"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BNB",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune transaction whale majeure d\u00e9tect\u00e9e dans les donn\u00e9es fournies.",
+      "ts": "2026-03-30T14:00:51.640196"
+    },
+    {
+      "agent": "whales",
+      "symbol": "LINK",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune transaction whale majeure d\u00e9tect\u00e9e dans les donn\u00e9es fournies.",
+      "ts": "2026-03-30T14:00:51.644308"
+    },
+    {
+      "agent": "whales",
+      "symbol": "WLD",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune transaction whale majeure d\u00e9tect\u00e9e dans les donn\u00e9es fournies.",
+      "ts": "2026-03-30T14:00:51.648430"
+    },
+    {
+      "agent": "whales",
+      "symbol": "ZEC",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune transaction whale majeure d\u00e9tect\u00e9e dans les donn\u00e9es fournies.",
+      "ts": "2026-03-30T14:00:51.652537"
+    },
+    {
+      "agent": "whales",
+      "symbol": "MON",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune transaction whale majeure d\u00e9tect\u00e9e dans les donn\u00e9es fournies.",
+      "ts": "2026-03-30T14:00:51.656575"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive de BTC vers des adresses inconnues (17.4M, 4.2M, 2.6M x4) sugg\u00e8re une accumulation institutionnelle ou de whales, mais le flux net vers les exchanges (1.5M + 1.3M + 2.5M = 5.3M) indique une pression de vente potentielle imminente. Les transferts inconnus vers inconnus sont souvent des pr\u00e9paratifs de vente ou de stockage s\u00e9curis\u00e9 avant une sortie.",
+      "ts": "2026-03-30T14:13:54.403992"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties massives vers les exchanges (accumulation de 10M$+ vers les plateformes d'\u00e9change) sugg\u00e8rent une pression de vente imminente ou une rotation de capital.",
+      "ts": "2026-03-30T14:27:04.036547"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties massives vers les exchanges (1.3M, 0.6M, 0.5M, 2.6M) sugg\u00e8rent une pression de vente imminente ou une couverture de positions.",
+      "ts": "2026-03-30T14:54:08.897437"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties massives d'\u00e9changes vers des portefeuilles inconnus (6.4M, 6.1M, 16.0M) indiquent une accumulation par les whales, souvent un signal de vente imminente ou de stockage \u00e0 long terme apr\u00e8s une hausse. Les transferts inconnus\u2192inconnus sugg\u00e8rent une rotation de liquidit\u00e9s ou une pr\u00e9paration \u00e0 une distribution.",
+      "ts": "2026-03-30T15:07:21.238175"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive de BTC vers des portefeuilles inconnus (16M$ + 6.4M$ + 6.1M$) sugg\u00e8re une rotation de liquidit\u00e9s ou une pr\u00e9paration \u00e0 une vente future, tandis que les transferts vers les exchanges (1.0M$ + 0.7M$) indiquent une pression de vente potentielle.",
+      "ts": "2026-03-30T15:20:36.376288"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Massive outflow to exchanges ($8.7M total) indicates potential selling pressure, while repeated transfers between unknown wallets suggest accumulation or preparation for distribution.",
+      "ts": "2026-03-30T15:27:49.919684"
+    },
+    {
+      "agent": "whales",
+      "symbol": "SOL",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune transaction whale significative d\u00e9tect\u00e9e.",
+      "ts": "2026-03-30T15:41:06.525759"
+    },
+    {
+      "agent": "whales",
+      "symbol": "ETH",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune transaction whale significative d\u00e9tect\u00e9e.",
+      "ts": "2026-03-30T15:41:06.529856"
+    },
+    {
+      "agent": "whales",
+      "symbol": "HYPE",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune transaction whale significative d\u00e9tect\u00e9e.",
+      "ts": "2026-03-30T15:41:06.533914"
+    },
+    {
+      "agent": "whales",
+      "symbol": "AVAX",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune transaction whale significative d\u00e9tect\u00e9e.",
+      "ts": "2026-03-30T15:41:06.538048"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BNB",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune transaction whale significative d\u00e9tect\u00e9e.",
+      "ts": "2026-03-30T15:41:06.542122"
+    },
+    {
+      "agent": "whales",
+      "symbol": "LINK",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune transaction whale significative d\u00e9tect\u00e9e.",
+      "ts": "2026-03-30T15:41:06.546148"
+    },
+    {
+      "agent": "whales",
+      "symbol": "WLD",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Auceune transaction whale significative d\u00e9tect\u00e9e.",
+      "ts": "2026-03-30T15:41:06.550235"
+    },
+    {
+      "agent": "whales",
+      "symbol": "ZEC",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune transaction whale significative d\u00e9tect\u00e9e.",
+      "ts": "2026-03-30T15:41:06.554295"
+    },
+    {
+      "agent": "whales",
+      "symbol": "MON",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune transaction whale significative d\u00e9tect\u00e9e.",
+      "ts": "2026-03-30T15:41:06.558410"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties importantes vers les exchanges (4.5M, 4.3M, 2.3M, 1.4M, 1.1M) indiquent une pression de vente potentielle.",
+      "ts": "2026-03-30T16:08:14.131106"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.8,
+      "reason": "Volume \u00e9lev\u00e9 de sorties vers des exchanges et transferts inconnus sugg\u00e8re une accumulation de vente ou de pr\u00e9paration \u00e0 des ventes futures.",
+      "ts": "2026-03-30T16:28:44.187025"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties massives vers des exchanges (accumulation de $4.3M + $3.4M) sugg\u00e8rent une pression de vente potentielle imminente.",
+      "ts": "2026-03-30T16:41:54.264899"
+    },
+    {
+      "agent": "whales",
+      "symbol": "ETH",
+      "action": "bearish",
+      "confidence": 0.75,
+      "reason": "Sortie de $1.9M vers un exchange indique une rotation de capitaux et une possible vente.",
+      "ts": "2026-03-30T16:41:54.268914"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.8,
+      "reason": "Volume \u00e9lev\u00e9 de sorties d'\u00e9changes vers des portefeuilles inconnus et accumulation massive dans des portefeuilles obscurs, signe de distribution potentielle ou de pr\u00e9paration \u00e0 une vente.",
+      "ts": "2026-03-30T16:48:26.833776"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties importantes vers les exchanges (4.8M, 4.1M, 3.3M, 1.9M, 1.0M, 1.0M) indiquent une pression de vente potentielle. Les transferts inconnus vers exchanges sont souvent des signaux de distribution.",
+      "ts": "2026-03-30T17:01:30.865634"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Multiples sorties de fonds vers des adresses inconnues et une transaction vers une exchange indiquent une rotation de capitaux et une possible vente imminente.",
+      "ts": "2026-03-30T17:53:38.205038"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Multiples sorties massives vers des adresses inconnues (3.0M$ x 10+), indiquant une distribution ou un arbitrage, souvent signe de pression vendeuse imminente.",
+      "ts": "2026-03-30T18:06:34.750753"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.8,
+      "reason": "Volume \u00e9lev\u00e9 de transferts inconnus vers inconnus et vers exchanges, indiquant une rotation de liquidit\u00e9s et potentiellement des ventes imminentes.",
+      "ts": "2026-03-30T18:26:14.457294"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.8,
+      "reason": "Volume \u00e9lev\u00e9 de transferts inconnus vers inconnus et vers exchanges sugg\u00e8re une rotation de profits ou une pr\u00e9paration \u00e0 la vente.",
+      "ts": "2026-03-30T18:32:44.000359"
+    },
+    {
+      "agent": "whales",
+      "symbol": "ETH",
+      "action": "neutral",
+      "confidence": 0.8,
+      "reason": "Petit transfert d'\u00e9change vers \u00e9change, impact limit\u00e9.",
+      "ts": "2026-03-30T18:45:42.497793"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive de BTC vers des exchanges inconnus et transferts inter-wallets sans destination claire, sugg\u00e9rant une pr\u00e9paration \u00e0 la vente ou une rotation de capital. Le flux net vers les exchanges est un signal de vente classique.",
+      "ts": "2026-03-30T19:12:04.206683"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties massives vers des exchanges (6.2M, 5.9M, 5.1M, 6.4M) indiquent une pression de vente potentielle imminente. Les transferts inconnus vers exchanges sont souvent des signaux de distribution.",
+      "ts": "2026-03-30T19:45:27.667250"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive vers les exchanges (13M$) et transferts inter-wallets opaques (40M$) sugg\u00e8rent une rotation de vente ou une pr\u00e9paration \u00e0 une distribution.",
+      "ts": "2026-03-30T19:52:01.288881"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.75,
+      "reason": "Plusieurs sorties massives vers les exchanges (2.0M, 6.5M, 2.5M) indiquent une pression de vente potentielle. Les transferts inconnus vers inconnus sugg\u00e8rent une rotation ou une pr\u00e9paration de vente.",
+      "ts": "2026-03-30T19:58:36.132762"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Volume \u00e9lev\u00e9 de sorties vers les exchanges (5.3M + 0.6M + 0.7M + 0.7M + 0.6M = 7.9M$) indique une pression de vente potentielle. Les transferts inconnus vers inconnus sugg\u00e8rent une accumulation ou une pr\u00e9paration de vente.",
+      "ts": "2026-03-30T20:05:14.630062"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plus de 10M$ de BTC transf\u00e9r\u00e9s vers des exchanges, signal fort de vente imminente ou de couverture de positions.",
+      "ts": "2026-03-30T20:11:49.213074"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive de BTC vers les exchanges (13M$+), signal fort de vente imminente ou de couverture de positions. Les transferts inconnus vers les exchanges dominent le volume.",
+      "ts": "2026-03-30T20:18:29.654999"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties massives vers des exchanges (2.0M, 4.2M, 2.7M) indiquent une pression de vente potentielle, malgr\u00e9 les transferts internes.",
+      "ts": "2026-03-30T20:45:35.749867"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bullish",
+      "confidence": 0.85,
+      "reason": "Flux net important d'\u00e9changes vers l'inconnu (accumulation) et transfert inter-\u00e9changes sugg\u00e9rant pr\u00e9paration de vente ou arbitrage, mais volume total net positif vers les portefeuilles priv\u00e9s indique accumulation institutionnelle.",
+      "ts": "2026-03-30T20:59:05.527397"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bullish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties d'\u00e9change vers des portefeuilles inconnus (accumulation) et flux internes massifs sugg\u00e8rent une accumulation institutionnelle ou pr\u00e9paration \u00e0 une distribution contr\u00f4l\u00e9e.",
+      "ts": "2026-03-30T21:12:34.830995"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Volume \u00e9lev\u00e9 de sorties vers des inconnues et \u00e9changes, indiquant une rotation de vente ou une pr\u00e9paration \u00e0 une vente par les whales.",
+      "ts": "2026-03-30T21:19:24.993907"
+    },
+    {
+      "agent": "whales",
+      "symbol": "ETH",
+      "action": "bearish",
+      "confidence": 0.75,
+      "reason": "Sortie importante vers un \u00e9change, signal de pression de vente potentielle.",
+      "ts": "2026-03-30T21:19:24.998095"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Exode massif de BTC vers les exchanges (4.9M, 2.7M, 0.7M) et accumulation de fonds inconnus, signal de vente imminente.",
+      "ts": "2026-03-30T21:39:44.109145"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Exode massif de BTC vers les exchanges (4.9M, 2.7M, 0.7M) et accumulation de fonds inconnus, signal de vente imminente.",
+      "ts": "2026-03-30T21:46:42.364787"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties massives vers les exchanges (6.5M, 2.7M, 0.7M) indiquent une pression de vente potentielle.",
+      "ts": "2026-03-30T22:13:59.527520"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.8,
+      "reason": "Exode massif de BTC vers des portefeuilles inconnus (accumulation) et sorties d'\u00e9changes, indiquant une distribution potentielle ou une pr\u00e9paration \u00e0 une vente \u00e0 terme.",
+      "ts": "2026-03-30T22:47:59.899140"
+    },
+    {
+      "agent": "whales",
+      "symbol": "ETH",
+      "action": "bearish",
+      "confidence": 0.7,
+      "reason": "Sortie importante vers un exchange (liquidation potentielle ou vente imminente).",
+      "ts": "2026-03-30T23:01:31.697623"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plus de 15 transactions majeures vers des inconnues ou des \u00e9changes, indiquant un flux de sortie massif et une perte de confiance des d\u00e9tenteurs.",
+      "ts": "2026-03-30T23:08:26.532487"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive de BTC vers des exchanges (6 transactions >1M$) sugg\u00e8re une pression de vente imminente ou une rotation de capital. Les transferts inconnus vers exchanges dominent le flux.",
+      "ts": "2026-03-30T23:15:08.084110"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive vers les exchanges (ex: $2.7M, $0.6M, $1.5M, $0.7M) sugg\u00e8re une pr\u00e9paration \u00e0 la vente ou un retrait de liquidit\u00e9s. Les transferts inconnus vers inconnus indiquent une rotation de fonds sans direction claire, souvent signe de consolidation avant une baisse.",
+      "ts": "2026-03-30T23:35:36.023143"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plus de 10 transactions majeures vers des exchanges ou inconnues, indiquant une rotation de vente potentielle et une pression de vente accrue.",
+      "ts": "2026-03-31T00:02:58.629638"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plus de 15 transactions de gros volumes (whales) vers des adresses inconnues, indiquant probablement des sorties du r\u00e9seau ou des transferts vers des portefeuilles de stockage \u00e0 froid, signe de d\u00e9sengagement. Une transaction majeure de 22.4M$ depuis une exchange vers l'inconnu sugg\u00e8re une vente potentielle ou une pr\u00e9paration \u00e0 une vente.",
+      "ts": "2026-03-31T00:23:19.694485"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive de BTC vers des portefeuilles inconnus (26.1M, 18.1M, 10.9M$) sugg\u00e9rant une accumulation institutionnelle ou de gros investisseurs hors des \u00e9changes, ce qui peut indiquer une pr\u00e9paration \u00e0 une vente future ou une d\u00e9tention \u00e0 long terme, r\u00e9duisant la liquidit\u00e9 imm\u00e9diate. Les transferts entre exchanges sont neutres mais les mouvements vers l'inconnu dominent.",
+      "ts": "2026-03-31T01:10:36.872739"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive de BTC vers des portefeuilles inconnus (unknown\u2192unknown) sugg\u00e8re une accumulation institutionnelle ou de gros investisseurs hors des exchanges, souvent un signal de distribution anticip\u00e9e ou de stockage \u00e0 long terme avant une baisse potentielle. Les flux nets vers l'inconnu sont \u00e9lev\u00e9s sans afflux d'achat visible.",
+      "ts": "2026-03-31T01:17:16.529064"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Flux massifs vers les exchanges (10.3M, 6.1M, 3.8M, 2.7M) indiquent une pression de vente potentielle. Transferts inter-wallet \u00e9lev\u00e9s sugg\u00e8rent une redistribution avant liquidation.",
+      "ts": "2026-03-31T01:30:48.624893"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Volume \u00e9lev\u00e9 de transferts inconnus vers des exchanges (accumulation de vente potentielle) et transferts inter-walves sugg\u00e9rant une rotation de capital ou pr\u00e9paration \u00e0 une sortie.",
+      "ts": "2026-03-31T02:25:05.101313"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive de BTC vers des adresses inconnues (probablement des cold wallets ou des fonds d'investissement) sugg\u00e8re une accumulation institutionnelle ou une pr\u00e9paration \u00e0 une vente future, ce qui est souvent un signal de distribution ou de consolidation avant une baisse.",
+      "ts": "2026-03-31T02:31:46.367794"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties importantes vers les exchanges (6.6M, 3.3M, 2.7M) sugg\u00e8rent une pression de vente potentielle, malgr\u00e9 les transferts internes.",
+      "ts": "2026-03-31T02:38:37.899036"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Volume \u00e9lev\u00e9 de transferts inconnus vers inconnus (10.1M, 7.8M, 6.4M) sugg\u00e8re une rotation de liquidit\u00e9s ou un mouvement de sortie massif hors des portefeuilles d'accumulation vers des adresses de stockage froid ou d'\u00e9change, souvent un signal de distribution.",
+      "ts": "2026-03-31T02:52:08.036341"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Volume \u00e9lev\u00e9 de transferts inconnus vers inconnus (10.1M, 7.8M, 6.4M) sugg\u00e8re une rotation de capital ou une pr\u00e9paration \u00e0 une vente, combin\u00e9 \u00e0 des mouvements vers les exchanges.",
+      "ts": "2026-03-31T02:58:54.735113"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive de BTC vers des portefeuilles inconnus (10.1M, 7.8M, 6.4M, 6.1M) sugg\u00e8re une accumulation institutionnelle ou de gros investisseurs hors des exchanges, souvent un signal de distribution imminente ou de prise de profit. Les transferts entre exchanges sont neutres mais la sortie nette vers l'inconnu est dominante.",
+      "ts": "2026-03-31T03:19:03.420157"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Flux massifs vers les exchanges (4.8M + 2.7M + 0.9M = 8.4M$) indiquent une pression de vente potentielle. Les transferts inconnus vers inconnus sugg\u00e8rent une accumulation ou une pr\u00e9paration de sortie.",
+      "ts": "2026-03-31T03:26:05.270103"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.8,
+      "reason": "Plusieurs sorties massives vers les exchanges (liquidations potentielles) et transferts inconnus sugg\u00e8rent une pression de vente imminente.",
+      "ts": "2026-03-31T04:07:06.174709"
+    },
+    {
+      "agent": "whales",
+      "symbol": "ETH",
+      "action": "neutral",
+      "confidence": 0.8,
+      "reason": "Transfert majeur entre exchanges sans mouvement clair vers ou hors des plateformes, indiquant une neutralit\u00e9 ou une pr\u00e9paration \u00e0 une action future.",
+      "ts": "2026-03-31T04:27:34.868832"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Volume \u00e9lev\u00e9 de transferts inconnus vers des exchanges et entre portefeuilles inconnus, indiquant potentiellement des ventes imminentes ou une rotation de capital.",
+      "ts": "2026-03-31T04:34:21.174838"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Volume \u00e9lev\u00e9 de transferts inconnus vers des exchanges et entre portefeuilles inconnus, sugg\u00e9rant une accumulation de liquidit\u00e9s pour une vente potentielle.",
+      "ts": "2026-03-31T04:41:04.740005"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Volume \u00e9lev\u00e9 de transferts inconnus vers des exchanges et entre portefeuilles inconnus, indiquant potentiellement des ventes imminentes ou une rotation de capital.",
+      "ts": "2026-03-31T04:47:49.585350"
+    },
+    {
+      "agent": "whales",
+      "symbol": "ETH",
+      "action": "bearish",
+      "confidence": 0.8,
+      "reason": "D\u00e9p\u00f4t de 0.9M$ vers un exchange, signal classique de vente imminente.",
+      "ts": "2026-03-31T05:01:29.870789"
+    },
+    {
+      "agent": "whales",
+      "symbol": "ETH",
+      "action": "bearish",
+      "confidence": 0.7,
+      "reason": "Sortie d'un montant significatif ($0.9M) vers un exchange, signalant une pression de vente potentielle imminente.",
+      "ts": "2026-03-31T05:08:19.064890"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Flux massifs vers les exchanges et transferts inconnus sugg\u00e8rent une accumulation de liquidit\u00e9s pour une vente potentielle ou une rotation de capital.",
+      "ts": "2026-03-31T05:48:53.628760"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties massives vers les exchanges (2.7M, 2.7M, 0.9M, 0.7M, 0.6M) indiquent une pression de vente imminente ou une rotation de capital. Les transferts inconnus vers inconnus sugg\u00e8rent une accumulation ou une pr\u00e9paration de vente.",
+      "ts": "2026-03-31T06:02:27.154454"
+    },
+    {
+      "agent": "whales",
+      "symbol": "ETH",
+      "action": "bearish",
+      "confidence": 0.8,
+      "reason": "Sortie de 1.4M vers un exchange, signal classique de vente imminente.",
+      "ts": "2026-03-31T06:02:27.158556"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Massive accumulation of BTC moving from unknown wallets to unknown destinations, likely indicating preparation for exchange deposits or OTC sales. High volume of transfers suggests potential selling pressure.",
+      "ts": "2026-03-31T06:15:59.821563"
+    },
+    {
+      "agent": "whales",
+      "symbol": "ETH",
+      "action": "bearish",
+      "confidence": 0.75,
+      "reason": "Large ETH transfer to an exchange, indicating potential selling pressure or preparation for off-chain transactions.",
+      "ts": "2026-03-31T06:15:59.825601"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Multiples transferts de gros volumes (2.5M$ \u00e0 7.9M$) entre portefeuilles inconnus, typique des rotations de whales ou de pr\u00e9paration \u00e0 des ventes futures, sans afflux d'argent frais.",
+      "ts": "2026-03-31T06:22:44.752679"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties massives vers les exchanges (6.7M, 4.5M, 2.3M) indiquent une pression de vente potentielle.",
+      "ts": "2026-03-31T06:36:17.535542"
+    },
+    {
+      "agent": "whales",
+      "symbol": "ETH",
+      "action": "bearish",
+      "confidence": 0.75,
+      "reason": "D\u00e9p\u00f4ts nets importants vers les exchanges (2.8M + 1.1M) sugg\u00e8rent une accumulation de liquidit\u00e9s pour vendre.",
+      "ts": "2026-03-31T06:36:17.539534"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Massive inflow to exchanges ($30M+) indicates accumulation for selling or leverage liquidation, historically a strong bearish signal.",
+      "ts": "2026-03-31T06:43:18.704934"
+    },
+    {
+      "agent": "whales",
+      "symbol": "ETH",
+      "action": "bearish",
+      "confidence": 0.7,
+      "reason": "Flux net vers les exchanges (2.2M out) sugg\u00e8re potentiel de vente.",
+      "ts": "2026-03-31T07:47:13.998973"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties massives vers des inconnus (5.2M, 5.6M, 5.4M, 9.8M) sugg\u00e8rent une rotation de profits ou une pr\u00e9paration \u00e0 une vente, tandis que les transferts vers les exchanges indiquent une pression de vente potentielle.",
+      "ts": "2026-03-31T08:13:30.590628"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive de BTC vers des adresses inconnues (potentiellement des cold wallets ou des fonds de trading) et sorties vers les exchanges, indiquant une pression de vente potentielle.",
+      "ts": "2026-03-31T08:19:56.131253"
+    },
+    {
+      "agent": "whales",
+      "symbol": "ETH",
+      "action": "bearish",
+      "confidence": 0.75,
+      "reason": "Large transfer ($2.6M) from unknown to exchange indicates potential selling pressure.",
+      "ts": "2026-03-31T08:39:34.454325"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties massives vers les exchanges (15.5M$ total) indiquent une pression de vente potentielle, tandis que les transferts inconnus vers inconnus sugg\u00e8rent une accumulation ou une pr\u00e9paration de sortie.",
+      "ts": "2026-03-31T09:06:17.784091"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.8,
+      "reason": "Plusieurs grosses sorties vers des exchanges (6.1M, 1.7M, 1.0M) indiquent une pression de vente potentielle. Les transferts inconnus vers inconnus sugg\u00e8rent une accumulation ou une pr\u00e9paration de vente.",
+      "ts": "2026-03-31T09:26:18.804922"
+    },
+    {
+      "agent": "whales",
+      "symbol": "ETH",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Transfert interne exchange\u2192exchange, probablement une rotation de liquidit\u00e9s sans impact direct sur le march\u00e9.",
+      "ts": "2026-03-31T09:26:18.808993"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.8,
+      "reason": "Plusieurs sorties massives vers les exchanges (2.0M, 6.1M) sugg\u00e8rent une pression de vente imminente ou une rotation de capital.",
+      "ts": "2026-03-31T09:33:00.736941"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.75,
+      "reason": "Plusieurs sorties massives vers les exchanges (2.7M, 5.6M, 5.4M, 5.2M, 2.2M, 5.3M) indiquent une pression de vente potentielle. Les transferts inconnus vers exchanges sont souvent des signaux de distribution.",
+      "ts": "2026-03-31T10:18:48.302825"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Volume \u00e9lev\u00e9 de sorties d'\u00e9changes vers des portefeuilles inconnus et accumulation massive dans des adresses inconnues, signe de distribution potentielle ou de pr\u00e9paration \u00e0 une vente.",
+      "ts": "2026-03-31T10:25:31.703106"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties massives vers les exchanges (accumulation de $10.4M) sugg\u00e8rent une pression de vente imminente. Les transferts inconnus vers inconnus indiquent une rotation de liquidit\u00e9s sans accumulation claire.",
+      "ts": "2026-03-31T10:39:05.688778"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs grosses sorties vers des exchanges (accumulation de 6.0M, 2.7M, 1.3M) sugg\u00e8rent une pression de vente potentielle. Les transferts inconnus vers des exchanges sont souvent des signes de pr\u00e9paration \u00e0 la vente.",
+      "ts": "2026-03-31T10:45:55.900850"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Flux massif de BTC vers les exchanges (11M$ + 12x 0.9M$) indique une forte pression de vente potentielle. Les transferts inconnus vers exchanges sugg\u00e8rent une accumulation de liquidit\u00e9s pour une sortie imminente.",
+      "ts": "2026-03-31T11:45:33.407952"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Flux massif de BTC vers les exchanges (>$11M + multiples de $0.9M) indique une forte pression de vente potentielle et une accumulation de liquidit\u00e9s pour les ventes.",
+      "ts": "2026-03-31T11:52:01.479568"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive de BTC vers des portefeuilles inconnus (unknown\u2192unknown) sugg\u00e8re une rotation de capital ou une pr\u00e9paration \u00e0 une vente future, tandis que les transferts vers les exchanges indiquent potentiellement des ventes imminentes. L'absence de mouvements clairs vers des portefeuilles de long terme (cold storage) renforce le signal de sortie.",
+      "ts": "2026-03-31T12:24:42.478428"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Multiples transferts de gros volumes vers des adresses inconnues et un mouvement significatif vers une exchange (2.7M$) sugg\u00e8rent une accumulation de liquidit\u00e9s pour une vente potentielle.",
+      "ts": "2026-03-31T12:38:13.235472"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive de BTC vers des exchanges inconnus et transferts inter-walves, indiquant une pr\u00e9paration \u00e0 la vente ou une rotation de capital.",
+      "ts": "2026-03-31T13:56:43.909358"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive de BTC vers des adresses inconnues (potentiellement des exchanges ou des portefeuilles de stockage) et flux nets n\u00e9gatifs vers les exchanges, indiquant une pression de vente potentielle.",
+      "ts": "2026-03-31T14:03:11.533856"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties importantes vers les exchanges (5.0M, 5.2M, 5.3M, 5.5M, 2.1M) indiquent une pression de vente potentielle. Les transferts inconnus massifs sugg\u00e8rent une rotation de liquidit\u00e9s.",
+      "ts": "2026-03-31T14:16:06.792321"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties massives vers les exchanges (5.1M, 2.7M, 1.0M, 0.6M) indiquent une pression de vente potentielle. Les transferts inconnus vers inconnus sugg\u00e8rent une accumulation ou une pr\u00e9paration de vente.",
+      "ts": "2026-03-31T14:42:15.314957"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive vers des exchanges et transferts inconnus sugg\u00e9rant une rotation de vente ou une pr\u00e9paration \u00e0 une distribution. Le flux net vers les exchanges est un signal de vente classique.",
+      "ts": "2026-03-31T14:48:44.762294"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive vers des inconnues (4.1M, 3.7M, 3.6M) sugg\u00e8re une rotation de capital ou un mouvement de vente anticip\u00e9e, tandis que les transferts vers les exchanges (1.0M, 0.5M) indiquent une pression de vente potentielle.",
+      "ts": "2026-03-31T14:55:13.085117"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Massive accumulation of BTC in unknown wallets (over $100M total) suggests whales are hoarding or preparing for a dump, while multiple transfers to exchanges indicate potential selling pressure.",
+      "ts": "2026-03-31T15:41:10.374012"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive de BTC entre wallets inconnus (18.1M + 5.3M + 4.3M + 3.6M + 3.8M + 5.0M + 2.4M + 2.8M x 7 = ~58M$) sugg\u00e9rant une accumulation strat\u00e9gique ou une pr\u00e9paration \u00e0 une vente future. Les transferts vers les exchanges (0.9M + 0.6M + 0.6M = 2.1M$) indiquent une pression de vente potentielle imminente.",
+      "ts": "2026-03-31T15:47:50.486555"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive de BTC entre wallets inconnus (18.1M + 5.3M + 4.3M + 3.6M + 3.8M + 5.0M + 2.4M + 2.8M x 8 = ~58M$) sugg\u00e9rant une accumulation strat\u00e9gique ou une pr\u00e9paration \u00e0 une vente future. Les transferts vers les exchanges (0.8M + 0.9M + 0.6M + 0.6M = 2.9M$) indiquent une pression de vente potentielle imminente.",
+      "ts": "2026-03-31T15:54:21.338810"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs transactions majeures vers les exchanges (14.9M, 5.7M, 3.1M, 1.0M, 0.7M) indiquent un flux de sortie potentiel pour la vente.",
+      "ts": "2026-03-31T16:13:57.427630"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs grosses sorties vers les exchanges (14.9M, 5.7M, 3.1M, 1.0M) indiquent une pression de vente potentielle. Les transferts inconnus vers inconnus sugg\u00e8rent une accumulation ou une pr\u00e9paration de vente.",
+      "ts": "2026-03-31T16:27:02.534602"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties massives vers des inconnues (6.6M, 6.5M, 6.1M, 5.4M) sugg\u00e8rent une rotation de profits ou une accumulation hors-cha\u00eene, signe de pression vendeuse potentielle.",
+      "ts": "2026-03-31T17:20:44.397808"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties massives vers des inconnus (6.6M, 6.5M, 6.1M, 5.4M) sugg\u00e8rent une accumulation hors-cha\u00eene ou une pr\u00e9paration \u00e0 une vente progressive. Les transferts vers les exchanges sont \u00e9galement pr\u00e9sents (4.2M, 0.7M, 0.8M), indiquant une pression de vente potentielle.",
+      "ts": "2026-03-31T17:27:24.534369"
+    },
+    {
+      "agent": "whales",
+      "symbol": "ETH",
+      "action": "neutral",
+      "confidence": 0.7,
+      "reason": "Transfert d'\u00e9change vers \u00e9change, typique de l'arbitrage ou du rebalancing, sans signal de vente ou d'achat.",
+      "ts": "2026-03-31T17:34:15.859701"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Flux massifs de BTC vers les exchanges (3.5M, 3.8M, 3.6M, 3.5M) indiquent une pression de vente potentielle et une accumulation de liquidit\u00e9s pour la vente.",
+      "ts": "2026-03-31T17:40:55.440649"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive de BTC vers des exchanges inconnus (1.0M, 2.2M, 1.0M) sugg\u00e8re une pr\u00e9paration \u00e0 la vente. Les gros transferts inter-wallet (6.1M, 6.2M, 5.7M) indiquent une rotation de liquidit\u00e9s sans destination claire, souvent pr\u00e9curseur de distributions.",
+      "ts": "2026-03-31T18:17:54.836227"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Grosses sorties vers des exchanges (10M$) et transferts inconnus sugg\u00e8rent une accumulation de vente ou une rotation de liquidit\u00e9s vers les plateformes d'\u00e9change pour une vente imminente.",
+      "ts": "2026-03-31T18:33:22.155664"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Grosses sorties vers des exchanges (10M$) et transferts inconnus sugg\u00e8rent une accumulation de vente ou une rotation de liquidit\u00e9s vers les plateformes d'\u00e9change pour une vente imminente.",
+      "ts": "2026-03-31T18:40:53.497511"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive de BTC vers des adresses inconnues (potentiellement des wallets de stockage \u00e0 long terme ou des fonds d'investissement), indiquant une sortie du march\u00e9 et une pression vendeuse potentielle. Le transfert vers l'\u00e9change ($3.3M) confirme une intention de vente.",
+      "ts": "2026-03-31T19:14:49.310939"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Flux massifs vers les exchanges (20M$+) indiquent une pression de vente potentielle et une accumulation de liquidit\u00e9s pour la vente.",
+      "ts": "2026-03-31T19:21:24.797298"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Flux massifs vers les exchanges (12 transactions >1M$) indiquent une pression de vente potentielle et une accumulation de liquidit\u00e9s pour des sorties imminentes.",
+      "ts": "2026-03-31T19:28:00.717130"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties massives vers les exchanges (4.2M, 5.1M, 5.2M, 4.2M, 3.4M) indiquent une pression de vente imminente ou une rotation de capital. Les transferts inconnus vers inconnus sugg\u00e8rent une accumulation ou une pr\u00e9paration de vente.",
+      "ts": "2026-03-31T19:34:44.762420"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties importantes vers les exchanges (5.9M, 6.1M, 2.7M, 5.2M, 6.4M) sugg\u00e8rent une pression de vente potentielle. Les transferts inconnus vers exchanges sont souvent des signaux de distribution.",
+      "ts": "2026-03-31T19:41:16.855333"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive vers les exchanges (5.9M, 6.1M, 2.7M, 5.2M, 6.4M) sugg\u00e8re une pr\u00e9paration \u00e0 la vente ou un retrait de liquidit\u00e9s. Les transferts inconnus vers inconnus indiquent une rotation de fonds sans direction claire, souvent signe de consolidation avant une baisse.",
+      "ts": "2026-03-31T19:43:47.668753"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive vers les exchanges (6.4M + 6.5M + 3.3M + 3.3M + 1.0M = ~20.5M$) sugg\u00e8re une pr\u00e9paration \u00e0 la vente. Les transferts inconnus vers inconnus indiquent une rotation de capital sans direction claire, mais le flux net vers les exchanges domine.",
+      "ts": "2026-03-31T19:50:29.640432"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive vers les exchanges (6.4M + 6.5M + 3.3M + 3.3M + 1.0M = ~20.5M$) sugg\u00e8re une pression de vente imminente ou un retrait de liquidit\u00e9s. Les transferts inconnus vers inconnus indiquent une rotation de capital sans destination claire, souvent pr\u00e9curseur de distribution.",
+      "ts": "2026-03-31T19:57:12.257332"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive de BTC vers les exchanges (6.4M + 6.5M + 3.3M + 3.3M + 1.0M = ~20.5M$) sugg\u00e8re une pr\u00e9paration \u00e0 la vente. Les transferts inconnus vers inconnus indiquent une rotation de capital ou une accumulation par des entit\u00e9s obscures, mais l'afflux net vers les exchanges est le signal dominant.",
+      "ts": "2026-03-31T20:00:43.612026"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Pr\u00e9dominance des flux vers les exchanges et sorties d'unknown wallets, indiquant une pression de vente potentielle et une accumulation de liquidit\u00e9s sur les plateformes d'\u00e9change.",
+      "ts": "2026-03-31T20:14:10.503105"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties importantes vers les exchanges (6.6M, 4.2M, 4.2M, 5.1M) indiquent une pression de vente potentielle. Les transferts inconnus vers inconnus sugg\u00e8rent une accumulation ou une pr\u00e9paration de vente.",
+      "ts": "2026-03-31T20:20:02.081633"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties massives vers les exchanges (6.6M, 1.6M) et accumulation de fonds inconnus sugg\u00e8rent une pr\u00e9paration \u00e0 la vente ou un retrait de liquidit\u00e9s.",
+      "ts": "2026-03-31T20:27:28.716492"
+    },
+    {
+      "agent": "whales",
+      "symbol": "SOL",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune donn\u00e9e sp\u00e9cifique pour SOL dans les transactions whale fournies.",
+      "ts": "2026-03-31T20:42:18.067211"
+    },
+    {
+      "agent": "whales",
+      "symbol": "ETH",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune donn\u00e9e sp\u00e9cifique pour ETH dans les transactions whale fournies.",
+      "ts": "2026-03-31T20:42:18.071419"
+    },
+    {
+      "agent": "whales",
+      "symbol": "HYPE",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune donn\u00e9e sp\u00e9cifique pour HYPE dans les transactions whale fournies.",
+      "ts": "2026-03-31T20:42:18.075679"
+    },
+    {
+      "agent": "whales",
+      "symbol": "AVAX",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune donn\u00e9e sp\u00e9cifique pour AVAX dans les transactions whale fournies.",
+      "ts": "2026-03-31T20:42:18.079847"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BNB",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune donn\u00e9e sp\u00e9cifique pour BNB dans les transactions whale.",
+      "ts": "2026-03-31T20:42:18.083995"
+    },
+    {
+      "agent": "whales",
+      "symbol": "LINK",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune donn\u00e9e sp\u00e9cifique pour LINK dans les transactions whale.",
+      "ts": "2026-03-31T20:42:18.088151"
+    },
+    {
+      "agent": "whales",
+      "symbol": "WLD",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aunknown\u2192unknown",
+      "ts": "2026-03-31T20:42:18.092281"
+    },
+    {
+      "agent": "whales",
+      "symbol": "ZEC",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune donn\u00e9e sp\u00e9cifique pour ZEC dans les transactions whale.",
+      "ts": "2026-03-31T20:42:18.096464"
+    },
+    {
+      "agent": "whales",
+      "symbol": "MON",
+      "action": "neutral",
+      "confidence": 0.9,
+      "reason": "Aucune donn\u00e9e sp\u00e9cifique pour MON dans les transactions whale.",
+      "ts": "2026-03-31T20:42:18.100600"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.8,
+      "reason": "Multiples sorties massives de BTC vers des adresses inconnues, souvent signe de rotation vers des exchanges ou de ventes futures, indiquant une pression de vente \u00e9lev\u00e9e.",
+      "ts": "2026-03-31T21:51:26.244175"
+    },
+    {
+      "agent": "whales",
+      "symbol": "ETH",
+      "action": "bearish",
+      "confidence": 0.75,
+      "reason": "Sortie de 1.3M$ vers un exchange, signal classique de pr\u00e9paration \u00e0 la vente ou de couverture de positions.",
+      "ts": "2026-03-31T21:51:26.248366"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Accumulation massive de BTC vers des portefeuilles inconnus (12 transactions >5M$) sugg\u00e8re une rotation de liquidit\u00e9s ou une prise de b\u00e9n\u00e9fices, tandis que les transferts vers les exchanges (5.0M$ + 1.9M$) indiquent une pression de vente potentielle.",
+      "ts": "2026-03-31T22:04:57.532896"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Flux massifs de BTC vers les exchanges (ex: $1.0M, $0.5M, $2.5M, $2.7M, $6.5M) indiquent une pression de vente potentielle. Les transferts inconnus vers exchanges sont souvent des signaux de distribution.",
+      "ts": "2026-03-31T22:31:02.703267"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties massives vers les exchanges (2.7M, 4.9M, 5.6M vers exchange) et transferts inconnus sugg\u00e8rent une accumulation de pression de vente potentielle.",
+      "ts": "2026-03-31T23:41:09.421028"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.75,
+      "reason": "Plusieurs transactions importantes (2.7M, 4.9M, 5.0M, 5.6M) depuis des portefeuilles inconnus vers des \u00e9changes ou entre portefeuilles inconnus, indiquant une accumulation de liquidit\u00e9s pour une vente potentielle.",
+      "ts": "2026-03-31T23:48:06.017235"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Pr\u00e9dominance des transferts inconnus vers des \u00e9changes (sell pressure) et absence de mouvements de accumulation claire vers des portefeuilles cold.",
+      "ts": "2026-04-01T00:02:07.486676"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plus de 10 transactions de BTC vers des portefeuilles inconnus (whales) pour un total de ~40M$, indiquant une accumulation ou un retrait hors exchange, souvent un signal de vente imminente.",
+      "ts": "2026-04-01T01:19:29.873460"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Grosse sortie de 17.4M$ vers une exchange (accumulation de liquidit\u00e9 potentielle), malgr\u00e9 les transferts internes qui indiquent une rotation de fonds sans direction claire.",
+      "ts": "2026-04-01T01:54:44.755778"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Volume \u00e9lev\u00e9 de sorties vers des exchanges et transferts inconnus sugg\u00e8re une rotation de vente ou un arbitrage de sortie.",
+      "ts": "2026-04-01T02:08:45.884182"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Volume \u00e9lev\u00e9 de transferts inconnus vers des exchanges (6.6M, 5.4M, 1.1M) sugg\u00e8re une pression de vente potentielle. Les transferts entre exchanges indiquent une rotation de liquidit\u00e9s sans accumulation claire.",
+      "ts": "2026-04-01T02:15:42.494958"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Flux net massif vers l'inconnu (accumulation) et sorties d'\u00e9changes, indiquant une rotation de la liquidit\u00e9 hors des plateformes d'\u00e9change, souvent un signal de distribution ou de pr\u00e9paration \u00e0 une vente \u00e0 terme.",
+      "ts": "2026-04-01T02:22:39.685217"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Multiples sorties de fonds vers les exchanges (accumulation de 17.8M$ + 1.3M$ + 1.5M$) sugg\u00e8rent une pression de vente imminente. Les transferts inconnus vers des adresses inconnues indiquent une rotation de capital sans accumulation claire.",
+      "ts": "2026-04-01T02:43:48.122443"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Sortie massive de 17.8M$ vers les exchanges (pression de vente potentielle) et flux nets n\u00e9gatifs des exchanges vers l'inconnu (accumulation incertaine).",
+      "ts": "2026-04-01T02:57:43.383379"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Pr\u00e9dominance de transferts inconnus vers des exchanges et mouvements internes massifs sugg\u00e8rent une accumulation de liquidit\u00e9s pour une vente potentielle.",
+      "ts": "2026-04-01T03:18:43.590483"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Multiples transferts de 0.9M$ vers des exchanges indiquent une pression de vente potentielle et une sortie de capitaux.",
+      "ts": "2026-04-01T04:29:05.296783"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs sorties massives vers les exchanges (accumulation de 4.6M, 3.6M, 2.7M) sugg\u00e8rent une pression de vente imminente. Les transferts inconnus vers inconnus indiquent une rotation de liquidit\u00e9s sans accumulation claire.",
+      "ts": "2026-04-01T05:31:52.354528"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.8,
+      "reason": "Volume \u00e9lev\u00e9 de sorties d'\u00e9changes vers des portefeuilles inconnus (accumulation) et transferts inter-walves sugg\u00e8rent une rotation de capitaux ou une pr\u00e9paration \u00e0 une vente massive. Les transferts inconnus\u2192inconnus indiquent souvent une consolidation avant une distribution.",
+      "ts": "2026-04-01T06:06:59.883743"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Plusieurs grosses sorties vers les exchanges (45.5M, 45.6M, 2.8M) indiquent une pression de vente potentielle. Les transferts inconnus massifs sugg\u00e8rent une accumulation ou une redistribution avant une vente.",
+      "ts": "2026-04-01T06:49:37.786178"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Flux massifs vers les exchanges (3.0M + 0.7M + 1.0M + 1.8M + 1.3M = 7.8M$) indiquent une pression de vente potentielle. Les transferts inconnus vers inconnus sugg\u00e8rent une accumulation ou une pr\u00e9paration de vente.",
+      "ts": "2026-04-01T07:35:40.656008"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.8,
+      "reason": "Plusieurs sorties massives vers des exchanges et transferts inconnus sugg\u00e8rent une accumulation de vente ou une pr\u00e9paration \u00e0 des ventes futures.",
+      "ts": "2026-04-01T07:53:02.329837"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bearish",
+      "confidence": 0.85,
+      "reason": "Volume \u00e9lev\u00e9 de transferts inconnus vers inconnus (33.4M, 27.5M, 33.4M) sugg\u00e8re une rotation de liquidit\u00e9s ou une pr\u00e9paration \u00e0 la vente. Transferts vers exchanges (1.0M, 0.7M, 1.2M, 0.8M) indiquent potentiellement une intention de vente imminente.",
+      "ts": "2026-04-01T08:01:50.130487"
+    }
+  ],
+  "trade_history": [
+    {
+      "symbol": "WLD",
+      "side": "sell",
+      "entry": 0.27405,
+      "exit": 0.27305,
+      "pnl": 0.0036489691662105485,
+      "result": "SL",
+      "ts": "2026-03-29T16:12:55.987543"
+    },
+    {
+      "symbol": "BNB",
+      "side": "sell",
+      "entry": 612.1,
+      "exit": 608.645,
+      "pnl": 0.005644502532266036,
+      "result": "SL",
+      "ts": "2026-03-29T17:46:07.477418"
+    },
+    {
+      "symbol": "WLD",
+      "side": "sell",
+      "entry": 0.27222,
+      "exit": 0.27268,
+      "pnl": -0.0016898097127322034,
+      "result": "SL",
+      "ts": "2026-03-29T17:51:07.026091"
+    },
+    {
+      "symbol": "LINK",
+      "side": "sell",
+      "entry": 8.50987,
+      "exit": 8.42325,
+      "pnl": 0.010178768888361387,
+      "result": "SL",
+      "ts": "2026-03-29T17:56:08.867246"
+    },
+    {
+      "symbol": "BNB",
+      "side": "buy",
+      "entry": 609.26,
+      "exit": 609.49,
+      "pnl": 0.00037750713980897843,
+      "result": "AGENT_CLOSE",
+      "ts": "2026-03-29T18:10:06.854315"
+    },
+    {
+      "symbol": "SOL",
+      "side": "sell",
+      "entry": 82.419,
+      "exit": 82.0345,
+      "pnl": 0.004665186425460182,
+      "result": "SL",
+      "ts": "2026-03-29T18:21:31.242310"
+    },
+    {
+      "symbol": "LINK",
+      "side": "buy",
+      "entry": 8.4505,
+      "exit": 8.4352,
+      "pnl": -0.0018105437548073923,
+      "result": "TP",
+      "ts": "2026-03-29T18:41:00.683787"
+    },
+    {
+      "symbol": "AVAX",
+      "side": "sell",
+      "entry": 8.7426,
+      "exit": 8.6422,
+      "pnl": 0.011483997895362788,
+      "result": "SL",
+      "ts": "2026-03-29T19:10:29.387163"
+    },
+    {
+      "symbol": "SOL",
+      "side": "sell",
+      "entry": 81.612,
+      "exit": 81.1695,
+      "pnl": 0.005421996765181535,
+      "result": "TP",
+      "ts": "2026-03-29T19:33:29.161875"
+    },
+    {
+      "symbol": "WLD",
+      "side": "sell",
+      "entry": 0.27163,
+      "exit": 0.27168,
+      "pnl": -0.00018407392408789346,
+      "result": "SL",
+      "ts": "2026-03-29T19:41:37.371965"
+    },
+    {
+      "symbol": "BTC",
+      "side": "sell",
+      "entry": 66426.0,
+      "exit": 66354.5,
+      "pnl": 0.001076385752566766,
+      "result": "SL",
+      "ts": "2026-03-29T19:53:57.431690"
+    },
+    {
+      "symbol": "BTC",
+      "side": "sell",
+      "entry": 66350.0,
+      "exit": 66365.5,
+      "pnl": -0.00023360964581763377,
+      "result": "SL",
+      "ts": "2026-03-29T20:15:20.002199"
+    },
+    {
+      "symbol": "ETH",
+      "side": "sell",
+      "entry": 1989.8,
+      "exit": 1998.35,
+      "pnl": -0.004296914262739951,
+      "result": "SL",
+      "ts": "2026-03-29T20:41:44.089155"
+    },
+    {
+      "symbol": "LINK",
+      "side": "sell",
+      "entry": 8.4413,
+      "exit": 8.44655,
+      "pnl": -0.0006219421179202491,
+      "result": "SL",
+      "ts": "2026-03-29T20:41:46.601720"
+    },
+    {
+      "symbol": "LINK",
+      "side": "buy",
+      "entry": 8.439,
+      "exit": 8.41985,
+      "pnl": -0.0022692262116364237,
+      "result": "TP",
+      "ts": "2026-03-29T22:02:08.213262"
+    },
+    {
+      "symbol": "AVAX",
+      "side": "buy",
+      "entry": 8.6276,
+      "exit": 8.6261,
+      "pnl": -0.00017386063331634023,
+      "result": "AGENT_CLOSE",
+      "ts": "2026-03-29T22:12:52.372575"
+    },
+    {
+      "symbol": "SOL",
+      "side": "sell",
+      "entry": 81.407,
+      "exit": 82.0015,
+      "pnl": -0.007302811797511227,
+      "result": "SL",
+      "ts": "2026-03-29T22:24:22.237278"
+    },
+    {
+      "symbol": "HYPE",
+      "side": "sell",
+      "entry": 38.781,
+      "exit": 38.8515,
+      "pnl": -0.0018179005182951103,
+      "result": "SL",
+      "ts": "2026-03-29T22:24:24.240939"
+    },
+    {
+      "symbol": "AVAX",
+      "side": "sell",
+      "entry": 8.6197,
+      "exit": 8.6634,
+      "pnl": -0.005069782010974791,
+      "result": "TP",
+      "ts": "2026-03-29T22:31:40.554275"
+    },
+    {
+      "symbol": "AVAX",
+      "side": "sell",
+      "entry": 8.6404,
+      "exit": 8.6151,
+      "pnl": 0.0029281051803156863,
+      "result": "SL",
+      "ts": "2026-03-30T00:20:45.981065"
+    },
+    {
+      "symbol": "HYPE",
+      "side": "sell",
+      "entry": 38.618,
+      "exit": 38.2825,
+      "pnl": 0.008687658604795775,
+      "result": "TP",
+      "ts": "2026-03-30T00:41:07.391317"
+    },
+    {
+      "symbol": "WLD",
+      "side": "sell",
+      "entry": 0.27589,
+      "exit": 0.27301,
+      "pnl": 0.010438943057015655,
+      "result": "TP",
+      "ts": "2026-03-30T00:41:09.791025"
+    },
+    {
+      "symbol": "BNB",
+      "side": "sell",
+      "entry": 609.034,
+      "exit": 599.19,
+      "pnl": 0.016163301227845962,
+      "result": "TP",
+      "ts": "2026-03-30T00:48:27.431816"
+    },
+    {
+      "symbol": "BTC",
+      "side": "sell",
+      "entry": 66341.0,
+      "exit": 65218.5,
+      "pnl": 0.016920154956964775,
+      "result": "TP",
+      "ts": "2026-03-30T00:48:30.469415"
+    },
+    {
+      "symbol": "SOL",
+      "side": "sell",
+      "entry": 81.44,
+      "exit": 81.1425,
+      "pnl": 0.0036529960707269086,
+      "result": "SL",
+      "ts": "2026-03-30T01:16:41.850784"
+    },
+    {
+      "symbol": "AVAX",
+      "side": "sell",
+      "entry": 8.4485,
+      "exit": 8.6054,
+      "pnl": -0.0185713440255667,
+      "result": "SL",
+      "ts": "2026-03-30T01:22:55.968851"
+    },
+    {
+      "symbol": "WLD",
+      "side": "sell",
+      "entry": 0.268,
+      "exit": 0.27151,
+      "pnl": -0.013097014925372975,
+      "result": "SL",
+      "ts": "2026-03-30T01:50:00.763315"
+    },
+    {
+      "symbol": "SOL",
+      "side": "sell",
+      "entry": 81.247,
+      "exit": 81.4285,
+      "pnl": -0.002233928637365069,
+      "result": "TP",
+      "ts": "2026-03-30T01:57:22.403153"
+    },
+    {
+      "symbol": "LINK",
+      "side": "sell",
+      "entry": 8.3029,
+      "exit": 8.41375,
+      "pnl": -0.013350756964434236,
+      "result": "AGENT_CLOSE",
+      "ts": "2026-03-30T02:14:59.608846"
+    },
+    {
+      "symbol": "ETH",
+      "side": "sell",
+      "entry": 1957.1,
+      "exit": 1981.55,
+      "pnl": -0.012492974298707295,
+      "result": "TP",
+      "ts": "2026-03-30T02:18:31.665528"
+    },
+    {
+      "symbol": "WLD",
+      "side": "sell",
+      "entry": 0.272,
+      "exit": 0.27564,
+      "pnl": -0.013382352941176383,
+      "result": "SL",
+      "ts": "2026-03-30T02:21:13.209854"
+    },
+    {
+      "symbol": "BNB",
+      "side": "sell",
+      "entry": 601.77,
+      "exit": 612.76,
+      "pnl": -0.01826279143194245,
+      "result": "TP",
+      "ts": "2026-03-30T02:25:47.427922"
+    },
+    {
+      "symbol": "AVAX",
+      "side": "sell",
+      "entry": 8.589,
+      "exit": 8.715,
+      "pnl": -0.014669926650366682,
+      "result": "TP",
+      "ts": "2026-03-30T02:25:49.413493"
+    },
+    {
+      "symbol": "BNB",
+      "side": "buy",
+      "entry": 609.28,
+      "exit": 609.1,
+      "pnl": -0.00029543067226882547,
+      "result": "AGENT_CLOSE",
+      "ts": "2026-03-30T02:45:11.145928"
+    },
+    {
+      "symbol": "LINK",
+      "side": "sell",
+      "entry": 8.44,
+      "exit": 8.51695,
+      "pnl": -0.009117298578199061,
+      "result": "TP",
+      "ts": "2026-03-30T03:08:22.600730"
+    },
+    {
+      "symbol": "HYPE",
+      "side": "sell",
+      "entry": 38.532,
+      "exit": 37.882,
+      "pnl": 0.016869095816464202,
+      "result": "SL",
+      "ts": "2026-03-30T03:28:02.054272"
+    },
+    {
+      "symbol": "WLD",
+      "side": "sell",
+      "entry": 0.2756,
+      "exit": 0.27543,
+      "pnl": 0.0006168359941944974,
+      "result": "SL",
+      "ts": "2026-03-30T03:28:04.261326"
+    },
+    {
+      "symbol": "SOL",
+      "side": "sell",
+      "entry": 81.817,
+      "exit": 82.6455,
+      "pnl": -0.010126257379273322,
+      "result": "SL",
+      "ts": "2026-03-30T03:35:21.179620"
+    },
+    {
+      "symbol": "BTC",
+      "side": "sell",
+      "entry": 66359.0,
+      "exit": 66725.5,
+      "pnl": -0.0055229885923537125,
+      "result": "SL",
+      "ts": "2026-03-30T03:49:53.831976"
+    },
+    {
+      "symbol": "ETH",
+      "side": "sell",
+      "entry": 2000.3,
+      "exit": 2038.05,
+      "pnl": -0.018872169174623806,
+      "result": "SL",
+      "ts": "2026-03-30T04:48:16.873944"
+    },
+    {
+      "symbol": "LINK",
+      "side": "buy",
+      "entry": 8.733,
+      "exit": 8.79455,
+      "pnl": 0.007047978930493377,
+      "result": "TP",
+      "ts": "2026-03-30T10:45:01.674826"
+    },
+    {
+      "symbol": "BTC",
+      "side": "buy",
+      "entry": 67289.9,
+      "exit": 67897.5,
+      "pnl": 0.009029586906801852,
+      "result": "AGENT_CLOSE",
+      "ts": "2026-03-30T14:35:18.405751"
+    },
+    {
+      "symbol": "WLD",
+      "side": "buy",
+      "entry": 0.28332,
+      "exit": 0.27568,
+      "pnl": -0.026965974869405742,
+      "result": "AGENT_CLOSE",
+      "ts": "2026-03-30T23:40:28.393673"
+    },
+    {
+      "symbol": "WLD",
+      "side": "buy",
+      "entry": 0.27623,
+      "exit": 0.27299,
+      "pnl": -0.011729355971472923,
+      "result": "AGENT_CLOSE",
+      "ts": "2026-03-31T12:37:59.955913"
+    },
+    {
+      "symbol": "WLD",
+      "side": "sell",
+      "entry": 0.2743,
+      "exit": 0.2733,
+      "pnl": 0.0036456434560699995,
+      "result": "TP",
+      "ts": "2026-03-31T14:11:09.166003"
+    },
+    {
+      "symbol": "BTC",
+      "side": "buy",
+      "entry": 67237.4,
+      "exit": 66852.5,
+      "pnl": -0.005724492618691297,
+      "result": "AGENT_CLOSE",
+      "ts": "2026-03-31T14:39:16.562484"
+    }
+  ],
+  "regime": {
+    "trend": "bear",
+    "volatility": "high",
+    "ts": "2026-04-01T08:10:27.420812"
+  },
+  "agent_messages": [
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=medium",
+      "ts": "2026-04-01T04:57:46.532085"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=high",
+      "ts": "2026-04-01T04:57:51.285184"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL AVAX: conf=0.30",
+      "ts": "2026-04-01T04:58:08.344853"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BNB: conf=0.72",
+      "ts": "2026-04-01T04:58:13.694542"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL LINK: conf=0.85",
+      "ts": "2026-04-01T04:58:19.248734"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL WLD: conf=0.30",
+      "ts": "2026-04-01T04:58:25.486131"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR AVAX: risk=medium",
+      "ts": "2026-04-01T04:58:31.513283"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BNB: risk=high",
+      "ts": "2026-04-01T04:58:36.886568"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR LINK: risk=high",
+      "ts": "2026-04-01T04:58:41.950139"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR WLD: risk=high",
+      "ts": "2026-04-01T04:58:46.667849"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS BTC: BEARISH \u2014 Selloff likely as demand falters and 'real' interest rates surge",
+      "ts": "2026-04-01T05:03:55.712962"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, \u00e9viter les longs altcoins et WLD",
+      "ts": "2026-04-01T05:03:57.913707"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL HYPE: conf=0.65",
+      "ts": "2026-04-01T05:04:15.021786"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.72",
+      "ts": "2026-04-01T05:04:19.854638"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.75",
+      "ts": "2026-04-01T05:04:24.766080"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.72",
+      "ts": "2026-04-01T05:04:29.449539"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR HYPE: risk=medium",
+      "ts": "2026-04-01T05:04:35.565262"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=medium",
+      "ts": "2026-04-01T05:04:41.670114"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=high",
+      "ts": "2026-04-01T05:04:47.588568"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=high",
+      "ts": "2026-04-01T05:04:52.522030"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL AVAX: conf=0.72",
+      "ts": "2026-04-01T05:05:08.261971"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BNB: conf=0.75",
+      "ts": "2026-04-01T05:05:13.423258"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL LINK: conf=0.75",
+      "ts": "2026-04-01T05:05:17.743217"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL WLD: conf=0.78",
+      "ts": "2026-04-01T05:05:22.996787"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR AVAX: risk=high",
+      "ts": "2026-04-01T05:05:28.358250"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BNB: risk=medium",
+      "ts": "2026-04-01T05:05:34.288988"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR LINK: risk=high",
+      "ts": "2026-04-01T05:05:38.958372"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR WLD: risk=medium",
+      "ts": "2026-04-01T05:05:45.013087"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS BTC: BEARISH \u2014 Selloff likely as demand falters and 'real' interest rates surge",
+      "ts": "2026-04-01T05:10:54.730272"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, \u00e9viter les longs altcoins et WLD",
+      "ts": "2026-04-01T05:10:56.507898"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.85",
+      "ts": "2026-04-01T05:11:12.011651"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.30",
+      "ts": "2026-04-01T05:11:18.119208"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL HYPE: conf=0.65",
+      "ts": "2026-04-01T05:11:24.110918"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.30",
+      "ts": "2026-04-01T05:11:30.347228"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=high",
+      "ts": "2026-04-01T05:11:35.895040"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=high",
+      "ts": "2026-04-01T05:11:40.354102"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR HYPE: risk=medium",
+      "ts": "2026-04-01T05:11:46.446422"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=medium",
+      "ts": "2026-04-01T05:11:51.790080"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL AVAX: conf=0.30",
+      "ts": "2026-04-01T05:12:08.046746"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BNB: conf=0.78",
+      "ts": "2026-04-01T05:12:12.534397"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL LINK: conf=0.30",
+      "ts": "2026-04-01T05:12:18.685821"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL WLD: conf=0.72",
+      "ts": "2026-04-01T05:12:23.038600"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR AVAX: risk=medium",
+      "ts": "2026-04-01T05:12:29.143688"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BNB: risk=high",
+      "ts": "2026-04-01T05:12:33.677451"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR LINK: risk=medium",
+      "ts": "2026-04-01T05:12:39.738209"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR WLD: risk=high",
+      "ts": "2026-04-01T05:12:45.743350"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS BTC: BEARISH \u2014 Selloff likely as demand falters and 'real' interest rates surge",
+      "ts": "2026-04-01T05:17:55.296964"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS AVAX: BEARISH \u2014 Cited for live post-quantum deployments, overshadowed by Algorand coverage",
+      "ts": "2026-04-01T05:17:55.299019"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, \u00e9viter les longs altcoins et WLD",
+      "ts": "2026-04-01T05:17:57.083329"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL HYPE: conf=0.65",
+      "ts": "2026-04-01T05:18:13.530682"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.72",
+      "ts": "2026-04-01T05:18:18.899587"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.85",
+      "ts": "2026-04-01T05:18:22.732420"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.30",
+      "ts": "2026-04-01T05:18:28.362364"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR HYPE: risk=high",
+      "ts": "2026-04-01T05:18:34.155092"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=high",
+      "ts": "2026-04-01T05:18:39.095289"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=high",
+      "ts": "2026-04-01T05:18:44.668397"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=medium",
+      "ts": "2026-04-01T05:18:50.697304"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL AVAX: conf=0.75",
+      "ts": "2026-04-01T05:19:06.217123"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BNB: conf=0.72",
+      "ts": "2026-04-01T05:19:10.667319"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL LINK: conf=0.72",
+      "ts": "2026-04-01T05:19:14.794788"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL WLD: conf=0.72",
+      "ts": "2026-04-01T05:19:20.735231"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR AVAX: risk=high",
+      "ts": "2026-04-01T05:19:25.910685"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BNB: risk=high",
+      "ts": "2026-04-01T05:19:29.627091"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR LINK: risk=high",
+      "ts": "2026-04-01T05:19:35.642890"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR WLD: risk=high",
+      "ts": "2026-04-01T05:19:41.306925"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS BTC: BEARISH \u2014 Selloff likely as demand falters and 'real' interest rates surge",
+      "ts": "2026-04-01T05:24:49.851995"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS ETH: BULLISH \u2014 Vitalik Buterin Says Binance 51% Attack on Ethereum Would Fail",
+      "ts": "2026-04-01T05:24:49.854104"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS BNB: BEARISH \u2014 Vitalik Buterin Says Binance 51% Attack on Ethereum Would Fail",
+      "ts": "2026-04-01T05:24:49.856134"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, \u00e9viter les longs altcoins et WLD",
+      "ts": "2026-04-01T05:24:52.025177"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL HYPE: conf=0.78",
+      "ts": "2026-04-01T05:25:08.708336"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.78",
+      "ts": "2026-04-01T05:25:13.174252"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.75",
+      "ts": "2026-04-01T05:25:18.905542"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.72",
+      "ts": "2026-04-01T05:25:23.207538"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR HYPE: risk=medium",
+      "ts": "2026-04-01T05:25:29.308585"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=high",
+      "ts": "2026-04-01T05:25:35.175770"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=medium",
+      "ts": "2026-04-01T05:25:41.206645"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=medium",
+      "ts": "2026-04-01T05:25:47.327957"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL AVAX: conf=0.72",
+      "ts": "2026-04-01T05:26:02.936108"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BNB: conf=0.75",
+      "ts": "2026-04-01T05:26:06.755523"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL LINK: conf=0.78",
+      "ts": "2026-04-01T05:26:12.017367"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL WLD: conf=0.72",
+      "ts": "2026-04-01T05:26:17.961582"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR AVAX: risk=high",
+      "ts": "2026-04-01T05:26:23.078715"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BNB: risk=high",
+      "ts": "2026-04-01T05:26:28.249647"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR LINK: risk=medium",
+      "ts": "2026-04-01T05:26:34.388407"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR WLD: risk=medium",
+      "ts": "2026-04-01T05:26:40.530201"
+    },
+    {
+      "from": "whales",
+      "to": "trader",
+      "content": "WHALE SIGNAL BTC: BEARISH \u2014 Plusieurs sorties massives vers les exchanges (accumulation de 4.6M, 3.6M, 2.7M) sugg\u00e8rent une pression de vente imminente. Les transferts inconnus vers inconnus indiquent une rotation de liquidit\u00e9s sans accumulation claire.",
+      "ts": "2026-04-01T05:31:52.352596"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS BTC: BEARISH \u2014 Selloff likely as demand falters and 'real' interest rates surge",
+      "ts": "2026-04-01T05:31:57.237699"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, \u00e9viter les longs altcoins et WLD",
+      "ts": "2026-04-01T05:31:59.449130"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.68",
+      "ts": "2026-04-01T05:32:14.961576"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL HYPE: conf=0.30",
+      "ts": "2026-04-01T05:32:21.157593"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.68",
+      "ts": "2026-04-01T05:32:26.424800"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.30",
+      "ts": "2026-04-01T05:32:32.151116"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=high",
+      "ts": "2026-04-01T05:32:37.545592"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR HYPE: risk=high",
+      "ts": "2026-04-01T05:32:42.684708"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=medium",
+      "ts": "2026-04-01T05:32:48.854735"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=high",
+      "ts": "2026-04-01T05:32:53.316181"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL AVAX: conf=0.72",
+      "ts": "2026-04-01T05:33:09.123247"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BNB: conf=0.75",
+      "ts": "2026-04-01T05:33:14.853531"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL LINK: conf=0.72",
+      "ts": "2026-04-01T05:33:18.937352"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL WLD: conf=0.72",
+      "ts": "2026-04-01T05:33:25.076531"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR AVAX: risk=medium",
+      "ts": "2026-04-01T05:33:31.191171"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BNB: risk=medium",
+      "ts": "2026-04-01T05:33:37.256030"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR LINK: risk=medium",
+      "ts": "2026-04-01T05:33:43.359595"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR WLD: risk=high",
+      "ts": "2026-04-01T05:33:49.179938"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS BTC: BEARISH \u2014 Selloff likely as demand falters and 'real' interest rates surge",
+      "ts": "2026-04-01T05:38:58.540866"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS AVAX: BEARISH \u2014 Cited for live post-quantum deployments amid quantum threat fears",
+      "ts": "2026-04-01T05:38:58.542851"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, \u00e9viter les longs altcoins et WLD",
+      "ts": "2026-04-01T05:39:00.730936"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.72",
+      "ts": "2026-04-01T05:39:16.455162"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.75",
+      "ts": "2026-04-01T05:39:20.515056"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL HYPE: conf=0.78",
+      "ts": "2026-04-01T05:39:25.140458"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.78",
+      "ts": "2026-04-01T05:39:29.695425"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=high",
+      "ts": "2026-04-01T05:39:35.472981"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=medium",
+      "ts": "2026-04-01T05:39:41.450118"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR HYPE: risk=medium",
+      "ts": "2026-04-01T05:39:47.576340"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=high",
+      "ts": "2026-04-01T05:39:52.830376"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL AVAX: conf=0.72",
+      "ts": "2026-04-01T05:40:09.402466"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BNB: conf=0.72",
+      "ts": "2026-04-01T05:40:15.488270"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL LINK: conf=0.72",
+      "ts": "2026-04-01T05:40:20.610959"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL WLD: conf=0.72",
+      "ts": "2026-04-01T05:40:25.730488"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR AVAX: risk=medium",
+      "ts": "2026-04-01T05:40:31.891231"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BNB: risk=medium",
+      "ts": "2026-04-01T05:40:38.052039"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR LINK: risk=high",
+      "ts": "2026-04-01T05:40:43.544033"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR WLD: risk=high",
+      "ts": "2026-04-01T05:40:49.130567"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS BTC: BEARISH \u2014 Selloff likely as demand falters and 'real' interest rates surge",
+      "ts": "2026-04-01T05:45:58.852551"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS AVAX: BEARISH \u2014 Cited for live post-quantum deployments amid quantum threat concerns",
+      "ts": "2026-04-01T05:45:58.854518"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, \u00e9viter les longs altcoins et WLD",
+      "ts": "2026-04-01T05:46:00.672011"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.72",
+      "ts": "2026-04-01T05:46:17.757617"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.65",
+      "ts": "2026-04-01T05:46:22.488700"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.65",
+      "ts": "2026-04-01T05:46:27.694463"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL HYPE: conf=0.75",
+      "ts": "2026-04-01T05:46:32.061148"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=high",
+      "ts": "2026-04-01T05:46:37.894645"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=medium",
+      "ts": "2026-04-01T05:46:44.044180"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=high",
+      "ts": "2026-04-01T05:46:49.520380"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR HYPE: risk=medium",
+      "ts": "2026-04-01T05:46:55.635452"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL AVAX: conf=0.78",
+      "ts": "2026-04-01T05:47:12.708800"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BNB: conf=0.75",
+      "ts": "2026-04-01T05:47:17.105009"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL LINK: conf=0.30",
+      "ts": "2026-04-01T05:47:23.352381"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL WLD: conf=0.30",
+      "ts": "2026-04-01T05:47:29.565796"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR AVAX: risk=high",
+      "ts": "2026-04-01T05:47:34.647523"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BNB: risk=high",
+      "ts": "2026-04-01T05:47:40.233409"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR LINK: risk=medium",
+      "ts": "2026-04-01T05:47:46.344825"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR WLD: risk=high",
+      "ts": "2026-04-01T05:47:51.820002"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS BTC: BEARISH \u2014 Selloff likely as demand falters and 'real' interest rates surge",
+      "ts": "2026-04-01T05:53:01.971419"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS SOL: BEARISH \u2014 Quantum threats cited more than Bitcoin and Ethereum",
+      "ts": "2026-04-01T05:53:01.973518"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS AVAX: BEARISH \u2014 Quantum threats cited more than Bitcoin and Ethereum",
+      "ts": "2026-04-01T05:53:01.975601"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, \u00e9viter les longs altcoins et WLD",
+      "ts": "2026-04-01T05:53:03.785463"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL HYPE: conf=0.30",
+      "ts": "2026-04-01T05:53:20.952631"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.75",
+      "ts": "2026-04-01T05:53:26.229314"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.75",
+      "ts": "2026-04-01T05:53:30.533931"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.75",
+      "ts": "2026-04-01T05:53:35.306211"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR HYPE: risk=high",
+      "ts": "2026-04-01T05:53:39.800519"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=medium",
+      "ts": "2026-04-01T05:53:45.807782"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=medium",
+      "ts": "2026-04-01T05:53:51.779839"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=high",
+      "ts": "2026-04-01T05:53:57.191859"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL AVAX: conf=0.82",
+      "ts": "2026-04-01T05:54:12.883232"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BNB: conf=0.75",
+      "ts": "2026-04-01T05:54:17.915012"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL LINK: conf=0.72",
+      "ts": "2026-04-01T05:54:23.684667"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL WLD: conf=0.78",
+      "ts": "2026-04-01T05:54:29.240325"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR AVAX: risk=medium",
+      "ts": "2026-04-01T05:54:35.360641"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BNB: risk=medium",
+      "ts": "2026-04-01T05:54:41.395397"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR LINK: risk=high",
+      "ts": "2026-04-01T05:54:47.101136"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR WLD: risk=high",
+      "ts": "2026-04-01T05:54:52.781468"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS BTC: BEARISH \u2014 Selloff likely as demand falters and 'real' interest rates surge",
+      "ts": "2026-04-01T06:00:05.028782"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS SOL: BEARISH \u2014 Quantum threat coverage exceeds Bitcoin and Ethereum",
+      "ts": "2026-04-01T06:00:05.030718"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS AVAX: BEARISH \u2014 Quantum threat coverage exceeds Bitcoin and Ethereum",
+      "ts": "2026-04-01T06:00:05.032662"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, \u00e9viter les longs altcoins et WLD",
+      "ts": "2026-04-01T06:00:07.245465"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.72",
+      "ts": "2026-04-01T06:00:24.048779"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.72",
+      "ts": "2026-04-01T06:00:29.387142"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.78",
+      "ts": "2026-04-01T06:00:34.100735"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL HYPE: conf=0.68",
+      "ts": "2026-04-01T06:00:38.193995"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=high",
+      "ts": "2026-04-01T06:00:43.204121"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=medium",
+      "ts": "2026-04-01T06:00:49.269634"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=medium",
+      "ts": "2026-04-01T06:00:55.218091"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR HYPE: risk=medium",
+      "ts": "2026-04-01T06:01:01.327328"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL AVAX: conf=0.78",
+      "ts": "2026-04-01T06:01:18.361119"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BNB: conf=0.72",
+      "ts": "2026-04-01T06:01:23.341266"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL LINK: conf=0.75",
+      "ts": "2026-04-01T06:01:27.646268"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL WLD: conf=0.78",
+      "ts": "2026-04-01T06:01:32.204260"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR AVAX: risk=medium",
+      "ts": "2026-04-01T06:01:38.343634"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BNB: risk=high",
+      "ts": "2026-04-01T06:01:43.746745"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR LINK: risk=high",
+      "ts": "2026-04-01T06:01:48.670492"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR WLD: risk=medium",
+      "ts": "2026-04-01T06:01:54.792660"
+    },
+    {
+      "from": "whales",
+      "to": "trader",
+      "content": "WHALE SIGNAL BTC: BEARISH \u2014 Volume \u00e9lev\u00e9 de sorties d'\u00e9changes vers des portefeuilles inconnus (accumulation) et transferts inter-walves sugg\u00e8rent une rotation de capitaux ou une pr\u00e9paration \u00e0 une vente massive. Les transferts inconnus\u2192inconnus indiquent souvent une consolidation avant une distribution.",
+      "ts": "2026-04-01T06:06:59.881708"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS BTC: BEARISH \u2014 Selloff likely as demand falters and 'real' interest rates surge",
+      "ts": "2026-04-01T06:07:04.691723"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS SOL: BEARISH \u2014 Quantum threats coverage high, less than Algorand",
+      "ts": "2026-04-01T06:07:04.693655"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS AVAX: BEARISH \u2014 Quantum threats coverage high, less than Algorand",
+      "ts": "2026-04-01T06:07:04.695556"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, \u00e9viter les longs altcoins et WLD",
+      "ts": "2026-04-01T06:07:06.906226"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL HYPE: conf=0.78",
+      "ts": "2026-04-01T06:07:21.784397"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.72",
+      "ts": "2026-04-01T06:07:26.799087"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.30",
+      "ts": "2026-04-01T06:07:33.039730"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.75",
+      "ts": "2026-04-01T06:07:37.262666"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR HYPE: risk=high",
+      "ts": "2026-04-01T06:07:42.705467"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=high",
+      "ts": "2026-04-01T06:07:48.441172"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=medium",
+      "ts": "2026-04-01T06:07:54.462626"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=medium",
+      "ts": "2026-04-01T06:08:00.424583"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL AVAX: conf=0.82",
+      "ts": "2026-04-01T06:08:16.769893"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BNB: conf=0.72",
+      "ts": "2026-04-01T06:08:22.310568"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL LINK: conf=0.75",
+      "ts": "2026-04-01T06:08:27.574390"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL WLD: conf=0.72",
+      "ts": "2026-04-01T06:08:33.264776"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR AVAX: risk=high",
+      "ts": "2026-04-01T06:08:38.841807"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BNB: risk=high",
+      "ts": "2026-04-01T06:08:44.809818"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR LINK: risk=high",
+      "ts": "2026-04-01T06:08:50.717559"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR WLD: risk=medium",
+      "ts": "2026-04-01T06:08:56.868176"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS BTC: BEARISH \u2014 Selloff likely as demand falters and 'real' interest rates surge",
+      "ts": "2026-04-01T06:14:06.624952"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, \u00e9viter les longs altcoins et WLD",
+      "ts": "2026-04-01T06:14:08.831854"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.65",
+      "ts": "2026-04-01T06:14:23.794728"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL HYPE: conf=0.30",
+      "ts": "2026-04-01T06:14:29.998020"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.72",
+      "ts": "2026-04-01T06:14:34.879085"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.72",
+      "ts": "2026-04-01T06:14:40.739205"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=high",
+      "ts": "2026-04-01T06:14:45.882526"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR HYPE: risk=medium",
+      "ts": "2026-04-01T06:14:51.966985"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=medium",
+      "ts": "2026-04-01T06:14:58.075677"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=medium",
+      "ts": "2026-04-01T06:15:04.231016"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL AVAX: conf=0.72",
+      "ts": "2026-04-01T06:15:21.309825"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BNB: conf=0.75",
+      "ts": "2026-04-01T06:15:26.504487"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL LINK: conf=0.30",
+      "ts": "2026-04-01T06:15:32.722457"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL WLD: conf=0.72",
+      "ts": "2026-04-01T06:15:38.695578"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR AVAX: risk=medium",
+      "ts": "2026-04-01T06:15:44.891722"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BNB: risk=high",
+      "ts": "2026-04-01T06:15:50.382484"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR LINK: risk=medium",
+      "ts": "2026-04-01T06:15:56.183245"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR WLD: risk=medium",
+      "ts": "2026-04-01T06:16:02.331832"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS BTC: BEARISH \u2014 Selloff likely as demand falters and 'real' interest rates surge",
+      "ts": "2026-04-01T06:21:11.678407"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, \u00e9viter les longs altcoins et WLD",
+      "ts": "2026-04-01T06:21:13.884770"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.72",
+      "ts": "2026-04-01T06:21:30.549980"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.75",
+      "ts": "2026-04-01T06:21:35.290352"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.75",
+      "ts": "2026-04-01T06:21:39.355616"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL HYPE: conf=0.85",
+      "ts": "2026-04-01T06:21:44.413730"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=medium",
+      "ts": "2026-04-01T06:21:50.521177"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=high",
+      "ts": "2026-04-01T06:21:56.182445"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=high",
+      "ts": "2026-04-01T06:22:00.629169"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR HYPE: risk=medium",
+      "ts": "2026-04-01T06:22:06.609356"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL AVAX: conf=0.75",
+      "ts": "2026-04-01T06:22:22.783155"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BNB: conf=0.78",
+      "ts": "2026-04-01T06:22:27.606986"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL LINK: conf=0.75",
+      "ts": "2026-04-01T06:22:32.640039"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL WLD: conf=0.30",
+      "ts": "2026-04-01T06:22:38.865020"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR AVAX: risk=high",
+      "ts": "2026-04-01T06:22:44.577801"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BNB: risk=high",
+      "ts": "2026-04-01T06:22:50.235527"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR LINK: risk=high",
+      "ts": "2026-04-01T06:22:56.112847"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR WLD: risk=high",
+      "ts": "2026-04-01T06:23:00.204775"
+    },
+    {
+      "from": "memory_agent",
+      "to": "orchestrator",
+      "content": "FEEDBACK: R\u00e9duire drastiquement l'exposition SELL sur les altcoins majeurs (WLD, SOL, ETH) tant que le ratio de profit n'est pas am\u00e9lior\u00e9. | Mettre en place des stops-loss stricts d\u00e8s l'entr\u00e9e pour limiter les pertes \u00e0 -0.5% maximum. | \u00c9viter les trades BUY sur WLD tant que la tendance n'est pas confirm\u00e9e par un rebond technique.",
+      "ts": "2026-04-01T06:27:06.576689"
+    },
+    {
+      "from": "memory_agent",
+      "to": "trader",
+      "content": "FEEDBACK: R\u00e9duire drastiquement l'exposition SELL sur les altcoins majeurs (WLD, SOL, ETH) tant que le ratio de profit n'est pas am\u00e9lior\u00e9. | Mettre en place des stops-loss stricts d\u00e8s l'entr\u00e9e pour limiter les pertes \u00e0 -0.5% maximum. | \u00c9viter les trades BUY sur WLD tant que la tendance n'est pas confirm\u00e9e par un rebond technique.",
+      "ts": "2026-04-01T06:27:06.579088"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS BTC: BEARISH \u2014 Selloff likely as demand falters and 'real' interest rates surge",
+      "ts": "2026-04-01T06:28:15.784939"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS AVAX: BEARISH \u2014 Quantum threats cited more than Bitcoin and Ethereum",
+      "ts": "2026-04-01T06:28:15.787191"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, \u00e9viter les longs altcoins et WLD",
+      "ts": "2026-04-01T06:28:18.023421"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.75",
+      "ts": "2026-04-01T06:28:33.914692"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.75",
+      "ts": "2026-04-01T06:28:39.610449"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.75",
+      "ts": "2026-04-01T06:28:44.157258"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL HYPE: conf=0.78",
+      "ts": "2026-04-01T06:28:50.120276"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=high",
+      "ts": "2026-04-01T06:28:55.338518"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=high",
+      "ts": "2026-04-01T06:29:00.545966"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=high",
+      "ts": "2026-04-01T06:29:05.508228"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR HYPE: risk=high",
+      "ts": "2026-04-01T06:29:11.394403"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL AVAX: conf=0.72",
+      "ts": "2026-04-01T06:29:27.897352"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BNB: conf=0.72",
+      "ts": "2026-04-01T06:29:33.355106"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL LINK: conf=0.78",
+      "ts": "2026-04-01T06:29:38.593976"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL WLD: conf=0.65",
+      "ts": "2026-04-01T06:29:42.842399"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR AVAX: risk=medium",
+      "ts": "2026-04-01T06:29:48.977226"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BNB: risk=high",
+      "ts": "2026-04-01T06:29:54.159468"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR LINK: risk=high",
+      "ts": "2026-04-01T06:29:59.451055"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR WLD: risk=high",
+      "ts": "2026-04-01T06:30:04.679212"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS BTC: BEARISH \u2014 Selloff likely as demand falters and 'real' interest rates surge",
+      "ts": "2026-04-01T06:35:12.095768"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS SOL: BEARISH \u2014 Quantum threat coverage exceeds Bitcoin and Ethereum",
+      "ts": "2026-04-01T06:35:12.097743"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS AVAX: BEARISH \u2014 Quantum threat coverage exceeds Bitcoin and Ethereum",
+      "ts": "2026-04-01T06:35:12.099685"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, \u00e9viter les longs altcoins et WLD",
+      "ts": "2026-04-01T06:35:14.347239"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.30",
+      "ts": "2026-04-01T06:35:32.224765"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.82",
+      "ts": "2026-04-01T06:35:37.114902"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL HYPE: conf=0.78",
+      "ts": "2026-04-01T06:35:42.730207"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.72",
+      "ts": "2026-04-01T06:35:47.769244"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=medium",
+      "ts": "2026-04-01T06:35:53.864612"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=high",
+      "ts": "2026-04-01T06:35:59.865148"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR HYPE: risk=high",
+      "ts": "2026-04-01T06:36:05.643333"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=high",
+      "ts": "2026-04-01T06:36:11.066368"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL AVAX: conf=0.72",
+      "ts": "2026-04-01T06:36:26.352865"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BNB: conf=0.30",
+      "ts": "2026-04-01T06:36:32.456478"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL LINK: conf=0.78",
+      "ts": "2026-04-01T06:36:37.622607"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL WLD: conf=0.72",
+      "ts": "2026-04-01T06:36:42.579848"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR AVAX: risk=medium",
+      "ts": "2026-04-01T06:36:48.717693"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BNB: risk=high",
+      "ts": "2026-04-01T06:36:53.146019"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR LINK: risk=medium",
+      "ts": "2026-04-01T06:36:59.195442"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR WLD: risk=medium",
+      "ts": "2026-04-01T06:37:05.331688"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS BTC: BEARISH \u2014 Selloff likely as demand falters and 'real' interest rates surge",
+      "ts": "2026-04-01T06:42:15.809933"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS AVAX: BEARISH \u2014 Cited for live post-quantum deployments, overshadowed by Algorand coverage",
+      "ts": "2026-04-01T06:42:15.811978"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, \u00e9viter les longs altcoins et WLD",
+      "ts": "2026-04-01T06:42:18.097197"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.85",
+      "ts": "2026-04-01T06:42:34.961951"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL HYPE: conf=0.78",
+      "ts": "2026-04-01T06:42:39.091347"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.75",
+      "ts": "2026-04-01T06:42:43.340955"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.72",
+      "ts": "2026-04-01T06:42:48.761450"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=high",
+      "ts": "2026-04-01T06:42:54.056966"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR HYPE: risk=medium",
+      "ts": "2026-04-01T06:43:00.405071"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=high",
+      "ts": "2026-04-01T06:43:06.611294"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=high",
+      "ts": "2026-04-01T06:43:12.221180"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL AVAX: conf=0.78",
+      "ts": "2026-04-01T06:43:29.059447"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BNB: conf=0.85",
+      "ts": "2026-04-01T06:43:33.767127"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL LINK: conf=0.78",
+      "ts": "2026-04-01T06:43:39.567424"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL WLD: conf=0.72",
+      "ts": "2026-04-01T06:43:45.763948"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR AVAX: risk=high",
+      "ts": "2026-04-01T06:43:52.120827"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BNB: risk=high",
+      "ts": "2026-04-01T06:43:57.569335"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR LINK: risk=medium",
+      "ts": "2026-04-01T06:44:03.895151"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR WLD: risk=medium",
+      "ts": "2026-04-01T06:44:10.264065"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS BTC: BEARISH \u2014 Selloff likely as demand falters and 'real' interest rates surge",
+      "ts": "2026-04-01T06:49:20.898370"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS SOL: BEARISH \u2014 Quantum threat coverage exceeds Bitcoin and Ethereum",
+      "ts": "2026-04-01T06:49:20.900701"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS HYPE: BEARISH \u2014 Quantum threat coverage exceeds Bitcoin and Ethereum",
+      "ts": "2026-04-01T06:49:20.903008"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS AVAX: BEARISH \u2014 Quantum threat coverage exceeds Bitcoin and Ethereum",
+      "ts": "2026-04-01T06:49:20.904927"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, \u00e9viter les longs altcoins et WLD",
+      "ts": "2026-04-01T06:49:23.189856"
+    },
+    {
+      "from": "whales",
+      "to": "trader",
+      "content": "WHALE SIGNAL BTC: BEARISH \u2014 Plusieurs grosses sorties vers les exchanges (45.5M, 45.6M, 2.8M) indiquent une pression de vente potentielle. Les transferts inconnus massifs sugg\u00e8rent une accumulation ou une redistribution avant une vente.",
+      "ts": "2026-04-01T06:49:37.784197"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS BTC: BEARISH \u2014 Selloff likely as demand falters and 'real' interest rates surge",
+      "ts": "2026-04-01T06:49:46.003261"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS SOL: BEARISH \u2014 Quantum threat coverage exceeds Bitcoin and Ethereum",
+      "ts": "2026-04-01T06:49:46.005187"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS HYPE: BEARISH \u2014 Quantum threat coverage exceeds Bitcoin and Ethereum",
+      "ts": "2026-04-01T06:49:46.007076"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS AVAX: BEARISH \u2014 Quantum threat coverage exceeds Bitcoin and Ethereum",
+      "ts": "2026-04-01T06:49:46.008980"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, \u00e9viter les longs altcoins et WLD",
+      "ts": "2026-04-01T06:49:50.677386"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.75",
+      "ts": "2026-04-01T06:50:25.679433"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL HYPE: conf=0.30",
+      "ts": "2026-04-01T06:50:36.678929"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.82",
+      "ts": "2026-04-01T06:50:44.103596"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.72",
+      "ts": "2026-04-01T06:50:51.069940"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=medium",
+      "ts": "2026-04-01T06:50:57.805766"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR HYPE: risk=high",
+      "ts": "2026-04-01T06:51:05.096393"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=high",
+      "ts": "2026-04-01T06:51:59.268618"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=high",
+      "ts": "2026-04-01T06:52:10.728298"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL AVAX: conf=0.78",
+      "ts": "2026-04-01T06:53:14.988782"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BNB: conf=0.72",
+      "ts": "2026-04-01T06:53:30.425924"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR AVAX: risk=high",
+      "ts": "2026-04-01T06:53:42.741815"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL LINK: conf=0.72",
+      "ts": "2026-04-01T06:53:48.195217"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BNB: risk=high",
+      "ts": "2026-04-01T06:53:54.176487"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS BTC: BEARISH \u2014 Selloff likely as demand falters and 'real' interest rates surge",
+      "ts": "2026-04-01T06:54:26.482644"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, \u00e9viter les longs altcoins et WLD",
+      "ts": "2026-04-01T06:54:28.720972"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL HYPE: conf=0.30",
+      "ts": "2026-04-01T06:54:46.710135"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.72",
+      "ts": "2026-04-01T06:54:50.978751"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.78",
+      "ts": "2026-04-01T06:54:55.398391"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.30",
+      "ts": "2026-04-01T06:55:01.620402"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR HYPE: risk=high",
+      "ts": "2026-04-01T06:55:05.926370"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=high",
+      "ts": "2026-04-01T06:55:11.288217"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=high",
+      "ts": "2026-04-01T06:55:50.245472"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=high",
+      "ts": "2026-04-01T06:56:15.700682"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL AVAX: conf=0.72",
+      "ts": "2026-04-01T06:56:55.522040"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BNB: conf=0.75",
+      "ts": "2026-04-01T06:57:00.545656"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL LINK: conf=0.78",
+      "ts": "2026-04-01T06:57:06.729666"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR AVAX: risk=high",
+      "ts": "2026-04-01T06:57:12.013879"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BNB: risk=high",
+      "ts": "2026-04-01T06:57:18.118121"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR LINK: risk=medium",
+      "ts": "2026-04-01T06:58:05.287874"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL WLD: conf=0.72",
+      "ts": "2026-04-01T06:58:26.503760"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR WLD: risk=medium",
+      "ts": "2026-04-01T06:58:33.091233"
+    },
+    {
+      "from": "memory_agent",
+      "to": "orchestrator",
+      "content": "FEEDBACK: R\u00e9duire la fr\u00e9quence des trades sur les altcoins \u00e0 haute volatilit\u00e9 (WLD, SOL, ETH) jusqu'\u00e0 stabilisation du ratio de gain | \u00c9viter les revers de position (BUY/SELL) sur le m\u00eame actif dans un laps de temps court (< 24h) | Revoir la gestion des stops-loss sur les positions SELL qui ont d\u00e9pass\u00e9 -1.5% avant cl\u00f4ture",
+      "ts": "2026-04-01T07:00:14.237197"
+    },
+    {
+      "from": "memory_agent",
+      "to": "trader",
+      "content": "FEEDBACK: R\u00e9duire la fr\u00e9quence des trades sur les altcoins \u00e0 haute volatilit\u00e9 (WLD, SOL, ETH) jusqu'\u00e0 stabilisation du ratio de gain | \u00c9viter les revers de position (BUY/SELL) sur le m\u00eame actif dans un laps de temps court (< 24h) | Revoir la gestion des stops-loss sur les positions SELL qui ont d\u00e9pass\u00e9 -1.5% avant cl\u00f4ture",
+      "ts": "2026-04-01T07:00:14.239396"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS BTC: BEARISH \u2014 Selloff likely as demand falters and 'real' interest rates surge",
+      "ts": "2026-04-01T07:04:48.158066"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, \u00e9viter les longs altcoins et WLD",
+      "ts": "2026-04-01T07:04:50.410401"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL HYPE: conf=0.65",
+      "ts": "2026-04-01T07:05:06.958414"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.30",
+      "ts": "2026-04-01T07:05:13.453248"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.72",
+      "ts": "2026-04-01T07:05:18.926850"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.75",
+      "ts": "2026-04-01T07:05:25.065525"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR HYPE: risk=high",
+      "ts": "2026-04-01T07:05:30.865859"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=medium",
+      "ts": "2026-04-01T07:05:36.413949"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=high",
+      "ts": "2026-04-01T07:06:26.978737"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=high",
+      "ts": "2026-04-01T07:06:34.175841"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL AVAX: conf=0.82",
+      "ts": "2026-04-01T07:07:29.597666"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BNB: conf=0.72",
+      "ts": "2026-04-01T07:07:38.398267"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR AVAX: risk=high",
+      "ts": "2026-04-01T07:07:44.470967"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL LINK: conf=0.72",
+      "ts": "2026-04-01T07:07:49.172517"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BNB: risk=high",
+      "ts": "2026-04-01T07:07:58.267650"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR LINK: risk=medium",
+      "ts": "2026-04-01T07:08:33.188298"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL WLD: conf=0.72",
+      "ts": "2026-04-01T07:09:02.594702"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR WLD: risk=medium",
+      "ts": "2026-04-01T07:09:08.998315"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS BTC: BEARISH \u2014 Selloff likely as demand falters and 'real' interest rates surge",
+      "ts": "2026-04-01T07:15:19.824638"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS HYPE: BEARISH \u2014 Google Quantum AI just published a landmark paper on quantum threats to every major blockchain",
+      "ts": "2026-04-01T07:15:19.826652"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS AVAX: BEARISH \u2014 Google Quantum AI just published a landmark paper on quantum threats to every major blockchain",
+      "ts": "2026-04-01T07:15:19.828667"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, \u00e9viter les longs altcoins et WLD",
+      "ts": "2026-04-01T07:15:22.041213"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.78",
+      "ts": "2026-04-01T07:15:39.174956"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.78",
+      "ts": "2026-04-01T07:15:44.778005"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.75",
+      "ts": "2026-04-01T07:15:49.391795"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL HYPE: conf=0.72",
+      "ts": "2026-04-01T07:15:55.134881"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=medium",
+      "ts": "2026-04-01T07:16:01.398738"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=high",
+      "ts": "2026-04-01T07:16:07.156206"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=high",
+      "ts": "2026-04-01T07:16:44.032487"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR HYPE: risk=high",
+      "ts": "2026-04-01T07:17:12.404114"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL AVAX: conf=0.72",
+      "ts": "2026-04-01T07:17:56.636721"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BNB: conf=0.72",
+      "ts": "2026-04-01T07:18:01.407994"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL LINK: conf=0.78",
+      "ts": "2026-04-01T07:18:06.391880"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR AVAX: risk=medium",
+      "ts": "2026-04-01T07:18:12.546685"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BNB: risk=high",
+      "ts": "2026-04-01T07:18:18.427669"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR LINK: risk=high",
+      "ts": "2026-04-01T07:18:41.839751"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL WLD: conf=0.72",
+      "ts": "2026-04-01T07:19:15.764341"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR WLD: risk=high",
+      "ts": "2026-04-01T07:19:21.410300"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS BTC: BEARISH \u2014 Selloff likely as demand falters and 'real' interest rates surge",
+      "ts": "2026-04-01T07:25:55.206827"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS SOL: BEARISH \u2014 Quantum threats coverage exceeds Bitcoin and Ethereum",
+      "ts": "2026-04-01T07:25:55.208934"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS AVAX: BEARISH \u2014 Quantum threats coverage exceeds Bitcoin and Ethereum",
+      "ts": "2026-04-01T07:25:55.210952"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, \u00e9viter les longs altcoins et WLD",
+      "ts": "2026-04-01T07:25:57.464751"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL HYPE: conf=0.72",
+      "ts": "2026-04-01T07:26:13.429848"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.78",
+      "ts": "2026-04-01T07:26:18.781209"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.75",
+      "ts": "2026-04-01T07:26:24.492381"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.78",
+      "ts": "2026-04-01T07:26:30.104169"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR HYPE: risk=high",
+      "ts": "2026-04-01T07:26:34.810974"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=high",
+      "ts": "2026-04-01T07:26:40.338229"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=high",
+      "ts": "2026-04-01T07:26:46.927587"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS BTC: BEARISH \u2014 Selloff likely as demand falters and 'real' interest rates surge",
+      "ts": "2026-04-01T07:27:55.728388"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS AVAX: BEARISH \u2014 Cited for live post-quantum deployments, overshadowed by Algorand coverage",
+      "ts": "2026-04-01T07:27:55.730527"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, \u00e9viter les longs altcoins et WLD",
+      "ts": "2026-04-01T07:27:59.125282"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.78",
+      "ts": "2026-04-01T07:28:33.875895"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.82",
+      "ts": "2026-04-01T07:28:56.758510"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL HYPE: conf=0.72",
+      "ts": "2026-04-01T07:29:32.779514"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.85",
+      "ts": "2026-04-01T07:30:00.163259"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=medium",
+      "ts": "2026-04-01T07:30:11.170084"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=high",
+      "ts": "2026-04-01T07:30:21.842933"
+    },
+    {
+      "from": "whales",
+      "to": "trader",
+      "content": "WHALE SIGNAL BTC: BEARISH \u2014 Flux massifs vers les exchanges (3.0M + 0.7M + 1.0M + 1.8M + 1.3M = 7.8M$) indiquent une pression de vente potentielle. Les transferts inconnus vers inconnus sugg\u00e8rent une accumulation ou une pr\u00e9paration de vente.",
+      "ts": "2026-04-01T07:35:40.653600"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS BTC: BEARISH \u2014 Selloff likely as demand falters and 'real' interest rates surge",
+      "ts": "2026-04-01T07:35:45.768221"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, \u00e9viter les longs altcoins et WLD",
+      "ts": "2026-04-01T07:35:48.047169"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL HYPE: conf=0.65",
+      "ts": "2026-04-01T07:36:05.544447"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.78",
+      "ts": "2026-04-01T07:36:11.397233"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.30",
+      "ts": "2026-04-01T07:36:17.880100"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.30",
+      "ts": "2026-04-01T07:36:24.342442"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR HYPE: risk=medium",
+      "ts": "2026-04-01T07:36:30.706295"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=medium",
+      "ts": "2026-04-01T07:36:37.300019"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=medium",
+      "ts": "2026-04-01T07:37:07.329525"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=high",
+      "ts": "2026-04-01T07:37:13.457632"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL AVAX: conf=0.78",
+      "ts": "2026-04-01T07:37:41.742121"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR AVAX: risk=medium",
+      "ts": "2026-04-01T07:37:53.983634"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL LINK: conf=0.85",
+      "ts": "2026-04-01T07:38:01.505239"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BNB: conf=0.75",
+      "ts": "2026-04-01T07:38:06.178433"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL WLD: conf=0.72",
+      "ts": "2026-04-01T07:38:11.856034"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR LINK: risk=high",
+      "ts": "2026-04-01T07:38:18.375547"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BNB: risk=high",
+      "ts": "2026-04-01T07:38:29.063470"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR WLD: risk=high",
+      "ts": "2026-04-01T07:38:54.039643"
+    },
+    {
+      "from": "memory_agent",
+      "to": "orchestrator",
+      "content": "FEEDBACK: R\u00e9duire drastiquement l'exposition SELL sur les actifs \u00e0 forte volatilit\u00e9 (ETH, SOL, BNB) jusqu'\u00e0 confirmation d'un bas technique. | \u00c9viter les trades BUY/SELL rapides sur WLD en raison d'une volatilit\u00e9 excessive et d'un manque de clart\u00e9 sur la direction. | Am\u00e9liorer le filtrage d'entr\u00e9e en int\u00e9grant des indicateurs de momentum (RSI, MACD) pour \u00e9viter les contre-tendances sur les altcoins.",
+      "ts": "2026-04-01T07:39:31.245212"
+    },
+    {
+      "from": "memory_agent",
+      "to": "trader",
+      "content": "FEEDBACK: R\u00e9duire drastiquement l'exposition SELL sur les actifs \u00e0 forte volatilit\u00e9 (ETH, SOL, BNB) jusqu'\u00e0 confirmation d'un bas technique. | \u00c9viter les trades BUY/SELL rapides sur WLD en raison d'une volatilit\u00e9 excessive et d'un manque de clart\u00e9 sur la direction. | Am\u00e9liorer le filtrage d'entr\u00e9e en int\u00e9grant des indicateurs de momentum (RSI, MACD) pour \u00e9viter les contre-tendances sur les altcoins.",
+      "ts": "2026-04-01T07:39:31.247419"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS BTC: BEARISH \u2014 Google Quantum AI paper highlights quantum threats and dormant BTC risks",
+      "ts": "2026-04-01T07:44:44.083000"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS ETH: BULLISH \u2014 Zero downtime in 10 years and Vitalik confirms 51% attack resistance",
+      "ts": "2026-04-01T07:44:44.085019"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, \u00e9viter les longs altcoins et WLD, filtrer entr\u00e9es avec RSI/MACD",
+      "ts": "2026-04-01T07:44:46.435283"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.82",
+      "ts": "2026-04-01T07:45:03.973977"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.75",
+      "ts": "2026-04-01T07:45:07.641073"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL HYPE: conf=0.85",
+      "ts": "2026-04-01T07:45:11.980865"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.72",
+      "ts": "2026-04-01T07:45:16.363264"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=medium",
+      "ts": "2026-04-01T07:45:22.449915"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=medium",
+      "ts": "2026-04-01T07:45:27.136929"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR HYPE: risk=medium",
+      "ts": "2026-04-01T07:45:33.688750"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=high",
+      "ts": "2026-04-01T07:46:01.139616"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL AVAX: conf=0.85",
+      "ts": "2026-04-01T07:46:17.859488"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BNB: conf=0.30",
+      "ts": "2026-04-01T07:46:24.313520"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL LINK: conf=0.82",
+      "ts": "2026-04-01T07:46:29.400612"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR AVAX: risk=medium",
+      "ts": "2026-04-01T07:46:35.829919"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BNB: risk=medium",
+      "ts": "2026-04-01T07:46:42.055950"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR LINK: risk=medium",
+      "ts": "2026-04-01T07:46:48.554313"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL WLD: conf=0.78",
+      "ts": "2026-04-01T07:47:20.119347"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR WLD: risk=medium",
+      "ts": "2026-04-01T07:47:26.602144"
+    },
+    {
+      "from": "whales",
+      "to": "trader",
+      "content": "WHALE SIGNAL BTC: BEARISH \u2014 Plusieurs sorties massives vers des exchanges et transferts inconnus sugg\u00e8rent une accumulation de vente ou une pr\u00e9paration \u00e0 des ventes futures.",
+      "ts": "2026-04-01T07:53:02.327814"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS BTC: BULLISH \u2014 Google Quantum AI paper clarifies quantum risk and roadmap, reducing FUD",
+      "ts": "2026-04-01T07:53:07.046301"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS ETH: BULLISH \u2014 Zero downtime in 10 years and Vitalik confirms Binance 51% attack would fail",
+      "ts": "2026-04-01T07:53:07.048291"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, \u00e9viter les longs altcoins et WLD, filtrer entr\u00e9es avec RSI/MACD",
+      "ts": "2026-04-01T07:53:09.405899"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.78",
+      "ts": "2026-04-01T07:53:25.757325"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL HYPE: conf=0.78",
+      "ts": "2026-04-01T07:53:29.941653"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.82",
+      "ts": "2026-04-01T07:53:34.816881"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.82",
+      "ts": "2026-04-01T07:53:40.896232"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=medium",
+      "ts": "2026-04-01T07:53:47.210317"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR HYPE: risk=medium",
+      "ts": "2026-04-01T07:53:53.674575"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=medium",
+      "ts": "2026-04-01T07:54:22.639140"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=medium",
+      "ts": "2026-04-01T07:54:29.645794"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL AVAX: conf=0.82",
+      "ts": "2026-04-01T07:55:07.341222"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BNB: conf=0.78",
+      "ts": "2026-04-01T07:55:12.984597"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL LINK: conf=0.78",
+      "ts": "2026-04-01T07:55:21.494773"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR AVAX: risk=medium",
+      "ts": "2026-04-01T07:55:27.978414"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BNB: risk=high",
+      "ts": "2026-04-01T07:55:34.272456"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL WLD: conf=0.78",
+      "ts": "2026-04-01T07:56:01.780591"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR LINK: risk=medium",
+      "ts": "2026-04-01T07:56:08.481359"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR WLD: risk=high",
+      "ts": "2026-04-01T07:56:13.656499"
+    },
+    {
+      "from": "whales",
+      "to": "trader",
+      "content": "WHALE SIGNAL BTC: BEARISH \u2014 Volume \u00e9lev\u00e9 de transferts inconnus vers inconnus (33.4M, 27.5M, 33.4M) sugg\u00e8re une rotation de liquidit\u00e9s ou une pr\u00e9paration \u00e0 la vente. Transferts vers exchanges (1.0M, 0.7M, 1.2M, 0.8M) indiquent potentiellement une intention de vente imminente.",
+      "ts": "2026-04-01T08:01:50.128248"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS BTC: BEARISH \u2014 Google Quantum AI paper highlights quantum threats and dormant BTC risks",
+      "ts": "2026-04-01T08:01:54.697960"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS ETH: BULLISH \u2014 Zero downtime in 10 years and Vitalik confirms 51% attack resistance",
+      "ts": "2026-04-01T08:01:54.700010"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, \u00e9viter les longs altcoins et WLD, filtrer entr\u00e9es avec RSI/MACD",
+      "ts": "2026-04-01T08:01:57.076817"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.78",
+      "ts": "2026-04-01T08:02:13.306550"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL HYPE: conf=0.30",
+      "ts": "2026-04-01T08:02:19.627553"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.82",
+      "ts": "2026-04-01T08:02:25.463997"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.30",
+      "ts": "2026-04-01T08:02:31.679051"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=medium",
+      "ts": "2026-04-01T08:02:37.897934"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR HYPE: risk=high",
+      "ts": "2026-04-01T08:02:43.500852"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=high",
+      "ts": "2026-04-01T08:02:49.711262"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=medium",
+      "ts": "2026-04-01T08:03:19.486234"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL AVAX: conf=0.78",
+      "ts": "2026-04-01T08:03:33.924019"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BNB: conf=0.72",
+      "ts": "2026-04-01T08:03:40.263293"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL LINK: conf=0.78",
+      "ts": "2026-04-01T08:03:46.418326"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR AVAX: risk=high",
+      "ts": "2026-04-01T08:03:53.384149"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BNB: risk=high",
+      "ts": "2026-04-01T08:04:00.068366"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR LINK: risk=high",
+      "ts": "2026-04-01T08:04:29.557299"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL WLD: conf=0.78",
+      "ts": "2026-04-01T08:04:39.145790"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR WLD: risk=medium",
+      "ts": "2026-04-01T08:04:45.263225"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS BTC: BEARISH \u2014 Google Quantum AI paper highlights 2.3M dormant BTC at risk",
+      "ts": "2026-04-01T08:10:24.972874"
+    },
+    {
+      "from": "news",
+      "to": "trader",
+      "content": "NEWS AVAX: BEARISH \u2014 Algorand cited for quantum readiness, AVAX lags behind",
+      "ts": "2026-04-01T08:10:24.974908"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, \u00e9viter les longs altcoins et WLD, filtrer entr\u00e9es avec RSI/MACD",
+      "ts": "2026-04-01T08:10:27.423475"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.82",
+      "ts": "2026-04-01T08:10:45.449520"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.78",
+      "ts": "2026-04-01T08:10:51.519893"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL HYPE: conf=0.65",
+      "ts": "2026-04-01T08:10:56.313639"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.78",
+      "ts": "2026-04-01T08:11:01.990052"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=medium",
+      "ts": "2026-04-01T08:11:08.275640"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=high",
+      "ts": "2026-04-01T08:11:13.964380"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR HYPE: risk=high",
+      "ts": "2026-04-01T08:11:43.602523"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=medium",
+      "ts": "2026-04-01T08:11:50.695530"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL AVAX: conf=0.78",
+      "ts": "2026-04-01T08:12:28.241666"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BNB: conf=0.72",
+      "ts": "2026-04-01T08:12:33.412129"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL LINK: conf=0.78",
+      "ts": "2026-04-01T08:12:42.697338"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR AVAX: risk=high",
+      "ts": "2026-04-01T08:12:48.906139"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BNB: risk=medium",
+      "ts": "2026-04-01T08:12:55.747151"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL WLD: conf=0.78",
+      "ts": "2026-04-01T08:13:24.747440"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR LINK: risk=medium",
+      "ts": "2026-04-01T08:13:31.711339"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR WLD: risk=high",
+      "ts": "2026-04-01T08:13:38.608706"
+    }
+  ],
+  "daily_pnl": 0.0,
+  "circuit_breaker": false
+}

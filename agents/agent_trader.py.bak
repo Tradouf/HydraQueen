@@ -1,0 +1,449 @@
+"""
+AgentTrader — Salle des Marchés
+Agent IA de trading basé sur LLM local (Ollama + deepseek-coder-v2:lite).
+
+L'agent reçoit un contexte de marché complet et décide :
+- Direction (buy / sell / wait)
+- Niveau de confiance
+- Stop-loss et take-profit
+- Raisonnement explicite
+
+Il apprend de ses erreurs via un journal de performance.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+from dataclasses import dataclass
+from datetime import datetime
+from pathlib import Path
+from typing import List, Optional
+
+import requests
+
+from agents.market_scanner import MarketScore
+from agents.strategy_trend import TradeSignal
+
+logger = logging.getLogger("sdm.agent_trader")
+
+# ──────────────────────────────────────────────
+# Configuration
+# ──────────────────────────────────────────────
+
+OLLAMA_URL      = "http://localhost:11434/api/generate"
+OLLAMA_MODEL    = "deepseek-coder-v2:lite"
+MEMORY_FILE     = "trader_memory.json"
+MAX_MEMORY      = 20
+CANDLE_INTERVAL = "1h"
+CANDLE_LIMIT    = 50
+
+
+# ──────────────────────────────────────────────
+# Indicateurs techniques
+# ──────────────────────────────────────────────
+
+def _ema(prices, period):
+    if len(prices) < period:
+        return []
+    k = 2.0 / (period + 1)
+    result = [sum(prices[:period]) / period]
+    for p in prices[period:]:
+        result.append(p * k + result[-1] * (1 - k))
+    return result
+
+def _rsi(prices, period=14):
+    if len(prices) < period + 1:
+        return 50.0
+    deltas = [prices[i+1] - prices[i] for i in range(len(prices)-1)]
+    gains  = [d if d > 0 else 0.0 for d in deltas[-period:]]
+    losses = [-d if d < 0 else 0.0 for d in deltas[-period:]]
+    avg_gain = sum(gains) / period
+    avg_loss = sum(losses) / period
+    if avg_loss == 0:
+        return 100.0
+    return 100.0 - (100.0 / (1.0 + avg_gain / avg_loss))
+
+def _atr(candles, period=14):
+    if len(candles) < period + 1:
+        return 0.0
+    trs = []
+    for i in range(1, len(candles)):
+        h, l, c = candles[i]["high"], candles[i]["low"], candles[i-1]["close"]
+        trs.append(max(h - l, abs(h - c), abs(l - c)))
+    return sum(trs[-period:]) / period
+
+def _bollinger(prices, period=20, nb_std=2.0):
+    if len(prices) < period:
+        return None, None, None
+    recent = prices[-period:]
+    mean   = sum(recent) / period
+    std    = (sum((p - mean)**2 for p in recent) / period) ** 0.5
+    return mean - nb_std * std, mean, mean + nb_std * std
+
+def _macd(prices, fast=12, slow=26, signal=9):
+    ema_fast = _ema(prices, fast)
+    ema_slow = _ema(prices, slow)
+    if not ema_fast or not ema_slow:
+        return 0.0, 0.0
+    min_len    = min(len(ema_fast), len(ema_slow))
+    macd_line  = [ema_fast[-min_len:][i] - ema_slow[-min_len:][i] for i in range(min_len)]
+    signal_line = _ema(macd_line, signal)
+    if not signal_line:
+        return macd_line[-1], 0.0
+    return macd_line[-1], signal_line[-1]
+
+def _volume_ratio(candles, lookback=20):
+    if len(candles) < lookback + 1:
+        return 1.0
+    avg = sum(c["vol"] for c in candles[-lookback-1:-1]) / lookback
+    return candles[-1]["vol"] / avg if avg > 0 else 1.0
+
+
+# ──────────────────────────────────────────────
+# Agent Trader
+# ──────────────────────────────────────────────
+
+class AgentTrader:
+    """
+    Agent IA de trading. Remplace strategy_trend et strategy_momentum.
+    Utilise un LLM local (Ollama) pour décider des trades.
+    """
+
+    def __init__(self, exchange_client):
+        self._client = exchange_client
+        self._memory = self._load_memory()
+
+    # ──────────────────────────────────────────
+    # Interface principale
+    # ──────────────────────────────────────────
+
+    def analyze(self, markets: List[MarketScore]) -> List[TradeSignal]:
+        signals = []
+        for market in markets:
+            try:
+                signal = self._analyze_one(market)
+                if signal:
+                    signals.append(signal)
+                    logger.info(
+                        "🤖 Agent: %s %s @ %.4f conf=%.2f | %s",
+                        signal.side.upper(), signal.symbol,
+                        signal.entry_price, signal.confidence,
+                        signal.reason[:80],
+                    )
+            except Exception as e:
+                logger.debug("Erreur agent %s: %s", market.symbol, e)
+        return signals
+
+    def record_result(self, symbol: str, side: str, entry: float,
+                      exit_price: float, reason: str) -> None:
+        """Enregistre le résultat d'un trade pour que l'agent apprenne."""
+        pnl_pct = ((exit_price - entry) / entry * 100) if side == "buy" \
+                  else ((entry - exit_price) / entry * 100)
+        result = {
+            "ts":      datetime.now().isoformat(),
+            "symbol":  symbol,
+            "side":    side,
+            "entry":   entry,
+            "exit":    exit_price,
+            "pnl_pct": round(pnl_pct, 2),
+            "reason":  reason,
+            "outcome": "WIN" if pnl_pct > 0 else "LOSS",
+        }
+        self._memory.append(result)
+        if len(self._memory) > MAX_MEMORY:
+            self._memory = self._memory[-MAX_MEMORY:]
+        self._save_memory()
+        logger.info("📝 Trade enregistré: %s %s PnL=%.2f%%", symbol, side, pnl_pct)
+
+    # ──────────────────────────────────────────
+    # Analyse d'un marché
+    # ──────────────────────────────────────────
+
+    def _analyze_one(self, market: MarketScore) -> Optional[TradeSignal]:
+        symbol  = market.symbol
+        candles = self._client._client.get_candles(
+            symbol, interval=CANDLE_INTERVAL, limit=CANDLE_LIMIT
+        )
+        if len(candles) < 30:
+            return None
+
+        closes = [c["close"] for c in candles]
+        price  = closes[-1]
+
+        ema20             = _ema(closes, 20)
+        ema50             = _ema(closes, 50)
+        rsi               = _rsi(closes)
+        atr               = _atr(candles)
+        bb_low, bb_mid, bb_high = _bollinger(closes)
+        macd_val, macd_sig      = _macd(closes)
+        vol_ratio         = _volume_ratio(candles)
+
+        last_5  = closes[-5:]
+        trend_5 = "hausse" if last_5[-1] > last_5[0] else "baisse"
+        pct_5h  = (last_5[-1] - last_5[0]) / last_5[0] * 100
+
+        context = self._build_context(
+            symbol, price, rsi, atr, ema20, ema50,
+            bb_low, bb_mid, bb_high, macd_val, macd_sig,
+            vol_ratio, trend_5, pct_5h, market
+        )
+
+        decision = self._call_llm(context, symbol)
+        if decision is None:
+            return None
+
+        side       = decision.get("side", "wait")
+        confidence = float(decision.get("confidence", 0.0))
+        reason     = decision.get("reason", "")
+
+        if side == "wait" or confidence < 0.60:
+            logger.debug("Agent %s: WAIT (conf=%.2f)", symbol, confidence)
+            return None
+
+        atr_safe = atr if atr > 0 else price * 0.02
+        sl_atr   = float(decision.get("sl_atr", 2.0))
+        tp_atr   = float(decision.get("tp_atr", 4.0))
+
+        if side == "buy":
+            sl = price - sl_atr * atr_safe
+            tp = price + tp_atr * atr_safe
+        else:
+            sl = price + sl_atr * atr_safe
+            tp = price - tp_atr * atr_safe
+
+        return TradeSignal(
+            symbol      = symbol,
+            side        = side,
+            entry_price = price,
+            stop_loss   = round(sl, 6),
+            take_profit = round(tp, 6),
+            confidence  = round(confidence, 2),
+            reason      = reason,
+        )
+
+    # ──────────────────────────────────────────
+    # Contexte LLM
+    # ──────────────────────────────────────────
+
+    def _build_context(
+        self, symbol, price, rsi, atr, ema20, ema50,
+        bb_low, bb_mid, bb_high, macd_val, macd_sig,
+        vol_ratio, trend_5, pct_5h, market
+    ) -> str:
+
+        ema20_val = ema20[-1] if ema20 else price
+        ema50_val = ema50[-1] if ema50 else price
+
+        if bb_high and bb_low:
+            if price > bb_high:
+                bb_pos = "AU-DESSUS des bandes (suracheté)"
+            elif price < bb_low:
+                bb_pos = "EN-DESSOUS des bandes (survendu)"
+            else:
+                bb_pct = (price - bb_low) / (bb_high - bb_low) * 100
+                bb_pos = f"dans les bandes à {bb_pct:.0f}% du bas"
+        else:
+            bb_pos = "indisponible"
+
+        macd_cross = "MACD au-dessus signal (bullish)" if macd_val > macd_sig \
+                     else "MACD en-dessous signal (bearish)"
+
+        symbol_memory = [m for m in self._memory if m["symbol"] == symbol][-3:]
+        if symbol_memory:
+            memory_str = "\n".join([
+                f"  - {m['ts'][:10]}: {m['side'].upper()} "
+                f"entry={m['entry']:.4f} exit={m['exit']:.4f} "
+                f"PnL={m['pnl_pct']:+.2f}% → {m['outcome']}"
+                for m in symbol_memory
+            ])
+        else:
+            memory_str = "  Aucun trade précédent sur ce symbole."
+
+        whale_str = ""
+        if market.whale_signal > 1_000_000:
+            whale_str = f"🐋 Baleine: +${market.whale_signal/1e6:.1f}M vers exchanges (bullish)"
+        elif market.whale_signal < -1_000_000:
+            whale_str = f"🐋 Baleine: -${abs(market.whale_signal)/1e6:.1f}M depuis exchanges (bearish)"
+
+        return f"""Tu es un expert trader crypto sur Hyperliquid futures perpétuels.
+Analyse ce marché et prends une décision de trading.
+
+═══════════════════════════════════════
+MARCHÉ : {symbol}/USDT  |  {datetime.now().strftime("%Y-%m-%d %H:%M")}
+═══════════════════════════════════════
+
+📊 MARCHÉ :
+  Prix          : {price:.6f} USDT
+  Tendance 5h   : {trend_5} ({pct_5h:+.2f}%)
+  Volume ratio  : {vol_ratio:.2f}x moyenne (>1.5 = spike)
+  Funding rate  : {market.funding_rate:.6f}
+  Score scanner : {market.score:.1f}/100
+{whale_str}
+
+📈 INDICATEURS :
+  RSI(14)       : {rsi:.1f}
+  EMA(20)       : {ema20_val:.6f}  ({'résistance' if ema20_val > price else 'support'})
+  EMA(50)       : {ema50_val:.6f}  ({'résistance' if ema50_val > price else 'support'})
+  EMA20/EMA50   : {'HAUSSIER ▲' if ema20_val > ema50_val else 'BAISSIER ▼'}
+  Bollinger     : {bb_pos}
+  {macd_cross}
+  ATR(14)       : {atr:.6f}
+
+🧠 MES TRADES RÉCENTS SUR {symbol} :
+{memory_str}
+
+═══════════════════════════════════════
+Réponds UNIQUEMENT en JSON valide :
+{{
+  "side": "buy" | "sell" | "wait",
+  "confidence": 0.0 à 1.0,
+  "sl_atr": 2.0,
+  "tp_atr": 4.0,
+  "reason": "explication courte en français"
+}}
+
+Règles :
+- "wait" si signal pas clair ou moins de 2 confirmations
+- confidence > 0.75 seulement si 3+ confirmations alignées
+- Adapte sl_atr/tp_atr à la volatilité
+═══════════════════════════════════════"""
+
+    # ──────────────────────────────────────────
+    # Appel LLM
+    # ──────────────────────────────────────────
+
+    def _call_llm(self, prompt: str, symbol: str) -> Optional[dict]:
+        try:
+            payload = {
+                "model":  OLLAMA_MODEL,
+                "prompt": prompt,
+                "stream": False,
+                "options": {
+                    "temperature": 0.2,
+                    "num_predict": 200,
+                }
+            }
+            resp = requests.post(OLLAMA_URL, json=payload, timeout=30)
+            resp.raise_for_status()
+            raw = resp.json().get("response", "").strip()
+
+            start = raw.find("{")
+            end   = raw.rfind("}") + 1
+            if start == -1 or end == 0:
+                logger.warning("LLM %s: pas de JSON: %s", symbol, raw[:100])
+                return None
+
+            decision = json.loads(raw[start:end])
+            logger.debug("LLM %s → %s", symbol, decision)
+            return decision
+
+        except json.JSONDecodeError as e:
+            logger.warning("LLM %s: JSON invalide: %s", symbol, e)
+            return None
+        except requests.exceptions.ConnectionError:
+            logger.error("Ollama non disponible — lance: ollama serve")
+            return None
+        except Exception as e:
+            logger.error("Erreur LLM %s: %s", symbol, e)
+            return None
+
+    # ──────────────────────────────────────────
+    # Mémoire
+    # ──────────────────────────────────────────
+
+    def _load_memory(self) -> list:
+        if Path(MEMORY_FILE).exists():
+            try:
+                with open(MEMORY_FILE, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                logger.info("Mémoire trader: %d trades chargés", len(data))
+                return data
+            except Exception:
+                pass
+        return []
+
+    def _save_memory(self) -> None:
+        try:
+            with open(MEMORY_FILE, "w", encoding="utf-8") as f:
+                json.dump(self._memory, f, indent=2, ensure_ascii=False)
+        except Exception as e:
+            logger.error("Erreur sauvegarde mémoire: %s", e)
+
+def decide(self, symbol: str) -> Optional[dict]:
+        """Wrapper main.py : crée un MarketScore minimal et appelle _analyze_one."""
+        from agents.market_scanner import MarketScore
+        ms = MarketScore(
+            symbol=symbol,
+            score=50.0,
+            whale_signal=0.0,
+            funding_rate=0.0,
+        )
+        sig = self._analyze_one(ms)
+        if sig is None:
+            return None
+        return {
+            "side":       sig.side,
+            "confidence": sig.confidence,
+            "sl_atr":     2.0,
+            "tp_atr":     4.0,
+            "size_pct":   0.08,
+            "reason":     sig.reason,
+        }
+
+    def decide(self, symbol: str) -> Optional[dict]:
+        """Wrapper main.py : analyse un symbole via _analyze_one."""
+        ms = MarketScore(
+            symbol=symbol,
+            score=50.0,
+            price=0.0,
+            volume_24h=0.0,
+            spread_bps=0.0,
+            funding_rate=0.0,
+            momentum_pct=0.0,
+            open_interest=0.0,
+            whale_signal=0.0,
+        )
+        sig = self._analyze_one(ms)
+        if sig is None:
+            return None
+        return {
+            "side":       sig.side,
+            "confidence": sig.confidence,
+            "sl_atr":     2.0,
+            "tp_atr":     4.0,
+            "size_pct":   0.08,
+            "reason":     sig.reason,
+        }
+
+    def review_position(self, symbol: str, pos: dict, price: float) -> dict:
+        """Le trader LLM réévalue une position ouverte : hold / close / adjust_sl / adjust_tp."""
+        entry  = pos.get("entry", price)
+        side   = pos.get("side", "buy")
+        sl     = pos.get("sl", 0)
+        tp     = pos.get("tp", 0)
+        pnl    = (price - entry) / entry if side == "buy" else (entry - price) / entry
+
+        prompt = f"""Tu es un trader crypto expert. Tu gères une position ouverte.
+
+POSITION : {side.upper()} {symbol}
+  Entrée    : {entry:.6f} USDT
+  Prix actuel: {price:.6f} USDT
+  PnL actuel : {pnl*100:+.2f}%
+  Stop-Loss  : {sl:.6f}
+  Take-Profit: {tp:.6f}
+
+Décide : faut-il garder (hold), fermer (close), ajuster le SL (adjust_sl) ou le TP (adjust_tp) ?
+
+Réponds UNIQUEMENT en JSON :
+{{
+  "action": "hold" | "close" | "adjust_sl" | "adjust_tp",
+  "new_sl": null,
+  "new_tp": null,
+  "reason": "explication courte en français"
+}}"""
+
+        decision = self._call_llm(prompt, symbol)
+        if decision is None:
+            return {"action": "hold", "reason": "LLM indisponible"}
+        return decision
