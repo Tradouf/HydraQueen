@@ -16247,3 +16247,128 @@ KeyError: 'symbol'
 2026-04-01 08:14:13,373 [INFO] sdm.main — 🎯 TP placé SOL @ 87.407571 qty=0.170000
 2026-04-01 08:14:14,733 [INFO] sdm.main — 🛡️  SL placé SOL @ 82.504714 qty=0.170000
 2026-04-01 08:14:26,528 [INFO] sdm.main — 🎯 TP placé AVAX @ 9.443243 qty=1.620000
+2026-04-01 08:19:13,971 [INFO] sdm.main — ──────────────────────────────────────────────────
+2026-04-01 08:19:13,971 [INFO] sdm.main — Nouveau cycle — 08:19:13
+2026-04-01 08:19:14,571 [INFO] sdm.main — Capital: 184.97 USDT
+2026-04-01 08:19:17,965 [INFO] sdm.whales — Whales: 100 txs, 77 pertinentes, sentiment=bearish
+2026-04-01 08:19:23,832 [INFO] sdm.news — News: 4 headlines, sentiment=bearish, fear/greed=35
+2026-04-01 08:19:26,343 [INFO] sdm.orchestrator — Régime: trend=bear volatility=high risk=low | Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, éviter l
+2026-04-01 08:20:38,642 [ERROR] sdm.agent_trader — Erreur LLM SOL: HTTPConnectionPool(host='localhost', port=8080): Read timed out. (read timeout=30)
+2026-04-01 08:20:43,334 [ERROR] sdm.bear — LLM error: HTTPConnectionPool(host='localhost', port=8080): Read timed out. (read timeout=30)
+2026-04-01 08:20:43,682 [ERROR] sdm.agent_trader — Erreur LLM HYPE: HTTPConnectionPool(host='localhost', port=8080): Read timed out. (read timeout=30)
+2026-04-01 08:21:23,287 [ERROR] sdm.agent_trader — Erreur LLM ETH: HTTPConnectionPool(host='localhost', port=8080): Read timed out. (read timeout=30)
+2026-04-01 08:21:29,017 [ERROR] sdm.agent_trader — Erreur LLM BTC: HTTPConnectionPool(host='localhost', port=8080): Read timed out. (read timeout=30)
+2026-04-01 08:22:26,563 [ERROR] sdm.agent_trader — Erreur LLM AVAX: HTTPConnectionPool(host='localhost', port=8080): Read timed out. (read timeout=30)
+2026-04-01 08:22:32,163 [ERROR] sdm.agent_trader — Erreur LLM BNB: HTTPConnectionPool(host='localhost', port=8080): Read timed out. (read timeout=30)
+2026-04-01 08:23:02,945 [ERROR] sdm.agent_trader — Erreur LLM WLD: HTTPConnectionPool(host='localhost', port=8080): Read timed out. (read timeout=30)
+2026-04-01 08:23:09,969 [ERROR] sdm.agent_trader — Erreur LLM LINK: HTTPConnectionPool(host='localhost', port=8080): Read timed out. (read timeout=30)
+2026-04-01 08:23:12,374 [INFO] sdm.main — 🎯 TP placé AVAX @ 9.443243 qty=1.620000
+2026-04-01 08:23:13,466 [INFO] sdm.main — 🛡️  SL placé AVAX @ 8.978096 qty=1.620000
+2026-04-01 08:23:14,829 [INFO] sdm.main — 🎯 TP placé SOL @ 87.407571 qty=0.170000
+2026-04-01 08:23:15,830 [INFO] sdm.main — 🛡️  SL placé SOL @ 82.504714 qty=0.170000
+2026-04-01 08:28:12,810 [INFO] sdm.main — ──────────────────────────────────────────────────
+2026-04-01 08:28:12,810 [INFO] sdm.main — Nouveau cycle — 08:28:12
+2026-04-01 08:28:13,399 [INFO] sdm.main — Capital: 185.03 USDT
+2026-04-01 08:28:16,546 [INFO] sdm.whales — Whales: 100 txs, 18 pertinentes, sentiment=neutral
+2026-04-01 08:28:21,240 [INFO] sdm.news — News: 4 headlines, sentiment=neutral, fear/greed=55
+2026-04-01 08:28:23,216 [INFO] sdm.orchestrator — Régime: trend=range volatility=medium risk=medium | Scalps mean-reversion BTC/ETH uniquement, SL -0.5%, éviter l
+2026-04-01 08:29:42,670 [ERROR] sdm.agent_trader — Erreur LLM BTC: HTTPConnectionPool(host='localhost', port=8080): Read timed out. (read timeout=30)
+2026-04-01 08:30:07,607 [ERROR] sdm.agent_trader — Erreur LLM SOL: HTTPConnectionPool(host='localhost', port=8080): Read timed out. (read timeout=30)
+2026-04-01 08:30:18,323 [ERROR] sdm.agent_trader — Erreur LLM HYPE: HTTPConnectionPool(host='localhost', port=8080): Read timed out. (read timeout=30)
+2026-04-01 08:31:10,232 [ERROR] sdm.agent_trader — Erreur LLM LINK: HTTPConnectionPool(host='localhost', port=8080): Read timed out. (read timeout=30)
+2026-04-01 08:31:15,236 [ERROR] sdm.bear — LLM error: HTTPConnectionPool(host='localhost', port=8080): Read timed out. (read timeout=30)
+2026-04-01 08:31:15,575 [ERROR] sdm.agent_trader — Erreur LLM BNB: HTTPConnectionPool(host='localhost', port=8080): Read timed out. (read timeout=30)
+2026-04-01 08:31:53,487 [ERROR] sdm.agent_trader — Erreur LLM AVAX: HTTPConnectionPool(host='localhost', port=8080): Read timed out. (read timeout=30)
+2026-04-01 08:32:03,128 [ERROR] sdm.agent_trader — Erreur LLM WLD: HTTPConnectionPool(host='localhost', port=8080): Read timed out. (read timeout=30)
+2026-04-01 08:32:05,367 [INFO] sdm.main — 🎯 TP placé AVAX @ 9.443243 qty=1.620000
+2026-04-01 08:32:06,533 [INFO] sdm.main — 🛡️  SL placé AVAX @ 8.978096 qty=1.620000
+2026-04-01 08:32:07,776 [INFO] sdm.main — 🎯 TP placé SOL @ 87.407571 qty=0.170000
+2026-04-01 08:32:08,854 [INFO] sdm.main — 🛡️  SL placé SOL @ 82.504714 qty=0.170000
+2026-04-01 08:35:44,622 [INFO] sdm.main — 📊 Réflexion: WR=25% PF=0.21
+2026-04-01 08:35:55,503 [INFO] sdm.main — 🔍 Review agent: 2 positions ouvertes
+2026-04-02 08:15:38,636 [INFO] sdm.main — ═════════════════════════════════════════════════════════════════
+2026-04-02 08:15:38,636 [INFO] sdm.main —  SALLE DES MARCHÉS v4 — 2026-04-02 08:15:38
+2026-04-02 08:15:38,636 [INFO] sdm.main —  Architecture : Multi-Agents IA (Bull/Bear/Trader/Risk/Mémoire)
+2026-04-02 08:15:38,636 [INFO] sdm.main —  LLM Backend  : LocalAI (Qwen3.5-9b + Qwen2.5-7b)
+2026-04-02 08:15:38,636 [INFO] sdm.main — ═════════════════════════════════════════════════════════════════
+2026-04-02 08:15:40,960 [INFO] hydraqueen.hl_client — Clé wallet chargée depuis /home/francois/SalleDesMarches/hl_config.json
+2026-04-02 08:15:40,960 [INFO] hydraqueen.hl_client — Compte maître: 0x2064...8B0F
+2026-04-02 08:15:42,131 [INFO] hydraqueen.hl_client — Exchange client initialisé — wallet 0x2064...8B0F
+2026-04-02 08:15:42,131 [INFO] hydraqueen.hl_client — HyperliquidClient initialisé — MAINNET, authentifié
+2026-04-02 08:15:42,746 [INFO] sdm.main — 🔄 Synchro boot: 0 positions, 0 ordres ouverts restaurés
+2026-04-02 08:15:42,746 [INFO] sdm.main — Boucle H24 démarrée. Cycle toutes les 300s.
+2026-04-02 08:15:42,746 [INFO] sdm.main — ──────────────────────────────────────────────────
+2026-04-02 08:15:42,746 [INFO] sdm.main — Nouveau cycle — 08:15:42
+2026-04-02 08:15:43,230 [INFO] sdm.main — 🗑️  AVAX clôturé sur HL, retiré de la mémoire
+2026-04-02 08:15:43,233 [INFO] sdm.main — 🗑️  SOL clôturé sur HL, retiré de la mémoire
+2026-04-02 08:15:43,517 [INFO] sdm.main — Capital: 183.30 USDT
+2026-04-02 08:15:44,026 [ERROR] sdm.whales — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:15:47,026 [ERROR] sdm.whales — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:15:47,030 [ERROR] sdm.news — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:15:47,030 [INFO] sdm.whales — Whales: 100 txs, 94 pertinentes, sentiment=neutral
+2026-04-02 08:15:50,030 [ERROR] sdm.news — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:15:50,033 [INFO] sdm.news — News: 9 headlines, sentiment=neutral, fear/greed=50
+2026-04-02 08:15:50,034 [ERROR] sdm.orchestrator — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:15:53,035 [ERROR] sdm.orchestrator — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:15:53,041 [INFO] sdm.orchestrator — Régime: trend=range volatility=medium risk=low | prudence
+2026-04-02 08:15:53,732 [ERROR] sdm.technical — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:15:56,733 [ERROR] sdm.technical — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:15:56,736 [ERROR] sdm.technical — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:15:59,737 [ERROR] sdm.technical — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:15:59,740 [ERROR] sdm.technical — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:02,741 [ERROR] sdm.technical — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:02,744 [ERROR] sdm.technical — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:05,745 [ERROR] sdm.technical — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:05,748 [ERROR] sdm.bull — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:08,749 [ERROR] sdm.bull — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:08,753 [ERROR] sdm.bull — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:11,756 [ERROR] sdm.bull — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:11,759 [ERROR] sdm.bull — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:14,762 [ERROR] sdm.bull — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:14,765 [ERROR] sdm.bull — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:17,768 [ERROR] sdm.bull — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:17,771 [ERROR] sdm.bear — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:20,774 [ERROR] sdm.bear — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:20,777 [ERROR] sdm.bear — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:21,522 [ERROR] sdm.agent_trader — LocalAI non disponible sur http://localhost:8080/v1/chat/completions
+2026-04-02 08:16:23,780 [ERROR] sdm.bear — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:23,782 [ERROR] sdm.bear — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:24,079 [ERROR] sdm.agent_trader — LocalAI non disponible sur http://localhost:8080/v1/chat/completions
+2026-04-02 08:16:26,785 [ERROR] sdm.bear — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:26,788 [ERROR] sdm.bear — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:27,079 [ERROR] sdm.agent_trader — LocalAI non disponible sur http://localhost:8080/v1/chat/completions
+2026-04-02 08:16:29,791 [ERROR] sdm.bear — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:29,794 [ERROR] sdm.technical — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:30,120 [ERROR] sdm.agent_trader — LocalAI non disponible sur http://localhost:8080/v1/chat/completions
+2026-04-02 08:16:32,795 [ERROR] sdm.technical — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:32,798 [ERROR] sdm.technical — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:35,799 [ERROR] sdm.technical — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:35,802 [ERROR] sdm.technical — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:38,803 [ERROR] sdm.technical — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:38,806 [ERROR] sdm.technical — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:41,807 [ERROR] sdm.technical — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:41,810 [ERROR] sdm.bull — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:44,811 [ERROR] sdm.bull — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:44,813 [ERROR] sdm.bull — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:47,817 [ERROR] sdm.bull — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:47,819 [ERROR] sdm.bull — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:50,822 [ERROR] sdm.bull — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:50,825 [ERROR] sdm.bull — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:53,828 [ERROR] sdm.bull — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:53,831 [ERROR] sdm.bear — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:56,834 [ERROR] sdm.bear — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:56,837 [ERROR] sdm.bear — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:57,159 [ERROR] sdm.agent_trader — LocalAI non disponible sur http://localhost:8080/v1/chat/completions
+2026-04-02 08:16:59,840 [ERROR] sdm.bear — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:16:59,843 [ERROR] sdm.bear — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:17:00,199 [ERROR] sdm.agent_trader — LocalAI non disponible sur http://localhost:8080/v1/chat/completions
+2026-04-02 08:17:02,846 [ERROR] sdm.bear — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:17:02,848 [ERROR] sdm.bear — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:17:03,151 [ERROR] sdm.agent_trader — LocalAI non disponible sur http://localhost:8080/v1/chat/completions
+2026-04-02 08:17:05,851 [ERROR] sdm.bear — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:17:06,416 [ERROR] sdm.agent_trader — LocalAI non disponible sur http://localhost:8080/v1/chat/completions
+2026-04-02 08:17:06,416 [ERROR] sdm.memory_agent — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:17:09,417 [ERROR] sdm.memory_agent — LLM error: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8080): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-04-02 08:17:09,417 [INFO] sdm.main — 📊 Réflexion: WR=25% PF=0.21
+2026-04-02 08:17:35,950 [INFO] sdm.main — Arrêt en cours...
+2026-04-02 08:17:39,418 [INFO] sdm.main — Salle des Marchés arrêtée proprement.

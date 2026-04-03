@@ -12,6 +12,7 @@ from memory.shared_memory import SharedMemory
 import threading
 _LLM_SEMAPHORE = threading.Semaphore(1)
 
+
 class BaseAgent:
     def __init__(self, name: str, memory: SharedMemory):
         self.name   = name
@@ -20,26 +21,37 @@ class BaseAgent:
         self.model  = MODELS.get(name, MODELS["trader"])
         self._url   = f"{LOCALAI_BASE_URL}/chat/completions"
 
+    # ------------------------------------------------------------------
+    # Implémentation interne LLM
+    # ------------------------------------------------------------------
     def _llm(self, system: str, user: str, temperature: float = 0.2, max_tokens: int = 500) -> Optional[str]:
         with _LLM_SEMAPHORE:
             for attempt in range(2):
                 try:
-                    resp = requests.post(self._url, json={
-                        "model": self.model,
-                        "messages": [
-                            {"role": "system", "content": system},
-                            {"role": "user",   "content": user}
-                        ],
-                        "temperature": temperature,
-                        "max_tokens":  max_tokens,
-                    }, timeout=30)
+                    resp = requests.post(
+                        self._url,
+                        json={
+                            "model": self.model,
+                            "messages": [
+                                {"role": "system", "content": system},
+                                {"role": "user",   "content": user},
+                            ],
+                            "temperature": temperature,
+                            "max_tokens":  max_tokens,
+                        },
+                        timeout=30,
+                    )
                     return resp.json()["choices"][0]["message"]["content"].strip()
                 except Exception as e:
                     self.logger.error("LLM error: %s", e)
                     if attempt == 0:
-                        import time; time.sleep(3)
+                        import time
+                        time.sleep(3)
             return None
 
+    # ------------------------------------------------------------------
+    # Implémentation interne parse_json
+    # ------------------------------------------------------------------
     def _parse_json(self, text: str) -> Optional[Dict]:
         """Parse JSON robuste — gère markdown, texte avant/après."""
         if not text:
@@ -61,5 +73,23 @@ class BaseAgent:
         except Exception:
             return None
 
+    # ------------------------------------------------------------------
+    # Wrappers publics (compatibilité avec AgentScalper & co)
+    # ------------------------------------------------------------------
+    def llm(self, system: str, user: str, temperature: float = 0.2, max_tokens: int = 500) -> Optional[str]:
+        """
+        Wrapper public autour de _llm pour les agents qui appellent self.llm().
+        """
+        return self._llm(system, user, temperature, max_tokens)
+
+    def parse_json(self, text: str) -> Optional[Dict]:
+        """
+        Wrapper public autour de _parse_json pour les agents qui appellent self.parse_json().
+        """
+        return self._parse_json(text)
+
+    # ------------------------------------------------------------------
+    # Mémoire / messagerie entre agents
+    # ------------------------------------------------------------------
     def _send_message(self, to: str, content: str):
         self.memory.send_message(self.name, to, content)
