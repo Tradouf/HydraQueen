@@ -1,2 +1,6 @@
 hl_config.json
 .env
+
+# Secrets
+.env
+hl_config.json
