@@ -1,19 +1,39 @@
 """
 SalleDesMarches V5 — main_v5.py
-- Architecture simplifiée orientée scalping
-- Position sizing plafonné (MAX_NOTIONAL_PCT)
-- TP/SL placés sur Hyperliquid après chaque fill (tpsl natif)
-- Profils de scalping adaptatifs via AgentLearner
+
+V5.7
+- recalcul TP/SL post-fill sur fill_price réel
+- update_regime(trend, volatility) compatible SharedMemory
+- AgentBull/AgentBear/AgentLearner/AgentScalper alignés
+- TP/SL via HyperliquidExchangeClient.place_tpsl_native
+- Trailing stop software intégré (anciennement trading_supervisor.py)
+  · SL fixe    : -0.35 % du prix d'entrée → sortie immédiate
+  · TP armé    : +0.60 % du prix d'entrée → active le trailing
+  · Trailing   : sortie si recul de 0.25 % depuis le pic PnL
 """
+
 from __future__ import annotations
 
 import logging
+import math
 import time
 from typing import Dict, List, Optional
 
-# ──────────────────────────────────────────────────────
-# Logging & Settings
-# ──────────────────────────────────────────────────────
+from memory.shared_memory import SharedMemory
+from exchanges.base import OrderRequest, OrderResult
+from exchanges.hyperliquid import HyperliquidExchangeClient
+from agents.agent_orchestrator import AgentOrchestrator
+from agents.agent_technical import AgentTechnical
+from agents.agent_bull import AgentBull
+from agents.agent_bear import AgentBear
+from agents.agent_news_v2 import AgentNewsV2
+from agents.agent_whales import AgentWhales
+from agents.agent_orderbook import AgentOrderbook
+from agents.agent_scalper import AgentScalper
+from agents.agent_learner import AgentLearner
+from agents.agent_symbol_selector import AgentSymbolSelector
+from agents.agent_trader import AgentTrader
+
 
 def _setup_logging() -> None:
     logging.basicConfig(
@@ -22,6 +42,8 @@ def _setup_logging() -> None:
         datefmt="%H:%M:%S",
     )
 
+
+_setup_logging()
 logger = logging.getLogger("sdm.v5.main")
 
 
@@ -35,47 +57,40 @@ def _load_settings():
 
 SETTINGS = _load_settings()
 
-LOCALAI_BASE_URL   = getattr(SETTINGS, "LOCALAI_BASE_URL",   "http://localhost:8080/v1")
-MODELS             = getattr(SETTINGS, "MODELS",             {})
-SCAN_INTERVAL_SEC  = int(getattr(SETTINGS, "SCAN_INTERVAL_SEC",  30))
-MAX_OPEN_POSITIONS = int(getattr(SETTINGS, "MAX_OPEN_POSITIONS", 3))
-MIN_CONFIDENCE     = float(getattr(SETTINGS, "MIN_CONFIDENCE",   0.55))
-SIMULATION_MODE    = bool(getattr(SETTINGS, "SIMULATION_MODE",   False))
-RESET_SIM_POSITIONS= bool(getattr(SETTINGS, "RESET_SIM_POSITIONS", False))
-DEBUG_SKIPS        = bool(getattr(SETTINGS, "DEBUG_SKIPS",        True))
-COOLDOWN_SEC       = int(getattr(SETTINGS, "COOLDOWN_SEC",        900))
-NEWS_REFRESH_SEC   = int(getattr(SETTINGS, "NEWS_REFRESH_SEC",    1800))
-WHALES_REFRESH_SEC = int(getattr(SETTINGS, "WHALES_REFRESH_SEC",  1800))
-MIN_VOLRATIO       = float(getattr(SETTINGS, "MIN_VOLRATIO",      0.02))
-RISK_PER_TRADE_PCT = float(getattr(SETTINGS, "RISK_PER_TRADE_PCT", 0.01))
-MAX_LEVERAGE       = float(getattr(SETTINGS, "MAX_LEVERAGE",       3.0))
-MAX_NOTIONAL_PCT   = float(getattr(SETTINGS, "MAX_NOTIONAL_PCT",   0.30))
+LOCALAI_BASE_URL  = getattr(SETTINGS, "LOCALAI_BASE_URL", "http://localhost:8080/v1")
+MODELS            = getattr(SETTINGS, "MODELS", getattr(SETTINGS, "LOCALAI_MODELS", {}))
+SCAN_INTERVAL_SEC = int(getattr(SETTINGS, "SCAN_INTERVAL_SEC",
+                        getattr(SETTINGS, "CYCLE_SEC",
+                        getattr(SETTINGS, "CYCLE_SECONDS", 30))))
+MAX_OPEN_POSITIONS  = int(getattr(SETTINGS, "MAX_OPEN_POSITIONS", 5))
+MIN_CONFIDENCE      = float(getattr(SETTINGS, "MIN_CONFIDENCE", 0.55))
+SIMULATION_MODE     = bool(getattr(SETTINGS, "SIMULATION_MODE", False))
+RESET_SIM_POSITIONS = bool(getattr(SETTINGS, "RESET_SIM_POSITIONS", False))
+DEBUG_SKIPS         = bool(getattr(SETTINGS, "DEBUG_SKIPS", True))
+COOLDOWN_SEC        = int(getattr(SETTINGS, "COOLDOWN_SEC", 900))
+NEWS_REFRESH_SEC    = int(getattr(SETTINGS, "NEWS_REFRESH_SEC", 1800))
+WHALES_REFRESH_SEC  = int(getattr(SETTINGS, "WHALES_REFRESH_SEC", 1800))
+MIN_VOLRATIO        = float(getattr(SETTINGS, "MIN_VOLRATIO", 0.005))
+RISK_PER_TRADE_PCT  = float(getattr(SETTINGS, "RISK_PER_TRADE_PCT", 0.01))
+MAX_LEVERAGE        = float(getattr(SETTINGS, "MAX_LEVERAGE", 3.0))
+MAX_NOTIONAL_PCT    = float(getattr(SETTINGS, "MAX_NOTIONAL_PCT", 0.10))
+SYMBOLS_PER_CYCLE   = int(getattr(SETTINGS, "SYMBOLS_PER_CYCLE", 2))
+BULL_BEAR_REFRESH_SEC = int(getattr(SETTINGS, "BULL_BEAR_REFRESH_SEC", 300))
 
-# ──────────────────────────────────────────────────────
-# Imports internes
-# ──────────────────────────────────────────────────────
-
-from memory.shared_memory import SharedMemory
-from exchanges.base import OrderRequest, OrderResult
-from exchanges.hyperliquid import HyperliquidExchangeClient
-from agents.agent_orchestrator import AgentOrchestrator
-from agents.agent_technical    import AgentTechnical
-from agents.agent_bull         import AgentBull
-from agents.agent_bear         import AgentBear
-from agents.agent_news         import AgentNews
-from agents.agent_whales       import AgentWhales
-from agents.agent_orderbook    import AgentOrderbook
-from agents.agent_scalper      import AgentScalper
-from agents.agent_learner      import AgentLearner
+# ── Trailing stop en % du prix d'entrée ───────────────────────────────────────
+TRAIL_CHECK_SEC = int(getattr(SETTINGS, "TRAIL_CHECK_SEC", 60))   # fréquence de check
+SL_PCT          = float(getattr(SETTINGS, "SL_PCT",          -0.0035))  # -0.35%
+TP_ARM_PCT      = float(getattr(SETTINGS, "TP_ARM_PCT",       0.0060))  # +0.60%
+TRAIL_DROP_PCT  = float(getattr(SETTINGS, "TRAIL_DROP_PCT",   0.0025))  # 0.25%
 
 
-# ──────────────────────────────────────────────────────
-# Consensus Bull/Bear/Technical
-# ──────────────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────────────────────
+# Consensus
+# ─────────────────────────────────────────────────────────────────────────────
 
 def _consensus(bull: Dict, bear: Dict, technical: Dict) -> Dict:
-    bconf     = float(bull.get("confidence", 0) or 0)
-    risk_lvl  = str(bear.get("risk_level", "medium") or "medium").lower()
+    bconf    = float(bull.get("confidence", 0) or 0)
+    risk_lvl = str(bear.get("risk_level", "medium") or "medium").lower()
     tech_conf = float(technical.get("confidence", 0) or 0)
     tech_sig  = str(technical.get("signal", "wait") or "wait").lower()
 
@@ -92,45 +107,64 @@ def _consensus(bull: Dict, bear: Dict, technical: Dict) -> Dict:
         conf = 0.0
 
     return {
-        "side": side,
+        "side":       side,
         "confidence": max(0.0, min(1.0, conf)),
-        "reason": f"bull={bconf:.2f} tech={tech_conf:.2f} bear_risk={risk_lvl}",
+        "reason":     f"bull={bconf:.2f} tech={tech_conf:.2f} bear_risk={risk_lvl}",
     }
 
 
-# ──────────────────────────────────────────────────────
-# SalleDesMarches V5
-# ──────────────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────────────────────
+# Bot principal
+# ─────────────────────────────────────────────────────────────────────────────
 
 class SalleDesMarchesV5:
+
     def __init__(self, symbols: List[str], simulation: bool = False) -> None:
         self.symbols    = symbols
         self.simulation = simulation
+        self._symbol_idx = 0
 
         self.memory   = SharedMemory()
         self.exchange = HyperliquidExchangeClient(enable_trading=not simulation)
 
-        self.orchestrator = AgentOrchestrator(self.memory)
-        self.technical    = AgentTechnical(self.memory, self.exchange)
-        self.bull         = AgentBull(self.memory)
-        self.bear         = AgentBear(self.memory)
-        self.news         = AgentNews(self.memory)
-        self.whales       = AgentWhales(self.memory)
-        self.orderbook    = AgentOrderbook(self.exchange)
-        self.scalper      = AgentScalper(self.memory)
-        self.learner      = AgentLearner(self.memory)
+        self.orchestrator  = AgentOrchestrator(self.memory)
+        self.technical     = AgentTechnical(self.memory, self.exchange)
+        self.bull          = AgentBull(self.memory)
+        self.bear          = AgentBear(self.memory)
+        self.news          = AgentNewsV2(self.memory, SETTINGS)
+        self.whales        = AgentWhales(self.memory)
+        self.orderbook     = AgentOrderbook(self.exchange)
+        self.scalper       = AgentScalper(self.memory)
+        self.learner       = AgentLearner(self.memory)
+        self.symbol_selector = AgentSymbolSelector(self.memory)
+        self.trader        = AgentTrader(self.memory, self.exchange)
 
-        self.last_entry_ts: Dict[str, float] = {}
-        self.last_news_ts   = 0.0
-        self.last_whales_ts = 0.0
-        self.last_learn_ts  = 0.0
+        self.last_entry_ts:   Dict[str, float] = {}
+        self.last_news_ts     = 0.0
+        self.last_whales_ts   = 0.0
+        self.last_learn_ts    = 0.0
+        self.last_trail_ts    = 0.0         # ← timestamp dernier check trailing
+        self._tick_decimals:  Dict[str, int] = {}
+
+        # Gardes trailing : {symbol: {side, entry, best_pnl_pct, trail_armed}}
+        self._trail_guards: Dict[str, Dict] = {}
 
         if self.simulation and RESET_SIM_POSITIONS:
             self._reset_sim_positions()
 
-    # ──────────────────────────────────────────────────
-    # Helpers mémoire / positions
-    # ──────────────────────────────────────────────────
+        try:
+            meta     = self.exchange._client.get_meta()
+            universe = meta.get("meta", {}).get("universe", []) or meta.get("universe", [])
+            active   = self.symbol_selector.refresh_from_meta(universe)
+            if active:
+                self.symbols = active
+            logger.info("SymbolSelector init: symboles actifs=%s", self.symbols)
+        except Exception as e:
+            logger.warning("SymbolSelector init error: %r", e)
+
+    # ─────────────────────────────────────────────────────────────────────────
+    # Simulation helpers
+    # ─────────────────────────────────────────────────────────────────────────
 
     def _reset_sim_positions(self) -> None:
         try:
@@ -139,33 +173,147 @@ class SalleDesMarchesV5:
                 self.memory.update_position(sym, None)
             logger.info("[SIM] Positions reset (%d supprimées)", len(current))
         except Exception as e:
-            logger.warning("[SIM] reset positions error: %s", e)
+            logger.warning("[SIM] reset positions error: %r", e)
+
+    # ─────────────────────────────────────────────────────────────────────────
+    # Positions exchange
+    # ─────────────────────────────────────────────────────────────────────────
 
     def _get_open_positions(self) -> Dict[str, Dict]:
-        """
-        Renvoie un dict {symbol: {qty, entry}} basé sur l'état réel HL
-        (ou la mémoire en mode simulation).
-        """
         if self.simulation:
             return self.memory.get_positions() or {}
+
         try:
             pos_list = self.exchange.get_positions()
             out: Dict[str, Dict] = {}
             for p in pos_list:
-                qty = 0.0
                 try:
-                    qty = float(getattr(p, "qty", 0) or 0)
+                    if isinstance(p, dict):
+                        pos    = p.get("position", p)
+                        symbol = pos.get("coin") or pos.get("symbol")
+                        qty    = float(pos.get("szi") or pos.get("qty") or 0)
+                        entry  = float(pos.get("entryPx") or pos.get("entry_price") or 0)
+                        side   = "buy" if qty > 0 else "sell"
+                    else:
+                        symbol = getattr(p, "symbol", None)
+                        qty    = float(getattr(p, "qty", 0) or 0)
+                        entry  = float(getattr(p, "entry_price", 0) or 0)
+                        side   = "buy" if qty > 0 else "sell"
+
+                    if symbol and abs(qty) > 0:
+                        out[str(symbol)] = {"qty": qty, "entry": entry, "side": side}
                 except Exception:
-                    pass
-                if abs(qty) > 0:
-                    out[str(getattr(p, "symbol", ""))] = {
-                        "qty": qty,
-                        "entry": float(getattr(p, "entry_price", 0) or 0),
-                    }
+                    continue
             return out
         except Exception as e:
-            logger.warning("get_positions error: %s", e)
+            logger.warning("get_positions error: %r", e)
             return {}
+
+    def _get_current_price(self, symbol: str, fallback: float) -> float:
+        try:
+            ticker = self.exchange._client.get_ticker(symbol)
+            return float(ticker.get("price", fallback))
+        except Exception:
+            return fallback
+
+    # ─────────────────────────────────────────────────────────────────────────
+    # Trailing stop — surveillance toutes les TRAIL_CHECK_SEC secondes
+    # ─────────────────────────────────────────────────────────────────────────
+
+    def _monitor_trailing(self) -> None:
+        """
+        Vérifie chaque position ouverte contre les seuils trailing.
+        Appelle _close_position_market() si SL ou trailing déclenché.
+        """
+        if self.simulation:
+            return  # pas de trailing en simulation
+
+        open_pos = self._get_open_positions()
+
+        for symbol, guard in list(self._trail_guards.items()):
+
+            # La position a peut-être été fermée par TP/SL exchange
+            if symbol not in open_pos:
+                self._trail_guards.pop(symbol, None)
+                continue
+
+            entry = guard["entry"]
+            side  = guard["side"]
+            if entry <= 0:
+                continue
+
+            price = self._get_current_price(symbol, entry)
+
+            # ── PnL % par rapport au prix d'entrée ──
+            pnl_pct = (price - entry) / entry if side == "buy" else (entry - price) / entry
+
+            # ── Mise à jour du pic ──
+            if pnl_pct > guard["best_pnl_pct"]:
+                guard["best_pnl_pct"] = pnl_pct
+
+            best = guard["best_pnl_pct"]
+
+            # ── Armement du trailing ──
+            if not guard["trail_armed"] and best >= TP_ARM_PCT:
+                guard["trail_armed"] = True
+                logger.info("🔒 TRAIL ARMÉ %s PnL_pic=+%.3f%%", symbol, best * 100)
+
+            # ── Décision de sortie ──
+            reason = None
+
+            if pnl_pct <= SL_PCT:
+                reason = f"SL fixe ({pnl_pct*100:.3f}% <= {SL_PCT*100:.3f}%)"
+
+            elif guard["trail_armed"] and (best - pnl_pct) >= TRAIL_DROP_PCT:
+                reason = (
+                    f"TRAIL (pnl={pnl_pct*100:.3f}% "
+                    f"pic={best*100:.3f}% "
+                    f"recul={(best-pnl_pct)*100:.3f}%)"
+                )
+
+            if reason:
+                logger.warning(
+                    "⛔ SORTIE TRAIL %s %s PnL=%.3f%% — %s",
+                    side.upper(), symbol, pnl_pct * 100, reason,
+                )
+                self._close_position_market(symbol, open_pos[symbol])
+                # Annuler les ordres TP/SL resting
+                try:
+                    self.trader.cancel_all_tpsl(symbol)
+                except Exception as e:
+                    logger.warning("cancel_all_tpsl %s: %r", symbol, e)
+                # Mémoriser le résultat
+                try:
+                    self.trader.record_result(
+                        symbol=symbol,
+                        side=side,
+                        entry=entry,
+                        exit_price=price,
+                        reason=reason,
+                    )
+                except Exception:
+                    pass
+                self._trail_guards.pop(symbol, None)
+            else:
+                logger.info(
+                    "📊 TRAIL %s %s PnL=%.3f%% best=%.3f%% armed=%s",
+                    side.upper(), symbol,
+                    pnl_pct * 100, best * 100,
+                    guard["trail_armed"],
+                )
+
+    def _register_trail_guard(self, symbol: str, side: str, entry: float) -> None:
+        """Enregistre ou réinitialise la garde trailing pour une position."""
+        self._trail_guards[symbol] = {
+            "side":         side,
+            "entry":        entry,
+            "best_pnl_pct": 0.0,
+            "trail_armed":  False,
+        }
+
+    # ─────────────────────────────────────────────────────────────────────────
+    # Helpers prix / taille
+    # ─────────────────────────────────────────────────────────────────────────
 
     def _extract_volratio(self, tech: Dict) -> float:
         ind = tech.get("indicators", {}) if isinstance(tech, dict) else {}
@@ -183,51 +331,69 @@ class SalleDesMarchesV5:
         symbol: str,
         tech: Dict,
         open_positions: Dict[str, Dict],
+        new_side: str,
     ) -> Optional[str]:
-        if symbol in open_positions:
-            return "position déjà ouverte"
+        existing = open_positions.get(symbol)
+        if existing:
+            existing_side = existing.get("side", "")
+            if existing_side == new_side:
+                return f"position déjà ouverte dans le même sens ({existing_side})"
 
-        now = time.time()
+        now  = time.time()
         last = self.last_entry_ts.get(symbol)
-        if last is not None and (now - last) < COOLDOWN_SEC:
+        if last is not None and (now - last) < COOLDOWN_SEC and not existing:
             return f"cooldown actif ({int(COOLDOWN_SEC - (now - last))}s)"
 
-        if len(open_positions) >= MAX_OPEN_POSITIONS:
+        if not existing and len(open_positions) >= MAX_OPEN_POSITIONS:
             return f"MAX_OPEN_POSITIONS atteint ({MAX_OPEN_POSITIONS})"
 
         volratio = self._extract_volratio(tech)
         if volratio < MIN_VOLRATIO:
-            return f"vol_ratio trop faible ({volratio:.2f} < {MIN_VOLRATIO:.2f})"
+            return f"vol_ratio trop faible ({volratio:.3f} < {MIN_VOLRATIO:.3f})"
 
         return None
 
     def _get_account_value_usdt(self) -> float:
-        """
-        Utilise get_balances() de HyperliquidExchangeClient.
-        On prend le premier asset (USDC) comme equity.
-        """
         try:
             bals = self.exchange.get_balances()
             if not bals:
                 return 0.0
-            return float(bals[0].free or 0)
+            if isinstance(bals, dict):
+                return float(bals.get("USDT", 0.0) or 0.0)
+            first = bals[0]
+            return float(getattr(first, "free", 0) or 0)
         except Exception as e:
-            logger.warning("get_balances error: %s", e)
+            logger.warning("get_balances error: %r", e)
             return 0.0
 
-    # ──────────────────────────────────────────────────
-    # Position sizing
-    # ──────────────────────────────────────────────────
+    def _get_tick_decimals(self, symbol: str) -> int:
+        if symbol in self._tick_decimals:
+            return self._tick_decimals[symbol]
+
+        try:
+            meta     = self.exchange._client.get_meta()
+            universe = meta.get("meta", {}).get("universe", []) or meta.get("universe", [])
+            for u in universe:
+                if str(u.get("name", "")).upper() == symbol.upper():
+                    sz_dec = int(u.get("szDecimals", 3) or 3)
+                    px_dec = max(0, 6 - sz_dec)
+                    self._tick_decimals[symbol] = px_dec
+                    return px_dec
+        except Exception:
+            pass
+
+        fallback = {
+            "BTC": 1, "ETH": 2, "SOL": 3, "AVAX": 3,
+            "ARB": 4, "HYPE": 4, "ATOM": 4, "DYDX": 4,
+        }.get(symbol.upper(), 4)
+
+        self._tick_decimals[symbol] = fallback
+        return fallback
+
+    def _round_px(self, symbol: str, px: float) -> float:
+        return round(float(px), self._get_tick_decimals(symbol))
 
     def _compute_position_size(self, symbol: str, entry: float, sl: float) -> float:
-        """
-        Sizing avec double plafond :
-          1. risk_usdt = equity × RISK_PER_TRADE_PCT
-          2. qty_brut  = risk_usdt / |entry - sl|
-          3. Plafond   : notionnel ≤ equity × MAX_NOTIONAL_PCT
-             → margin  = notionnel / MAX_LEVERAGE ≤ equity × MAX_NOTIONAL_PCT / MAX_LEVERAGE
-             → ex: 180 USDT × 30% / 3x = 18 USDT = 10% equity max par trade
-        """
         equity = self._get_account_value_usdt()
         if equity <= 0 or entry <= 0 or sl <= 0 or entry == sl:
             return 0.0
@@ -238,97 +404,77 @@ class SalleDesMarchesV5:
             return 0.0
 
         qty_raw = risk_usdt / diff
-
         max_notional = equity * MAX_NOTIONAL_PCT
         if qty_raw * entry > max_notional:
             qty_raw = max_notional / entry
 
-        qty = max(0.0, round(qty_raw, 6))
+        qty    = max(0.0, round(qty_raw, 6))
         margin = qty * entry / MAX_LEVERAGE
+        equity_est = equity
 
         logger.info(
-            "SIZING %s | equity=%.2f risk=%.2f diff=%.5f → qty=%.6f notional=%.2f margin=%.2f (%.1f%%)",
-            symbol,
-            equity,
-            risk_usdt,
-            diff,
-            qty,
-            qty * entry,
-            margin,
-            margin / equity * 100 if equity > 0 else 0,
+            "SIZING %s | equity=%.2f risk=%.2f diff=%.5f => qty=%.6f notional=%.2f margin=%.2f (%.1f%%)",
+            symbol, equity, risk_usdt, diff, qty, qty * entry, margin,
+            margin / equity_est * 100 if equity_est > 0 else 0,
         )
         return qty
 
-    # ──────────────────────────────────────────────────
-    # TP / SL natifs Hyperliquid (tpsl)
-    # ──────────────────────────────────────────────────
+    # ─────────────────────────────────────────────────────────────────────────
+    # TP/SL exchange
+    # ─────────────────────────────────────────────────────────────────────────
 
     def _place_tpsl(self, symbol: str, side: str, qty: float, tp: float, sl: float) -> None:
-        """
-        Place TP et SL via le système natif Hyperliquid (tpsl).
-        Ces ordres apparaissent dans la colonne TP/SL de l'interface.
-        """
-        tp_side = "sell" if side == "buy" else "buy"
-        sl_side = tp_side
+        try:
+            res = self.exchange.place_tpsl_native(symbol, side, qty, 0.0, tp, sl)
+            logger.info(
+                "[LIVE] TP/SL attachés %s | tp=%.4f sl=%.4f resp=%s",
+                symbol, tp, sl, res,
+            )
+        except Exception as e:
+            logger.warning("[LIVE] TP/SL ECHEC %s: %r", symbol, e)
 
-        orders = []
+    def _recalc_tpsl_from_fill(
+        self,
+        symbol: str,
+        side: str,
+        planned_entry: float,
+        planned_tp: float,
+        planned_sl: float,
+        fill_price: float,
+    ) -> tuple[float, float]:
+        side           = side.lower()
+        planned_entry  = float(planned_entry)
+        planned_tp     = float(planned_tp)
+        planned_sl     = float(planned_sl)
+        fill_price     = float(fill_price)
 
-        if tp > 0:
-            orders.append({
-                "coin": symbol,
-                "is_buy": (tp_side == "buy"),
-                "sz": qty,
-                "limit_px": round(tp, 6),
-                "reduce_only": True,
-                "order_type": {
-                    "trigger": {
-                        "triggerPx": round(tp, 6),
-                        "isMarket": False,   # limit au prix TP
-                        "tpsl": "tp",
-                    }
-                },
-            })
+        if side == "buy":
+            tp_dist = max(0.0, planned_tp - planned_entry)
+            sl_dist = max(0.0, planned_entry - planned_sl)
+            new_tp  = fill_price + tp_dist
+            new_sl  = fill_price - sl_dist
+        elif side == "sell":
+            tp_dist = max(0.0, planned_entry - planned_tp)
+            sl_dist = max(0.0, planned_sl - planned_entry)
+            new_tp  = fill_price - tp_dist
+            new_sl  = fill_price + sl_dist
+        else:
+            return planned_tp, planned_sl
 
-        if sl > 0:
-            orders.append({
-                "coin": symbol,
-                "is_buy": (sl_side == "buy"),
-                "sz": qty,
-                "limit_px": round(sl * 0.999, 6),  # petite marge slippage
-                "reduce_only": True,
-                "order_type": {
-                    "trigger": {
-                        "triggerPx": round(sl, 6),
-                        "isMarket": True,    # market au SL
-                        "tpsl": "sl",
-                    }
-                },
-            })
+        new_tp = self._round_px(symbol, new_tp)
+        new_sl = self._round_px(symbol, new_sl)
 
-        for o in orders:
-            try:
-                self.exchange._client.exchange.order(
-                    o["coin"],
-                    o["is_buy"],
-                    o["sz"],
-                    o["limit_px"],
-                    o["order_type"],
-                    reduce_only=True,
-                )
-                kind = "TP" if o["order_type"]["trigger"]["tpsl"] == "tp" else "SL"
-                logger.info(
-                    "[LIVE] ✅ %s placé %s à %.6f",
-                    kind,
-                    symbol,
-                    o["order_type"]["trigger"]["triggerPx"],
-                )
-            except Exception as e:
-                kind = "TP" if o["order_type"]["trigger"]["tpsl"] == "tp" else "SL"
-                logger.warning("[LIVE] %s échoué %s: %s", kind, symbol, e)
+        logger.info(
+            "[LIVE] RECALC TPSL %s %s | planned_entry=%.4f fill=%.4f | "
+            "old_tp=%.4f old_sl=%.4f -> new_tp=%.4f new_sl=%.4f",
+            side.upper(), symbol, planned_entry, fill_price,
+            planned_tp, planned_sl, new_tp, new_sl,
+        )
+        return new_tp, new_sl
 
-    # ──────────────────────────────────────────────────
+    # ─────────────────────────────────────────────────────────────────────────
     # Envoi d'ordre live
-    # ──────────────────────────────────────────────────
+    # ─────────────────────────────────────────────────────────────────────────
 
     def _send_live_order(
         self,
@@ -338,22 +484,15 @@ class SalleDesMarchesV5:
         sl: float,
         tp: float,
         leverage: float = 3.0,
-    ) -> Optional[OrderResult]:
-        from math import isfinite
-
-        if not isfinite(entry) or entry <= 0:
+    ) -> Optional[Dict]:
+        if not math.isfinite(entry) or entry <= 0:
             logger.warning("LIVE %s: entry invalide %s", symbol, entry)
             return None
 
         leverage = min(float(leverage), MAX_LEVERAGE)
         qty = self._compute_position_size(symbol, entry, sl)
         if qty <= 0:
-            logger.warning(
-                "LIVE %s: taille calculée nulle (entry=%.4f sl=%.4f)",
-                symbol,
-                entry,
-                sl,
-            )
+            logger.warning("LIVE %s: taille calculée nulle (entry=%.4f sl=%.4f)", symbol, entry, sl)
             return None
 
         side = side.lower()
@@ -361,106 +500,275 @@ class SalleDesMarchesV5:
             logger.warning("LIVE %s: side invalide %s", symbol, side)
             return None
 
+        planned_entry = entry
+        planned_tp    = tp
+        planned_sl    = sl
+
         req = OrderRequest(
-            symbol=symbol,
-            side=side,
-            qty=qty,
-            order_type="market",
-            price=entry,
-            leverage=leverage,
-            reduce_only=False,
-            client_id=None,
+            symbol=symbol, side=side, qty=qty,
+            order_type="market", price=entry,
+            leverage=leverage, reduce_only=False, client_id=None,
         )
 
         margin_est = qty * entry / leverage
         equity_est = self._get_account_value_usdt()
-
         logger.info(
-            "[LIVE] ENVOI ORDER %s %s qty=%.6f entry=%.4f sl=%.4f tp=%.4f lev=%.1fx | "
-            "margin≈%.2f USDT (%.1f%% equity)",
-            side.upper(),
-            symbol,
-            qty,
-            entry,
-            sl,
-            tp,
-            leverage,
-            margin_est,
-            margin_est / equity_est * 100 if equity_est > 0 else 0,
+            "[LIVE] ENVOI ORDER %s %s qty=%.6f entry=%.4f sl=%.4f tp=%.4f lev=%.1fx "
+            "| margin=%.2f USDT (%.1f%% equity)",
+            side.upper(), symbol, qty, entry, sl, tp, leverage,
+            margin_est, margin_est / equity_est * 100 if equity_est > 0 else 0,
         )
 
         try:
             res = self.exchange.place_order(req)
         except Exception as e:
-            logger.warning("place_order %s %s: %s", symbol, side, e)
+            logger.warning("place_order %s %s: %r", symbol, side, e)
             return None
+
+        fill_price = getattr(res, "price",  getattr(res, "avg_px", 0.0)) or planned_entry
+        fill_qty   = getattr(res, "qty",    getattr(res, "total_sz", qty)) or qty
 
         logger.info(
             "[LIVE] Résultat ordre: status=%s id=%s price=%.4f",
-            res.status,
-            res.order_id,
-            res.price or 0.0,
+            getattr(res, "status", "?"),
+            getattr(res, "order_id", getattr(res, "oid", "")),
+            fill_price,
         )
 
-        # TP / SL natifs
-        self._place_tpsl(symbol, side, qty, tp, sl)
-        return res
+        adj_tp, adj_sl = self._recalc_tpsl_from_fill(
+            symbol=symbol, side=side,
+            planned_entry=planned_entry,
+            planned_tp=planned_tp,
+            planned_sl=planned_sl,
+            fill_price=fill_price,
+        )
 
-    # ──────────────────────────────────────────────────
+        self._place_tpsl(symbol, side, qty, adj_tp, adj_sl)
+
+        # Enregistrer la garde trailing avec le prix de fill réel
+        self._register_trail_guard(symbol, side, fill_price)
+
+        return {
+            "order":      res,
+            "fill_price": fill_price,
+            "fill_qty":   fill_qty,
+            "tp":         adj_tp,
+            "sl":         adj_sl,
+        }
+
+    # ─────────────────────────────────────────────────────────────────────────
+    # Fermeture position market
+    # ─────────────────────────────────────────────────────────────────────────
+
+    def _close_position_market(self, symbol: str, existing: Dict) -> bool:
+        try:
+            qty       = abs(float(existing.get("qty", 0)))
+            old_side  = existing.get("side", "buy")
+            close_side = "sell" if old_side == "buy" else "buy"
+            if qty <= 0:
+                return True
+
+            req = OrderRequest(
+                symbol=symbol, side=close_side, qty=qty,
+                order_type="market", price=0,
+                leverage=MAX_LEVERAGE, reduce_only=True, client_id=None,
+            )
+            self.exchange.place_order(req)
+            logger.info("[CLOSE] Position %s fermée (side=%s qty=%.6f)", symbol, old_side, qty)
+            return True
+        except Exception as e:
+            logger.error("[CLOSE] _close_position_market %s: %r", symbol, e)
+            return False
+
+    # ─────────────────────────────────────────────────────────────────────────
+    # Flip de position
+    # ─────────────────────────────────────────────────────────────────────────
+
+    def _handle_flip(
+        self,
+        symbol: str,
+        existing: Dict,
+        new_side: str,
+        entry: float,
+        sl: float,
+        tp: float,
+        reason: str,
+    ) -> bool:
+        old_side  = existing.get("side", "?")
+        old_entry = float(existing.get("entry", entry) or entry)
+
+        if old_entry <= 0:
+            pnl = 0.0
+        elif old_side == "buy":
+            pnl = (entry - old_entry) / old_entry
+        else:
+            pnl = (old_entry - entry) / old_entry
+
+        logger.info(
+            "[FLIP] %s %s→%s | PnL estimé=%.2f%% | Raison: %s",
+            symbol, old_side.upper(), new_side.upper(), pnl * 100, reason[:80],
+        )
+
+        self._close_position_market(symbol, existing)
+        self.trader.cancel_all_tpsl(symbol)
+        self._trail_guards.pop(symbol, None)   # réinitialiser la garde trailing
+
+        try:
+            self.trader.wait_flat_and_clean(symbol, timeout=12.0)
+        except Exception as e:
+            logger.warning("[FLIP] wait_flat_and_clean %s: %r", symbol, e)
+
+        if not self.simulation:
+            try:
+                refreshed = self._get_open_positions()
+                if symbol in refreshed:
+                    logger.warning(
+                        "[FLIP] %s encore ouvert après cleanup, flip annulé pour éviter doublon.", symbol
+                    )
+                    return False
+            except Exception as e:
+                logger.warning("[FLIP] recheck positions %s: %r", symbol, e)
+
+        if self.simulation:
+            logger.info(
+                "[SIM][FLIP] ENTER %s %s | entry=%.4f sl=%.4f tp=%.4f | %s",
+                new_side.upper(), symbol, entry, sl, tp, reason[:120],
+            )
+            self.memory.update_position(symbol, {
+                "side": new_side, "entry": entry, "sl": sl, "tp": tp,
+                "qty": 0, "sim": True, "reason": reason[:200],
+            })
+            success = True
+        else:
+            live = self._send_live_order(symbol, new_side, entry, sl, tp, leverage=MAX_LEVERAGE)
+            if live is None:
+                logger.warning("[FLIP] Ouverture nouvelle position %s échouée.", symbol)
+                return False
+
+            fill_price = float(live["fill_price"])
+            fill_qty   = float(live["fill_qty"])
+            adj_tp     = float(live["tp"])
+            adj_sl     = float(live["sl"])
+
+            self.memory.update_position(symbol, {
+                "side": new_side, "entry": fill_price, "sl": adj_sl, "tp": adj_tp,
+                "qty": fill_qty, "sim": False, "reason": reason[:200],
+            })
+
+            logger.info(
+                "[LIVE][FLIP] ENTER %s %s | entry=%.4f sl=%.4f tp=%.4f | %s",
+                new_side.upper(), symbol, fill_price, adj_sl, adj_tp, reason[:120],
+            )
+            success = True
+
+        try:
+            self.trader.log_flip_event(
+                symbol, old_side, new_side, pnl,
+                context={"regime": str(self.memory.get_regime()), "entry": entry},
+            )
+        except Exception as e:
+            logger.warning("[FLIP] log_flip_event %s: %r", symbol, e)
+
+        self.last_entry_ts[symbol] = time.time()
+        return success
+
+    # ─────────────────────────────────────────────────────────────────────────
+    # Sélection symboles du cycle
+    # ─────────────────────────────────────────────────────────────────────────
+
+    def _current_cycle_symbols(self) -> List[str]:
+        if not self.symbols:
+            return []
+        n     = max(1, min(SYMBOLS_PER_CYCLE, len(self.symbols)))
+        start = self._symbol_idx % len(self.symbols)
+        selected = [self.symbols[(start + i) % len(self.symbols)] for i in range(n)]
+        self._symbol_idx = (start + n) % len(self.symbols)
+        return selected
+
+    def _store_regime(self, regime: Dict) -> None:
+        trend      = str(regime.get("trend", "range"))
+        volatility = str(regime.get("volatility", "medium"))
+        risk       = str(regime.get("risk", "medium"))
+
+        try:
+            self.memory.update_regime(trend, volatility)
+        except Exception as e:
+            logger.warning("update_regime incompatible: %r", e)
+
+        for method_name in ("set", "set_value", "update_meta"):
+            try:
+                method = getattr(self.memory, method_name, None)
+                if callable(method):
+                    method("market_risk", risk)
+                    break
+            except Exception:
+                pass
+
+    # ─────────────────────────────────────────────────────────────────────────
     # Boucle principale
-    # ──────────────────────────────────────────────────
+    # ─────────────────────────────────────────────────────────────────────────
 
     def run_forever(self) -> None:
-        logger.info("🚀 SalleDesMarches V5 — SIMULATION=%s", self.simulation)
+        logger.info("SalleDesMarches V5.7 — SIMULATION=%s", self.simulation)
         logger.info("LocalAI: %s | models=%s", LOCALAI_BASE_URL, list(MODELS.keys())[:10])
         logger.info("Symboles: %s", self.symbols)
         logger.info(
-            "▶ Boucle démarrée (cycle=%ss  cooldown=%ss  max_pos=%d  min_conf=%.2f"
-            "  risk/trade=%.2f%%  lev_max=%.1fx  notional_max=%.0f%%)",
-            SCAN_INTERVAL_SEC,
-            COOLDOWN_SEC,
-            MAX_OPEN_POSITIONS,
-            MIN_CONFIDENCE,
-            RISK_PER_TRADE_PCT * 100,
-            MAX_LEVERAGE,
-            MAX_NOTIONAL_PCT * 100,
+            "Boucle démarrée (cycle=%ss cooldown=%ss max_pos=%d min_conf=%.2f "
+            "risk/trade=%.2f%% lev_max=%.1fx notional_max=%.0f%% min_volratio=%.3f syms/cycle=%d)",
+            SCAN_INTERVAL_SEC, COOLDOWN_SEC, MAX_OPEN_POSITIONS,
+            MIN_CONFIDENCE, RISK_PER_TRADE_PCT * 100, MAX_LEVERAGE,
+            MAX_NOTIONAL_PCT * 100, MIN_VOLRATIO, SYMBOLS_PER_CYCLE,
+        )
+        logger.info(
+            "Trailing stop actif: SL=%.2f%% TP_arm=%.2f%% Trail=%.2f%% (check toutes %ds)",
+            SL_PCT * 100, TP_ARM_PCT * 100, TRAIL_DROP_PCT * 100, TRAIL_CHECK_SEC,
         )
 
         while True:
             t0 = time.time()
 
-            # News & Whales périodiques
+            # ── News & Whales ──────────────────────────────────────────────
             if (t0 - self.last_news_ts) > NEWS_REFRESH_SEC:
                 try:
                     self.news.analyze(self.symbols)
                 except Exception as e:
-                    logger.warning("news analyze: %s", e)
+                    logger.warning("news analyze: %r", e)
                 self.last_news_ts = t0
 
             if (t0 - self.last_whales_ts) > WHALES_REFRESH_SEC:
                 try:
                     self.whales.analyze(self.symbols)
                 except Exception as e:
-                    logger.warning("whales analyze: %s", e)
+                    logger.warning("whales analyze: %r", e)
                 self.last_whales_ts = t0
 
-            # Régime de marché
+            # ── Régime marché ──────────────────────────────────────────────
             market_data = {"symbols": self.symbols, "ts": int(t0)}
             try:
                 regime = self.orchestrator.assess_regime(market_data)
             except Exception as e:
-                logger.warning("assess_regime: %s", e)
+                logger.warning("assess_regime: %r", e)
                 regime = self.memory.get_regime() or {
-                    "trend": "range",
-                    "volatility": "medium",
-                    "risk": "medium",
+                    "trend": "range", "volatility": "medium", "risk": "medium",
                 }
+            self._store_regime(regime)
 
+            # ── Trailing stop check ────────────────────────────────────────
+            if (t0 - self.last_trail_ts) >= TRAIL_CHECK_SEC:
+                try:
+                    self._monitor_trailing()
+                except Exception as e:
+                    logger.warning("_monitor_trailing error: %r", e)
+                self.last_trail_ts = t0
+
+            # ── Cycle trading ──────────────────────────────────────────────
             open_positions = self._get_open_positions()
-            stats = {"analyzed": 0, "skipped": 0, "entered": 0}
+            stats = {"analyzed": 0, "skipped": 0, "entered": 0, "flipped": 0}
 
-            # Boucle par symbole
-            for symbol in self.symbols:
+            cycle_symbols = self._current_cycle_symbols()
+            logger.info("Cycle symboles: %s", cycle_symbols)
+
+            for symbol in cycle_symbols:
                 try:
                     tech = self.technical.analyze(symbol) or {}
                     if not tech:
@@ -468,127 +776,106 @@ class SalleDesMarchesV5:
 
                     stats["analyzed"] += 1
 
-                    sr = self._skip_reason(symbol, tech, open_positions)
-                    if sr:
+                    bull = self.bull.analyze(symbol, regime, tech)
+                    bear = self.bear.analyze(symbol, regime, tech)
+                    cons = _consensus(bull, bear, tech)
+
+                    side  = cons.get("side", "wait")
+                    conf  = float(cons.get("confidence", 0) or 0)
+                    reason = cons.get("reason", "")
+
+                    logger.info("CONSENSUS %s | side=%s conf=%.2f | %s", symbol, side, conf, reason)
+
+                    if side == "wait" or conf < MIN_CONFIDENCE:
+                        stats["skipped"] += 1
+                        logger.info(
+                            "SKIP %s — conf trop faible (%.2f < %.2f) ou côté=wait",
+                            symbol, conf, MIN_CONFIDENCE,
+                        )
+                        continue
+
+                    existing    = open_positions.get(symbol)
+                    skip_reason = self._skip_reason(symbol, tech, open_positions, new_side=side)
+                    if skip_reason:
                         stats["skipped"] += 1
                         if DEBUG_SKIPS:
-                            logger.info("SKIP %s — %s", symbol, sr)
+                            logger.info("SKIP %s — %s", symbol, skip_reason)
                         continue
 
-                    bull_args = self.bull.argue(symbol) or {}
-                    bear_args = self.bear.argue(symbol) or {}
-                    cons = _consensus(bull_args, bear_args, tech)
+                    prices = self.scalper.decide(symbol, side, tech, regime, cons)
+                    entry  = self._round_px(symbol, float(prices.get("entry", 0)))
+                    sl     = self._round_px(symbol, float(prices.get("sl", 0)))
+                    tp     = self._round_px(symbol, float(prices.get("tp", 0)))
 
-                    if cons["confidence"] < MIN_CONFIDENCE or cons["side"] == "wait":
-                        if DEBUG_SKIPS:
-                            logger.info(
-                                "SKIP %s — conf trop faible (%.2f < %.2f) ou côté=%s",
-                                symbol,
-                                cons["confidence"],
-                                MIN_CONFIDENCE,
-                                cons["side"],
-                            )
+                    if existing and existing.get("side") != side:
+                        ok = self._handle_flip(symbol, existing, side, entry, sl, tp, reason)
+                        if ok:
+                            stats["flipped"] += 1
                         continue
-
-                    ob = self.orderbook.analyze(symbol)
-                    decision = self.scalper.decide(
-                        symbol=symbol,
-                        technical=tech,
-                        regime=regime,
-                        consensus=cons,
-                        orderbook=ob,
-                    )
-                    if not decision or decision.get("action") != "ENTER":
-                        continue
-
-                    self.last_entry_ts[symbol] = time.time()
-                    stats["entered"] += 1
-
-                    side  = str(decision.get("side", cons["side"]) or cons["side"]).lower()
-                    entry = float(
-                        decision.get("entry_price")
-                        or ob.get("recommended_entry_price")
-                        or 0
-                    )
-                    sl    = float(decision.get("sl_price") or 0)
-                    tp    = float(decision.get("tp_price") or 0)
-                    reason = str(decision.get("reason", "") or "")
 
                     if self.simulation:
                         logger.info(
-                            "[SIM] ✅ ENTER %s %s | entry=%.4f sl=%.4f tp=%.4f | conf=%.2f | %s",
-                            side.upper(),
-                            symbol,
-                            entry,
-                            sl,
-                            tp,
-                            cons["confidence"],
-                            reason[:160],
+                            "[SIM] ENTER %s %s | entry=%.4f sl=%.4f tp=%.4f | %s",
+                            side.upper(), symbol, entry, sl, tp, reason[:120],
                         )
-                        self.memory.update_position(
-                            symbol,
-                            {
-                                "side": side,
-                                "entry": entry,
-                                "sl": sl,
-                                "tp": tp,
-                                "qty": 0,
-                                "sim": True,
-                                "reason": reason[:200],
-                            },
-                        )
-                        open_positions = self._get_open_positions()
-                    else:
-                        res = self._send_live_order(
-                            symbol, side, entry, sl, tp, leverage=MAX_LEVERAGE
-                        )
-                        if res is None:
-                            continue
-                        self.memory.update_position(
-                            symbol,
-                            {
-                                "side": side,
-                                "entry": res.price or entry,
-                                "sl": sl,
-                                "tp": tp,
-                                "qty": res.qty,
-                                "sim": False,
-                                "reason": reason[:200],
-                            },
-                        )
-                        open_positions = self._get_open_positions()
+                        self.memory.update_position(symbol, {
+                            "side": side, "entry": entry, "sl": sl, "tp": tp,
+                            "qty": 0, "sim": True, "reason": reason[:200],
+                        })
+                        stats["entered"] += 1
+                        self.last_entry_ts[symbol] = time.time()
+                        continue
+
+                    live = self._send_live_order(symbol, side, entry, sl, tp, leverage=MAX_LEVERAGE)
+                    if live is None:
+                        continue
+
+                    fill_price = float(live["fill_price"])
+                    fill_qty   = float(live["fill_qty"])
+                    adj_tp     = float(live["tp"])
+                    adj_sl     = float(live["sl"])
+
+                    self.memory.update_position(symbol, {
+                        "side": side, "entry": fill_price, "sl": adj_sl, "tp": adj_tp,
+                        "qty": fill_qty, "sim": False, "reason": reason[:200],
+                    })
+
+                    logger.info(
+                        "[LIVE] ENTER %s %s | entry=%.4f sl=%.4f tp=%.4f | %s",
+                        side.upper(), symbol, fill_price, adj_sl, adj_tp, reason[:120],
+                    )
+
+                    stats["entered"] += 1
+                    self.last_entry_ts[symbol] = time.time()
 
                 except Exception as e:
-                    logger.warning("cycle %s: %s", symbol, e)
+                    logger.warning("Cycle %s error: %r", symbol, e)
 
-            # Appel périodique de l'agent Learner pour ajuster les profils
-            if (t0 - self.last_learn_ts) > 900:  # toutes les 15 minutes
+            # ── Learner ────────────────────────────────────────────────────
+            if (t0 - self.last_learn_ts) > BULL_BEAR_REFRESH_SEC:
                 try:
-                    self.learner.learn()
+                    self.learner.update_profiles()
                 except Exception as e:
-                    logger.warning("Learner error: %s", e)
+                    logger.warning("Learner.update_profiles: %r", e)
                 self.last_learn_ts = t0
 
-            if DEBUG_SKIPS:
-                logger.info(
-                    "Stats cycle: analyzed=%d skipped=%d entered=%d open=%d",
-                    stats["analyzed"],
-                    stats["skipped"],
-                    stats["entered"],
-                    len(open_positions),
-                )
+            logger.info(
+                "Stats cycle: analyzed=%d skipped=%d entered=%d flipped=%d open=%d trail_guards=%d",
+                stats["analyzed"], stats["skipped"], stats["entered"], stats["flipped"],
+                len(self._get_open_positions()), len(self._trail_guards),
+            )
 
             elapsed = time.time() - t0
-            time.sleep(max(0.0, SCAN_INTERVAL_SEC - elapsed))
+            delay   = max(1.0, SCAN_INTERVAL_SEC - elapsed)
+            time.sleep(delay)
 
 
-# ──────────────────────────────────────────────────────
-# Entrée
-# ──────────────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────────────────────
+# Point d'entrée
+# ─────────────────────────────────────────────────────────────────────────────
 
 def main() -> None:
-    _setup_logging()
-    symbols = list(getattr(SETTINGS, "SYMBOLS", ["BTC", "ETH", "SOL", "AVAX", "ARB"]))
+    symbols = getattr(SETTINGS, "SYMBOLS", ["BTC", "ETH", "ATOM", "DYDX", "SOL"])
     bot = SalleDesMarchesV5(symbols=symbols, simulation=SIMULATION_MODE)
     bot.run_forever()
 

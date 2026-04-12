@@ -1,0 +1,213 @@
+[
+  {
+    "ts": "2026-04-12T07:30:23.383504",
+    "type": "flip",
+    "symbol": "SOL",
+    "from_side": "sell",
+    "to_side": "buy",
+    "pnl_realise_pct": -0.181,
+    "rsi": null,
+    "trend": null,
+    "regime": "{'trend': 'bull', 'volatility': 'medium', 'ts': '2026-04-12T07:28:40.476623'}"
+  },
+  {
+    "ts": "2026-04-12T07:39:55.143141",
+    "type": "flip",
+    "symbol": "SOL",
+    "from_side": "buy",
+    "to_side": "sell",
+    "pnl_realise_pct": -0.217,
+    "rsi": null,
+    "trend": null,
+    "regime": "{'trend': 'bull', 'volatility': 'medium', 'ts': '2026-04-12T07:38:44.341040'}"
+  },
+  {
+    "ts": "2026-04-12T08:10:40.590944",
+    "type": "flip",
+    "symbol": "BTC",
+    "from_side": "buy",
+    "to_side": "sell",
+    "pnl_realise_pct": 0.105,
+    "rsi": null,
+    "trend": null,
+    "regime": "{'trend': 'bull', 'volatility': 'medium', 'ts': '2026-04-12T08:09:25.262461'}"
+  },
+  {
+    "ts": "2026-04-12T10:03:54.711322",
+    "symbol": "DYDX",
+    "side": "sell",
+    "entry": 0.09237,
+    "exit": 0.09271,
+    "pnl_pct": -0.37,
+    "reason": "SL fixe (-0.368% <= -0.350%)",
+    "outcome": "LOSS"
+  },
+  {
+    "ts": "2026-04-12T10:31:14.536701",
+    "type": "flip",
+    "symbol": "ATOM",
+    "from_side": "sell",
+    "to_side": "buy",
+    "pnl_realise_pct": -0.011,
+    "rsi": null,
+    "trend": null,
+    "regime": "{'trend': 'bull', 'volatility': 'medium', 'ts': '2026-04-12T10:30:21.443085'}"
+  },
+  {
+    "ts": "2026-04-12T11:05:25.386465",
+    "type": "flip",
+    "symbol": "ATOM",
+    "from_side": "buy",
+    "to_side": "sell",
+    "pnl_realise_pct": -0.132,
+    "rsi": null,
+    "trend": null,
+    "regime": "{'trend': 'bull', 'volatility': 'medium', 'ts': '2026-04-12T11:04:38.832670'}"
+  },
+  {
+    "ts": "2026-04-12T11:16:02.641569",
+    "type": "flip",
+    "symbol": "BTC",
+    "from_side": "buy",
+    "to_side": "sell",
+    "pnl_realise_pct": -0.008,
+    "rsi": null,
+    "trend": null,
+    "regime": "{'trend': 'bull', 'volatility': 'medium', 'ts': '2026-04-12T11:14:30.979919'}"
+  },
+  {
+    "ts": "2026-04-12T11:56:12.465875",
+    "symbol": "DYDX",
+    "side": "buy",
+    "entry": 0.09391,
+    "exit": 0.09336,
+    "pnl_pct": -0.59,
+    "reason": "SL fixe (-0.586% <= -0.350%)",
+    "outcome": "LOSS"
+  },
+  {
+    "ts": "2026-04-12T12:34:39.588141",
+    "symbol": "DYDX",
+    "side": "buy",
+    "entry": 0.09335,
+    "exit": 0.09302,
+    "pnl_pct": -0.35,
+    "reason": "SL fixe (-0.354% <= -0.350%)",
+    "outcome": "LOSS"
+  },
+  {
+    "ts": "2026-04-12T12:55:58.895333",
+    "symbol": "ETH",
+    "side": "sell",
+    "entry": 2194.0,
+    "exit": 2209.85,
+    "pnl_pct": -0.72,
+    "reason": "SL fixe (-0.722% <= -0.350%)",
+    "outcome": "LOSS"
+  },
+  {
+    "ts": "2026-04-12T12:57:16.451096",
+    "type": "flip",
+    "symbol": "DYDX",
+    "from_side": "buy",
+    "to_side": "sell",
+    "pnl_realise_pct": -0.569,
+    "rsi": null,
+    "trend": null,
+    "regime": "{'trend': 'bull', 'volatility': 'medium', 'ts': '2026-04-12T12:55:54.236428'}"
+  },
+  {
+    "ts": "2026-04-12T13:14:06.058961",
+    "symbol": "DYDX",
+    "side": "sell",
+    "entry": 0.09255,
+    "exit": 0.09316,
+    "pnl_pct": -0.66,
+    "reason": "SL fixe (-0.659% <= -0.350%)",
+    "outcome": "LOSS"
+  },
+  {
+    "ts": "2026-04-12T14:06:54.995545",
+    "type": "flip",
+    "symbol": "DYDX",
+    "from_side": "buy",
+    "to_side": "sell",
+    "pnl_realise_pct": -0.161,
+    "rsi": null,
+    "trend": null,
+    "regime": "{'trend': 'bull', 'volatility': 'medium', 'ts': '2026-04-12T14:06:11.443830'}"
+  },
+  {
+    "ts": "2026-04-12T14:28:36.134032",
+    "type": "flip",
+    "symbol": "SOL",
+    "from_side": "sell",
+    "to_side": "buy",
+    "pnl_realise_pct": -0.123,
+    "rsi": null,
+    "trend": null,
+    "regime": "{'trend': 'bull', 'volatility': 'medium', 'ts': '2026-04-12T14:27:28.894080'}"
+  },
+  {
+    "ts": "2026-04-12T14:55:30.478587",
+    "type": "flip",
+    "symbol": "SOL",
+    "from_side": "buy",
+    "to_side": "sell",
+    "pnl_realise_pct": -0.341,
+    "rsi": null,
+    "trend": null,
+    "regime": "{'trend': 'bull', 'volatility': 'medium', 'ts': '2026-04-12T14:53:50.961074'}"
+  },
+  {
+    "ts": "2026-04-12T15:03:22.037214",
+    "symbol": "DYDX",
+    "side": "buy",
+    "entry": 0.09395,
+    "exit": 0.09359,
+    "pnl_pct": -0.38,
+    "reason": "SL fixe (-0.383% <= -0.350%)",
+    "outcome": "LOSS"
+  },
+  {
+    "ts": "2026-04-12T15:31:58.072271",
+    "symbol": "DYDX",
+    "side": "buy",
+    "entry": 0.09377,
+    "exit": 0.09325,
+    "pnl_pct": -0.55,
+    "reason": "SL fixe (-0.555% <= -0.350%)",
+    "outcome": "LOSS"
+  },
+  {
+    "ts": "2026-04-12T16:57:15.488798",
+    "type": "flip",
+    "symbol": "DYDX",
+    "from_side": "buy",
+    "to_side": "sell",
+    "pnl_realise_pct": -0.151,
+    "rsi": null,
+    "trend": null,
+    "regime": "{'trend': 'bull', 'volatility': 'medium', 'ts': '2026-04-12T16:56:28.343386'}"
+  },
+  {
+    "ts": "2026-04-12T17:16:03.455716",
+    "symbol": "SOL",
+    "side": "sell",
+    "entry": 81.4,
+    "exit": 81.7495,
+    "pnl_pct": -0.43,
+    "reason": "SL fixe (-0.429% <= -0.350%)",
+    "outcome": "LOSS"
+  },
+  {
+    "ts": "2026-04-12T17:35:22.323806",
+    "symbol": "ATOM",
+    "side": "sell",
+    "entry": 1.7244,
+    "exit": 1.7217,
+    "pnl_pct": 0.16,
+    "reason": "TRAIL (pnl=0.157% pic=0.336% recul=0.180%)",
+    "outcome": "WIN"
+  }
+]

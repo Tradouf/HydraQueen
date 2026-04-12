@@ -1,0 +1,179 @@
+"""\
+AgentScalper V5 — agent_scalper.py (fichier complet)
+
+Rôle : décider ENTER / MANAGE / EXIT / SKIP pour un symbole
+       selon la logique +1% → BE → trailing ATR.
+
+Signature de decide():
+    decide(symbol, technical, regime, consensus, orderbook) -> Dict
+
+JSON de sortie:
+    {
+      "action"       : "ENTER" | "MANAGE" | "EXIT" | "SKIP",
+      "side"         : "buy" | "sell" | null,
+      "entry_price"  : float | null,
+      "sl_price"     : float | null,
+      "tp_price"     : float | null,
+      "sl_atr_mult"  : float,
+      "tp_atr_mult"  : float,
+      "move_sl_to_be": bool,
+      "trailing_active" : bool,
+      "trailing_atr_mult" : float,
+      "confidence"   : float,
+      "reason"       : str
+    }
+"""
+
+from __future__ import annotations
+
+import logging
+from typing import Dict, Optional
+
+from .base_agent import BaseAgent
+from memory.shared_memory import SharedMemory
+
+logger = logging.getLogger("sdm.scalper")
+
+
+class AgentScalper(BaseAgent):
+    # Valeurs par defaut utilisees par AgentLearner
+    DEFAULT_SL_ATR = 1.8
+    DEFAULT_TP_ATR = 3.0
+    DEFAULT_TRAILING_ATR = 1.2
+
+    def __init__(self, memory: SharedMemory) -> None:
+        super().__init__("scalper", memory)
+
+    # ──────────────────────────────────────────────────────────────────────────
+    def decide(
+        self,
+        symbol: str,
+        technical: Dict,
+        regime: Dict,
+        consensus: Dict,
+        orderbook: Optional[Dict] = None,
+    ) -> Dict:
+        """
+        Décision scalping pour le symbole.
+
+        Args:
+            symbol     : ex. "BTC"
+            technical  : sortie d'AgentTechnical.analyze()
+            regime     : sortie d'AgentOrchestrator.assess_regime()
+            consensus  : {"side": "buy"|"sell"|"wait", "confidence": float, "reason": str}
+            orderbook  : sortie d'AgentOrderbook.analyze() (optionnel)
+
+        Returns:
+            dict avec action, side, entry_price, sl_price, tp_price, etc.
+        """
+        ob = orderbook or {}
+
+        # Indicateurs de base
+        ind: Dict = technical.get("indicators", {}) if isinstance(technical, dict) else {}
+        price = float(ind.get("price", 0) or technical.get("price", 0) or 0)
+        atr = float(ind.get("atr", 0) or 0)
+        rsi = float(ind.get("rsi", 50) or 50)
+        volratio = float(ind.get("vol_ratio", ind.get("volratio", 1)) or 1)
+        bb_pos = float(ind.get("bbposition", 50) or 50)
+
+        side = str(consensus.get("side", "wait") or "wait").lower()
+        conf = float(consensus.get("confidence", 0) or 0)
+
+        spread_pct = float(ob.get("spread_pct", 0) or 0)
+        is_liquid = bool(ob.get("is_liquid_enough", True))
+        entry_price = float(ob.get("recommended_entry_price", price) or price)
+
+        # ── Construction du prompt ──────────────────────────────────────────
+        system = (
+            "Tu es un agent scalper expert crypto. Tu dois décider si un scalp +1% est raisonnable. "
+            "Réponds UNIQUEMENT en JSON strict, sans texte autour. "
+            "Champs obligatoires: action (ENTER|SKIP), sl_atr_mult (1.5-3.0), tp_atr_mult (2.0-6.0), "
+            "trailing_atr_mult (1.0-2.0), confidence (0.0-1.0), reason (string court)."
+        )
+
+        user = (
+            f"Symbole: {symbol}\n"
+            f"Prix: {price:.6f}\n"
+            f"Côté consensus: {side} (conf={conf:.2f})\n"
+            f"RSI: {rsi:.1f}\n"
+            f"ATR: {atr:.6f} ({atr/price*100:.2f}% du prix)\n"
+            f"Volume ratio: {volratio:.2f}x\n"
+            f"Position BB: {bb_pos:.0f}%\n"
+            f"Spread: {spread_pct:.3f}%\n"
+            f"Liquide: {is_liquid}\n"
+            f"Régime: trend={regime.get('trend','?')} vol={regime.get('volatility','?')} risk={regime.get('risk','?')}\n"
+            f"\nObjectif: scalp +1%. SL serré, TP 2-4x ATR. Si trop risqué → SKIP.\n"
+            f'JSON: {{"action":"ENTER|SKIP","sl_atr_mult":1.8,"tp_atr_mult":3.0,'
+            f'"trailing_atr_mult":1.2,"confidence":0.0,"reason":"courte explication"}}'
+        )
+
+        # ── Appel LLM ──────────────────────────────────────────────────────
+        raw = self.llm(system, user, temperature=0.1, max_tokens=250)
+        parsed = self.parse_json(raw) if raw else None
+
+        if not parsed:
+            logger.debug("LLM parse error pour %s — SKIP", symbol)
+            return self._skip(symbol, "parse error")
+
+        action = str(parsed.get("action", "SKIP") or "SKIP").upper()
+
+        if action != "ENTER":
+            return self._skip(symbol, parsed.get("reason", "LLM SKIP"))
+
+        # ── Calcul des niveaux SL / TP ─────────────────────────────────────
+        sl_mult = float(parsed.get("sl_atr_mult", 1.8) or 1.8)
+        tp_mult = float(parsed.get("tp_atr_mult", 3.0) or 3.0)
+        trail_mult = float(parsed.get("trailing_atr_mult", 1.2) or 1.2)
+
+        if side == "buy":
+            sl_price = entry_price - sl_mult * atr
+            tp_price = entry_price + tp_mult * atr
+        else:
+            sl_price = entry_price + sl_mult * atr
+            tp_price = entry_price - tp_mult * atr
+
+        result = {
+            "action": "ENTER",
+            "side": side,
+            "entry_price": round(entry_price, 8),
+            "sl_price": round(sl_price, 8),
+            "tp_price": round(tp_price, 8),
+            "sl_atr_mult": sl_mult,
+            "tp_atr_mult": tp_mult,
+            "move_sl_to_be": False,
+            "trailing_active": False,
+            "trailing_atr_mult": trail_mult,
+            "confidence": float(parsed.get("confidence", conf) or conf),
+            "reason": str(parsed.get("reason", "") or "")[:300],
+        }
+
+        logger.info(
+            "SCALPER %s → %s %s | entry=%.6f sl=%.6f tp=%.6f | conf=%.2f | %s",
+            symbol, action, side.upper(), entry_price, sl_price, tp_price,
+            result["confidence"], result["reason"][:120],
+        )
+
+        self.memory.add_signal(
+            agent="scalper", symbol=symbol, action="ENTER",
+            confidence=result["confidence"], reason=result["reason"][:200],
+        )
+
+        return result
+
+    # ──────────────────────────────────────────────────────────────────────────
+    @staticmethod
+    def _skip(symbol: str, reason: str) -> Dict:
+        return {
+            "action": "SKIP",
+            "side": None,
+            "entry_price": None,
+            "sl_price": None,
+            "tp_price": None,
+            "sl_atr_mult": 0.0,
+            "tp_atr_mult": 0.0,
+            "move_sl_to_be": False,
+            "trailing_active": False,
+            "trailing_atr_mult": 0.0,
+            "confidence": 0.0,
+            "reason": reason,
+        }

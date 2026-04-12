@@ -1,13 +1,14 @@
 """
-TradingSupervisor v3 — Salle des Marchés
+TradingSupervisor v3.1 — Salle des Marchés
 Orchestre tous les agents IA H24.
 
-Nouveautés v3 :
-- AgentTrader LLM intégré (deepseek-coder-v2:lite via Ollama)
-- L'IA décide seule de la stratégie (plus de règles if/else)
-- Mémoire des trades pour apprentissage continu
-- StrategyOptimizer toujours actif (backtest auto 24h)
-- Fermeture automatique des positions au stop (Ctrl+C)
+Nouveautés v3.1 :
+- Trailing stop en % du PnL (remplace les seuils de prix bruts)
+- SL fixe :   -0.5 % du PnL  → sortie immédiate
+- TP armé :   +0.20 % du PnL  → active le trailing
+- Trailing :  sortie si recul de 0.05 % depuis le pic PnL
+- _position_guards étendu : best_pnl_pct, trail_armed
+- Toute la logique de sortie reste dans _monitor_positions()
 """
 
 from __future__ import annotations
@@ -28,14 +29,19 @@ from agents.risk_manager import RiskManagerAgent
 from agents.strategy_optimizer import StrategyOptimizer
 
 # ──────────────────────────────────────────────
-# Configuration (mise à jour dynamiquement par StrategyOptimizer)
+# Configuration
 # ──────────────────────────────────────────────
 
-SCAN_INTERVAL_SEC  = 300
-POSITION_CHECK_SEC = 60
-TOP_N_MARKETS      = 15
-MIN_CONFIDENCE     = 0.65
-LOG_FILE           = "supervisor.log"
+SCAN_INTERVAL_SEC   = 300
+POSITION_CHECK_SEC  = 60
+TOP_N_MARKETS       = 15
+MIN_CONFIDENCE      = 0.65
+LOG_FILE            = "supervisor.log"
+
+# ── Trailing stop en % de PnL ──────────────────
+SL_PCT          = -0.0035   # -0.35 % → stop loss fixe
+TP_ARM_PCT      =  0.0060   # +0.60 % → arme le trailing
+TRAIL_DROP_PCT  =  0.0025   # 0.25 % de recul depuis le pic → sortie
 
 # Whitelist dynamique — mise à jour toutes les 24h par l'optimizer
 TREND_WHITELIST = {"BTC", "MON", "SOL", "FARTCOIN", "ZEC", "AVAX", "HYPE", "SUI"}
@@ -51,7 +57,6 @@ RISK_PCT_BY_SYMBOL = {
     "SUI":      0.10,
 }
 DEFAULT_RISK_PCT = 0.10
-
 
 # ──────────────────────────────────────────────
 # Setup logging
@@ -70,7 +75,6 @@ def _setup_logging() -> logging.Logger:
     )
     return logging.getLogger("sdm.supervisor")
 
-
 # ──────────────────────────────────────────────
 # Superviseur
 # ──────────────────────────────────────────────
@@ -78,15 +82,17 @@ def _setup_logging() -> logging.Logger:
 class TradingSupervisor:
 
     def __init__(self):
-        self.logger   = _setup_logging()
+        self.logger = _setup_logging()
         self._running = True
 
         self.logger.info("=" * 60)
-        self.logger.info(" SALLE DES MARCHES v3 — Démarrage %s",
+        self.logger.info(" SALLE DES MARCHES v3.1 — Démarrage %s",
                          datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
-        self.logger.info("  Cerveau         : AgentTrader LLM (deepseek-coder-v2)")
-        self.logger.info("  Whitelist init  : %s", ", ".join(sorted(TREND_WHITELIST)))
-        self.logger.info("  Optimizer       : backtest auto toutes les 24h")
+        self.logger.info(" Cerveau : AgentTrader LLM (deepseek-coder-v2)")
+        self.logger.info(" Trailing stop : SL=%.2f%%  TP_arm=%.2f%%  Trail=%.2f%%",
+                         SL_PCT * 100, TP_ARM_PCT * 100, TRAIL_DROP_PCT * 100)
+        self.logger.info(" Whitelist init : %s", ", ".join(sorted(TREND_WHITELIST)))
+        self.logger.info(" Optimizer : backtest auto toutes les 24h")
         self.logger.info("=" * 60)
 
         self.exchange     = HyperliquidExchangeClient(enable_trading=True)
@@ -95,6 +101,8 @@ class TradingSupervisor:
         self.risk         = RiskManagerAgent(self.exchange)
         self.optimizer    = StrategyOptimizer(self.exchange, supervisor=self)
 
+        # Structure garde étendue :
+        # {symbol: {side, entry, sl, tp, oid, best_pnl_pct, trail_armed}}
         self._position_guards: dict = {}
 
         signal.signal(signal.SIGINT,  self._handle_stop)
@@ -212,18 +220,21 @@ class TradingSupervisor:
                 req.side.upper(), req.symbol, req.qty, req.price,
                 result.status, result.order_id, risk_pct * 100,
             )
+            # Garde étendue avec champs trailing
             self._position_guards[sig.symbol] = {
-                "side":  sig.side,
-                "sl":    sig.stop_loss,
-                "tp":    sig.take_profit,
-                "entry": sig.entry_price,
-                "oid":   result.order_id,
+                "side":         sig.side,
+                "entry":        sig.entry_price,
+                "sl":           sig.stop_loss,       # conservé pour affichage log
+                "tp":           sig.take_profit,      # conservé pour affichage log
+                "oid":          result.order_id,
+                "best_pnl_pct": 0.0,                  # pic de PnL observé
+                "trail_armed":  False,                 # trailing actif ?
             }
         except Exception as e:
             self.logger.error("Erreur envoi ordre %s %s: %s", sig.side, sig.symbol, e)
 
     # ──────────────────────────────────────────
-    # Surveillance SL / TP
+    # Surveillance trailing stop en % du PnL
     # ──────────────────────────────────────────
 
     def _monitor_positions(self) -> None:
@@ -234,30 +245,75 @@ class TradingSupervisor:
         for pos in positions:
             symbol = pos.symbol
             guard  = self._position_guards.get(symbol)
-            price  = pos.entry_price
 
+            if guard is None:
+                continue
+
+            # Récupération du prix courant
+            price = pos.entry_price
             try:
                 ticker = self.exchange._client.get_ticker(symbol)
                 price  = float(ticker.get("price", pos.entry_price))
             except Exception:
                 pass
 
-            if guard is None:
+            entry = guard["entry"]
+            side  = guard["side"]
+
+            if entry == 0:
                 continue
 
-            sl   = guard["sl"]
-            tp   = guard["tp"]
-            side = guard["side"]
+            # ── Calcul PnL % ──────────────────────────────
+            if side == "buy":
+                pnl_pct = (price - entry) / entry
+            else:
+                pnl_pct = (entry - price) / entry
 
-            hit_sl = (side == "buy"  and price <= sl) or (side == "sell" and price >= sl)
-            hit_tp = (side == "buy"  and price >= tp) or (side == "sell" and price <= tp)
+            # ── Mise à jour du pic PnL ────────────────────
+            if pnl_pct > guard["best_pnl_pct"]:
+                guard["best_pnl_pct"] = pnl_pct
 
-            if hit_sl:
-                self.logger.warning("🛑 STOP-LOSS %s @ %.4f (SL=%.4f)", symbol, price, sl)
-                self._close_position(symbol, "SL", price, guard)
-            elif hit_tp:
-                self.logger.info("🎯 TAKE-PROFIT %s @ %.4f (TP=%.4f)", symbol, price, tp)
-                self._close_position(symbol, "TP", price, guard)
+            best = guard["best_pnl_pct"]
+
+            # ── Armer le trailing dès que TP_ARM_PCT atteint ──
+            if not guard["trail_armed"] and best >= TP_ARM_PCT:
+                guard["trail_armed"] = True
+                self.logger.info(
+                    "🔒 TRAIL ARMÉ %s PnL pic=+%.3f%%",
+                    symbol, best * 100,
+                )
+
+            # ── Décision de sortie ────────────────────────
+            reason = None
+
+            # 1. Stop loss fixe
+            if pnl_pct <= SL_PCT:
+                reason = f"SL ({pnl_pct*100:.3f}% <= {SL_PCT*100:.3f}%)"
+
+            # 2. Trailing stop (seulement si armé)
+            elif guard["trail_armed"] and (best - pnl_pct) >= TRAIL_DROP_PCT:
+                reason = (
+                    f"TRAIL ({pnl_pct*100:.3f}% / pic={best*100:.3f}% "
+                    f"/ recul={((best-pnl_pct)*100):.3f}%)"
+                )
+
+            if reason:
+                self.logger.warning(
+                    "⛔ SORTIE %s %s PnL=%.3f%% — %s",
+                    side.upper(), symbol, pnl_pct * 100, reason,
+                )
+                self._close_position(symbol, reason, price, guard)
+
+            else:
+                self.logger.info(
+                    "📊 %s %s PnL=%.3f%% best=%.3f%% armed=%s",
+                    side.upper(), symbol, pnl_pct * 100, best * 100,
+                    guard["trail_armed"],
+                )
+
+    # ──────────────────────────────────────────
+    # Fermeture position
+    # ──────────────────────────────────────────
 
     def _close_position(self, symbol: str, reason: str,
                         exit_price: float, guard: dict) -> None:
@@ -273,7 +329,6 @@ class TradingSupervisor:
                 exit_price  = exit_price,
                 reason      = reason,
             )
-
             self._position_guards.pop(symbol, None)
             self.risk.update_pnl(0.0)
         except Exception as e:
@@ -305,7 +360,6 @@ class TradingSupervisor:
 
         self._running = False
 
-
 # ──────────────────────────────────────────────
 # Point d'entrée
 # ──────────────────────────────────────────────
@@ -313,7 +367,6 @@ class TradingSupervisor:
 def main():
     supervisor = TradingSupervisor()
     supervisor.run()
-
 
 if __name__ == "__main__":
     main()

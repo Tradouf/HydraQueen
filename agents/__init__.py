@@ -1,6 +1,6 @@
 from .agent_orchestrator import AgentOrchestrator
 from .agent_technical    import AgentTechnical
-from .agent_news         import AgentNews
+
 from .agent_whales       import AgentWhales
 from .agent_bull         import AgentBull
 from .agent_bear         import AgentBear

@@ -1,4 +1,5 @@
-"""HYDRAQUEEN Grid Bot — Client Hyperliquid
+"""
+HYDRAQUEEN Grid Bot — Client Hyperliquid
 Wrapper autour du SDK hyperliquid-python-sdk pour le grid bot.
 
 Les méthodes publiques (Info) fonctionnent sans wallet.
@@ -39,30 +40,18 @@ class HyperliquidClient:
         config_path: str | None = None,
         use_testnet: bool | None = None,
     ):
-        """Initialise le client Hyperliquid.
-
-        Args:
-            wallet_key: Clé privée du wallet (hex). Si None, tente config_path.
-            config_path: Chemin vers hl_config.json. Défaut: HL_WALLET_CONFIG.
-            use_testnet: Utiliser le testnet. Si None, utilise USE_TESTNET.
-        """
         from hyperliquid.info import Info
-        from hyperliquid.utils import constants
 
         self._testnet = use_testnet if use_testnet is not None else USE_TESTNET
         self._api_url = HL_TESTNET_URL if self._testnet else HL_MAINNET_URL
 
-        # Info client (toujours disponible, pas besoin de wallet)
-        # On passe un spot_meta vide pour éviter le bug du SDK sur le testnet
         _empty_spot_meta = {"universe": [], "tokens": []}
         self.info = Info(self._api_url, skip_ws=True, spot_meta=_empty_spot_meta)
 
-        # Exchange client (optionnel, nécessite wallet)
         self.exchange = None
         self.wallet = None
         self._wallet_address: str | None = None
 
-        # Tenter de charger le wallet
         key = wallet_key
         account_addr = None
         if key is None:
@@ -71,22 +60,15 @@ class HyperliquidClient:
         if key:
             self._init_exchange(key, account_address=account_addr)
 
-        # Cache des métadonnées
         self._meta_cache: dict | None = None
         self._meta_cache_time: float = 0
-        self._META_CACHE_TTL = 300  # 5 minutes
+        self._META_CACHE_TTL = 300
 
         net_str = "TESTNET" if self._testnet else "MAINNET"
         auth_str = "authentifié" if self.exchange else "public uniquement"
         logger.info("HyperliquidClient initialisé — %s, %s", net_str, auth_str)
 
     def _load_wallet_config(self, config_path: str) -> tuple[str | None, str | None]:
-        """Charge la clé privée et l'adresse du compte maître depuis hl_config.json.
-
-        Returns:
-            Tuple (private_key, account_address). account_address peut être None
-            si la clé est la clé principale du wallet (pas une clé API).
-        """
         if not os.path.isfile(config_path):
             logger.debug("Fichier config wallet introuvable: %s", config_path)
             return None, None
@@ -105,7 +87,6 @@ class HyperliquidClient:
             return None, None
 
     def _init_exchange(self, private_key: str, account_address: str | None = None) -> None:
-        """Initialise l'Exchange client avec une clé privée."""
         try:
             import eth_account
             from hyperliquid.exchange import Exchange
@@ -131,7 +112,6 @@ class HyperliquidClient:
             self.wallet = None
 
     def _require_exchange(self) -> None:
-        """Vérifie que l'Exchange est initialisé."""
         if self.exchange is None:
             raise HyperliquidClientError(
                 "Exchange non initialisé — wallet requis pour cette opération"
@@ -139,15 +119,9 @@ class HyperliquidClient:
 
     @property
     def wallet_address(self) -> str | None:
-        """Retourne l'adresse du wallet ou None."""
         return self._wallet_address
 
-    # ================================================================
-    # Connexion / diagnostic
-    # ================================================================
-
     def test_connection(self) -> dict:
-        """Teste la connectivité API en récupérant les mid prices."""
         try:
             mids = self.info.all_mids()
             return {
@@ -158,12 +132,7 @@ class HyperliquidClient:
         except Exception as e:
             raise HyperliquidClientError(f"Échec test_connection: {e}") from e
 
-    # ================================================================
-    # Méthodes publiques (Info) — pas besoin de wallet
-    # ================================================================
-
     def get_all_mids(self) -> dict[str, float]:
-        """Récupère tous les mid prices."""
         try:
             mids = self.info.all_mids()
             return {k: float(v) for k, v in mids.items()}
@@ -171,7 +140,6 @@ class HyperliquidClient:
             raise HyperliquidClientError(f"Erreur get_all_mids: {e}") from e
 
     def get_meta(self) -> dict:
-        """Récupère les métadonnées et contextes des assets."""
         now = time.monotonic()
         if self._meta_cache and (now - self._meta_cache_time) < self._META_CACHE_TTL:
             return self._meta_cache
@@ -187,12 +155,10 @@ class HyperliquidClient:
             raise HyperliquidClientError(f"Erreur get_meta: {e}") from e
 
     def get_universe(self) -> list[dict]:
-        """Retourne la liste des coins disponibles avec leurs métadonnées."""
         meta = self.get_meta()
         return meta.get("meta", {}).get("universe", [])
 
     def get_asset_ctx(self, coin: str) -> dict | None:
-        """Retourne le contexte d'un asset spécifique."""
         meta = self.get_meta()
         universe = meta.get("meta", {}).get("universe", [])
         ctxs = meta.get("asset_ctxs", [])
@@ -203,16 +169,21 @@ class HyperliquidClient:
         return None
 
     def get_sz_decimals(self, coin: str) -> int:
-        """Retourne le nombre de décimales de taille pour un coin."""
         universe = self.get_universe()
         for u in universe:
             if u.get("name") == coin:
                 return u.get("szDecimals", 3)
         return 3
 
+    def _get_asset_index(self, coin: str) -> int:
+        universe = self.get_universe()
+        for i, u in enumerate(universe):
+            if str(u.get("name", "")).upper() == coin.upper():
+                return i
+        raise HyperliquidClientError(f"Asset introuvable dans universe: {coin}")
+
     @staticmethod
     def format_price(price: float, sz_decimals: int) -> float:
-        """Formate un prix selon les règles Hyperliquid."""
         if price <= 0:
             return 0.0
         max_decimals = 6 - sz_decimals
@@ -221,7 +192,6 @@ class HyperliquidClient:
         return formatted
 
     def get_l2_snapshot(self, coin: str) -> dict:
-        """Récupère le carnet d'ordres L2."""
         try:
             return self.info.l2_snapshot(coin)
         except Exception as e:
@@ -235,7 +205,6 @@ class HyperliquidClient:
         end_ms: int | None = None,
         limit: int = 200,
     ) -> list[dict]:
-        """Récupère les bougies OHLCV."""
         now_ms = int(time.time() * 1000)
         if end_ms is None:
             end_ms = now_ms
@@ -271,14 +240,12 @@ class HyperliquidClient:
         return candles
 
     def get_funding_rate(self, coin: str) -> float:
-        """Récupère le funding rate actuel d'un coin."""
         ctx = self.get_asset_ctx(coin)
         if ctx:
             return float(ctx.get("funding", 0))
         return 0.0
 
     def get_ticker(self, coin: str) -> dict:
-        """Récupère les données ticker pour un coin."""
         ctx = self.get_asset_ctx(coin)
         if not ctx:
             raise HyperliquidClientError(f"Asset non trouvé: {coin}")
@@ -326,12 +293,7 @@ class HyperliquidClient:
             "spread_bps": round(spread_bps, 2),
         }
 
-    # ================================================================
-    # Méthodes privées (Exchange) — wallet requis
-    # ================================================================
-
     def get_user_state(self) -> dict:
-        """Récupère l'état du compte (positions, marge)."""
         self._require_exchange()
         try:
             return self.info.user_state(self._wallet_address)
@@ -339,7 +301,6 @@ class HyperliquidClient:
             raise HyperliquidClientError(f"Erreur get_user_state: {e}") from e
 
     def get_positions(self, coin: str | None = None) -> list[dict]:
-        """Récupère les positions ouvertes."""
         self._require_exchange()
         try:
             state = self.info.user_state(self._wallet_address)
@@ -374,7 +335,6 @@ class HyperliquidClient:
         return positions
 
     def get_open_orders(self, coin: str | None = None) -> list[dict]:
-        """Récupère les ordres ouverts."""
         self._require_exchange()
         try:
             orders = self.info.open_orders(self._wallet_address)
@@ -401,7 +361,6 @@ class HyperliquidClient:
         return result
 
     def get_user_fills(self, coin: str | None = None, limit: int = 100) -> list[dict]:
-        """Récupère les fills récents."""
         self._require_exchange()
         try:
             fills = self.info.user_fills(self._wallet_address)
@@ -439,7 +398,6 @@ class HyperliquidClient:
         reduce_only: bool = False,
         tif: str = "Alo",
     ) -> dict:
-        """Place un ordre."""
         self._require_exchange()
 
         sz_decimals = self.get_sz_decimals(coin)
@@ -451,7 +409,7 @@ class HyperliquidClient:
         limit_px = self.format_price(limit_px, sz_decimals)
         notional = sz * limit_px
         logger.debug(
-            "place_order(%s): sz_in=%.6f → sz=%.6f, px=%.4f, notional=%.2f, szDec=%d, tif=%s",
+            "place_order(%s): sz_in=%.6f -> sz=%.6f, px=%.4f, notional=%.2f, szDec=%d, tif=%s",
             coin,
             sz_before,
             sz,
@@ -485,7 +443,6 @@ class HyperliquidClient:
         return self._parse_order_response(result)
 
     def place_bulk_orders(self, orders: list[dict]) -> list[dict]:
-        """Place plusieurs ordres en une seule requête."""
         self._require_exchange()
 
         bulk = []
@@ -528,15 +485,6 @@ class HyperliquidClient:
         if not bulk:
             return []
 
-        logger.info(
-            "Envoi bulk: %d ordres, premier=%s %s sz=%.6f px=%.1f",
-            len(bulk),
-            bulk[0]["coin"],
-            "BUY" if bulk[0]["is_buy"] else "SELL",
-            bulk[0]["sz"],
-            bulk[0]["limit_px"],
-        )
-
         try:
             result = self.exchange.bulk_orders(bulk)
         except Exception as e:
@@ -545,7 +493,6 @@ class HyperliquidClient:
         return self._parse_bulk_response(result)
 
     def cancel_order(self, coin: str, oid: int) -> bool:
-        """Annule un ordre."""
         self._require_exchange()
         try:
             self.exchange.cancel(coin, oid)
@@ -555,7 +502,6 @@ class HyperliquidClient:
             return False
 
     def cancel_all_orders(self, coin: str | None = None) -> int:
-        """Annule tous les ordres ouverts."""
         self._require_exchange()
         try:
             orders = self.get_open_orders(coin)
@@ -569,7 +515,6 @@ class HyperliquidClient:
             raise HyperliquidClientError(f"Erreur cancel_all_orders: {e}") from e
 
     def market_close(self, coin: str) -> dict:
-        """Ferme une position au marché."""
         self._require_exchange()
         try:
             result = self.exchange.market_close(coin)
@@ -579,7 +524,6 @@ class HyperliquidClient:
         return self._parse_order_response(result)
 
     def update_leverage(self, coin: str, leverage: int, is_cross: bool = True) -> bool:
-        """Met à jour le levier pour un coin."""
         self._require_exchange()
         try:
             self.exchange.update_leverage(leverage, coin, is_cross=is_cross)
@@ -589,7 +533,6 @@ class HyperliquidClient:
             return False
 
     def get_account_value(self) -> float:
-        """Retourne la valeur totale du compte en USDT."""
         self._require_exchange()
         try:
             state = self.info.user_state(self._wallet_address)
@@ -598,12 +541,128 @@ class HyperliquidClient:
         except Exception as e:
             raise HyperliquidClientError(f"Erreur get_account_value: {e}") from e
 
-    # ================================================================
-    # Helpers internes
-    # ================================================================
+    def place_position_tpsl(
+        self,
+        coin: str,
+        is_long: bool,
+        sz: float,
+        tp_price: float,
+        sl_price: float,
+    ) -> dict:
+        """
+        Attache TP/SL à une position existante.
+
+        Essaie d'abord le mode natif `positionTpsl` via l'action `order`.
+        Si la primitive bas niveau n'est pas exposée par le SDK, fallback sur
+        deux trigger orders reduceOnly séparés.
+        """
+        self._require_exchange()
+
+        sz_decimals = self.get_sz_decimals(coin)
+        sz = math.floor(float(sz) * 10**sz_decimals) / 10**sz_decimals
+        if sz <= 0:
+            raise HyperliquidClientError(f"Taille TPSL invalide: {sz}")
+
+        tp_price = self.format_price(float(tp_price), sz_decimals)
+        sl_price = self.format_price(float(sl_price), sz_decimals)
+        asset_index = self._get_asset_index(coin)
+        exit_is_buy = not is_long
+
+        action = {
+            "type": "order",
+            "orders": [
+                {
+                    "a": asset_index,
+                    "b": exit_is_buy,
+                    "p": str(tp_price),
+                    "s": str(sz),
+                    "r": True,
+                    "t": {
+                        "trigger": {
+                            "isMarket": True,
+                            "triggerPx": str(tp_price),
+                            "tpsl": "tp",
+                        }
+                    },
+                },
+                {
+                    "a": asset_index,
+                    "b": exit_is_buy,
+                    "p": str(sl_price),
+                    "s": str(sz),
+                    "r": True,
+                    "t": {
+                        "trigger": {
+                            "isMarket": True,
+                            "triggerPx": str(sl_price),
+                            "tpsl": "sl",
+                        }
+                    },
+                },
+            ],
+            "grouping": "positionTpsl",
+        }
+
+        for method_name in ("post_action", "_post_action", "bulk_orders"):
+            method = getattr(self.exchange, method_name, None)
+
+            if method_name in ("post_action", "_post_action") and callable(method):
+                try:
+                    logger.info(
+                        "Envoi TPSL natif positionTpsl %s sz=%.6f tp=%.6f sl=%.6f",
+                        coin, sz, tp_price, sl_price
+                    )
+                    return method(action)
+                except Exception as e:
+                    logger.warning("Échec %s pour positionTpsl: %s", method_name, e)
+
+            if method_name == "bulk_orders" and callable(method):
+                try:
+                    logger.info(
+                        "Fallback bulk_orders TP/SL %s sz=%.6f tp=%.6f sl=%.6f",
+                        coin, sz, tp_price, sl_price
+                    )
+                    result = method(
+                        [
+                            {
+                                "coin": coin,
+                                "is_buy": exit_is_buy,
+                                "sz": sz,
+                                "limit_px": tp_price,
+                                "order_type": {
+                                    "trigger": {
+                                        "isMarket": True,
+                                        "triggerPx": tp_price,
+                                        "tpsl": "tp",
+                                    }
+                                },
+                                "reduce_only": True,
+                            },
+                            {
+                                "coin": coin,
+                                "is_buy": exit_is_buy,
+                                "sz": sz,
+                                "limit_px": sl_price,
+                                "order_type": {
+                                    "trigger": {
+                                        "isMarket": True,
+                                        "triggerPx": sl_price,
+                                        "tpsl": "sl",
+                                    }
+                                },
+                                "reduce_only": True,
+                            },
+                        ]
+                    )
+                    return {"status": "ok", "response": result, "grouping": "fallback"}
+                except Exception as e:
+                    logger.warning("Échec fallback bulk_orders TPSL: %s", e)
+
+        raise HyperliquidClientError(
+            "Aucune primitive SDK disponible pour envoyer les TP/SL natifs"
+        )
 
     def _parse_order_response(self, result: dict) -> dict:
-        """Parse la réponse d'un ordre Hyperliquid."""
         if result.get("status") != "ok":
             raise HyperliquidClientError(f"Ordre rejeté: {result}")
 
@@ -641,7 +700,6 @@ class HyperliquidClient:
         return {"status": "ok", "oid": None, "filled": False}
 
     def _parse_bulk_response(self, result: dict) -> list[dict]:
-        """Parse la réponse d'ordres bulk."""
         if result.get("status") != "ok":
             raise HyperliquidClientError(f"Ordres bulk rejetés: {result}")
 
