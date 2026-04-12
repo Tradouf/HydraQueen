@@ -36,19 +36,19 @@
         "ts": "2026-04-08T04:44:04.117779"
       },
       "whales": {
-        "sentiment": "neutral",
+        "sentiment": "bullish",
         "signals": [
           {
-            "symbol": "ETH",
+            "symbol": "BTC",
             "impact": "bullish",
-            "reason": "Les transactions de whales sur ETH sugg\u00e8rent une activit\u00e9 positive et une possible reprise du march\u00e9.",
-            "confidence": 0.8
+            "reason": "Plusieurs transactions de grande envergure ont \u00e9t\u00e9 effectu\u00e9es, ce qui sugg\u00e8re une activit\u00e9 de whales. Les transactions de grande envergure peuvent souvent avoir un impact positif sur le prix.",
+            "confidence": 0.7
           }
         ],
-        "summary": "Les derni\u00e8res transactions de whales sur ETH indiquent une activit\u00e9 positive et une possible reprise du march\u00e9.",
+        "summary": "Les transactions de grandes envergures sugg\u00e8rent une activit\u00e9 de whales, ce qui pourrait avoir un impact positif sur le prix du BTC.",
         "raw_count": 100,
-        "relevant_count": 2,
-        "ts": "2026-04-12T18:13:47.436655"
+        "relevant_count": 37,
+        "ts": "2026-04-12T18:34:45.812226"
       }
     },
     "HYPE": {
@@ -85,32 +85,32 @@
     "SOL": {
       "technical": {
         "signal": "sell",
-        "confidence": 0.8,
+        "confidence": 0.7,
         "sl_atr": 2.0,
         "tp_atr": 3.0,
         "key_levels": {
-          "support": 80.138146,
-          "resistance": 85.199854
+          "support": 80.158906,
+          "resistance": 85.194494
         },
         "regime": "trending",
-        "reason": "Le RSI est en dessous de 30, ce qui indique une survente. De plus, l'EMA croisement est \u00e0 la baisse et le momentum 5h est n\u00e9gatif, ce qui sugg\u00e8re une tendance baissi\u00e8re.",
+        "reason": "RSI(14) est en dessous de 30, EMA croisement est \u00e0 la baisse, MACD est n\u00e9gatif, tendance 5 bougies est \u00e0 la baisse, momentum 5h est n\u00e9gatif, volume ratio est inf\u00e9rieur \u00e0 1x, et la position BB est faible.",
         "indicators": {
-          "price": 81.579,
-          "rsi": 29.629106501572963,
-          "ema20": 82.52655123301837,
-          "ema50": 83.25006454497323,
-          "macd": -0.6945074865167271,
-          "macd_signal": -0.6279938640506615,
-          "bb_upper": 85.19985356934619,
-          "bb_mid": 82.669,
-          "bb_lower": 80.1381464306538,
-          "bb_position": 28.465763227036707,
-          "atr": 0.3885000000000005,
-          "vol_ratio": 0.14027312591647767,
+          "price": 81.733,
+          "rsi": 32.80192551446977,
+          "ema20": 82.54121789968502,
+          "ema50": 83.2561037606595,
+          "macd": -0.6822225862318305,
+          "macd_signal": -0.6255368839936821,
+          "bb_upper": 85.19449369582487,
+          "bb_mid": 82.6767,
+          "bb_lower": 80.15890630417512,
+          "bb_position": 31.259385914642657,
+          "atr": 0.3960714285714297,
+          "vol_ratio": 0.49278485026034957,
           "trend_5": "baisse",
-          "pct_5h": -0.4915713205337828
+          "pct_5h": -0.303725207972476
         },
-        "ts": "2026-04-12T18:23:02.449317"
+        "ts": "2026-04-12T18:47:35.356133"
       }
     },
     "ETH": {
@@ -120,28 +120,28 @@
         "sl_atr": 2.0,
         "tp_atr": 3.0,
         "key_levels": {
-          "support": 2146.163401,
-          "resistance": 2297.456599
+          "support": 2146.178688,
+          "resistance": 2297.451312
         },
         "regime": "trending",
-        "reason": "RSI(14) est en dessous de 30, EMA croisement est biais\u00e9 vers la baisse, MACD est n\u00e9gatif, tendance 5 bougies est \u00e0 la baisse, momentum 5h est n\u00e9gatif, volume ratio est inf\u00e9rieur \u00e0 1x, et la position BB est faible.",
+        "reason": "RSI(14) est en dessous de 30, EMA croisement est \u00e0 la baisse, MACD est n\u00e9gatif, tendance 5 bougies est \u00e0 la baisse, momentum 5h est n\u00e9gatif, volume ratio est inf\u00e9rieur \u00e0 1, position BB est faible.",
         "indicators": {
-          "price": 2184.8,
-          "rsi": 32.50947743850689,
-          "ema20": 2212.849557548987,
-          "ema50": 2224.1633513871757,
-          "macd": -17.27757143641611,
-          "macd_signal": -12.884084308037917,
-          "bb_upper": 2297.45659939482,
-          "bb_mid": 2221.8100000000004,
-          "bb_lower": 2146.163400605181,
-          "bb_position": 25.537565273201984,
+          "price": 2184.9,
+          "rsi": 32.54042718285815,
+          "ema20": 2212.859081358511,
+          "ema50": 2224.167272955803,
+          "macd": -17.269594228438564,
+          "macd_signal": -12.882488866442408,
+          "bb_upper": 2297.4513119421545,
+          "bb_mid": 2221.815,
+          "bb_lower": 2146.1786880578456,
+          "bb_position": 25.597038610084503,
           "atr": 11.085714285714273,
-          "vol_ratio": 0.5453294559914084,
+          "vol_ratio": 0.6114897414858852,
           "trend_5": "baisse",
-          "pct_5h": -0.39662639617049544
+          "pct_5h": -0.39206747207658577
         },
-        "ts": "2026-04-12T18:24:01.140513"
+        "ts": "2026-04-12T18:46:13.373547"
       }
     },
     "BTC": {
@@ -151,28 +151,28 @@
         "sl_atr": 2.0,
         "tp_atr": 3.0,
         "key_levels": {
-          "support": 70061.03835,
-          "resistance": 73376.36165
+          "support": 70056.0964,
+          "resistance": 73378.2036
         },
         "regime": "trending",
-        "reason": "RSI(14) est en dessous de 30, EMA croisement est \u00e0 la baisse, MACD est n\u00e9gatif, tendance 5 bougies est \u00e0 la baisse, momentum 5h est n\u00e9gatif",
+        "reason": "RSI(14) est en dessous de 30, EMA croisement est BAISSIER, MACD est n\u00e9gatif, tendance 5 bougies est baisse, momentum 5h est n\u00e9gatif",
         "indicators": {
-          "price": 70871.0,
-          "rsi": 29.751394990197326,
-          "ema20": 71578.12807002744,
-          "ema50": 71998.56995026296,
-          "macd": -484.41347494239744,
-          "macd_signal": -401.9855016626879,
-          "bb_upper": 73376.36165044815,
-          "bb_mid": 71718.7,
-          "bb_lower": 70061.03834955185,
-          "bb_position": 24.430849631744184,
+          "price": 70840.0,
+          "rsi": 28.986580863884,
+          "ema20": 71575.17568907505,
+          "ema50": 71997.35426398845,
+          "macd": -486.88640941532503,
+          "macd_signal": -402.4800885572734,
+          "bb_upper": 73378.20360032599,
+          "bb_mid": 71717.15,
+          "bb_lower": 70056.096399674,
+          "bb_position": 23.59657750274138,
           "atr": 254.28571428571428,
-          "vol_ratio": 0.2996775046916819,
+          "vol_ratio": 0.40047034758127414,
           "trend_5": "baisse",
-          "pct_5h": -0.25614681997945193
+          "pct_5h": -0.29977622338254545
         },
-        "ts": "2026-04-12T18:23:39.190350"
+        "ts": "2026-04-12T18:48:18.706643"
       }
     },
     "AVAX": {
@@ -548,62 +548,62 @@
       "technical": {
         "signal": "sell",
         "confidence": 0.8,
-        "sl_atr": 2.0,
-        "tp_atr": 3.0,
+        "sl_atr": 2.5,
+        "tp_atr": 3.5,
         "key_levels": {
-          "support": 1.704481,
-          "resistance": 1.785179
+          "support": 1.695,
+          "resistance": 1.795
         },
         "regime": "trending",
-        "reason": "Le RSI est en dessous de 30, indiquant une survente. L'EMA croisement est \u00e0 la baisse, et le momentum 5h est n\u00e9gatif. Le volume ratio est sup\u00e9rieur \u00e0 2, ce qui sugg\u00e8re une pression vendeuse.",
+        "reason": "RSI(14) est en dessous de 30, EMA croisement est \u00e0 la baisse, MACD est n\u00e9gatif, tendance 5 bougies est \u00e0 la baisse, momentum 5h est n\u00e9gatif, volume ratio est sup\u00e9rieur \u00e0 2.5x, position BB est \u00e0 25%, ATR est faible, Bollinger est en dessous de la moyenne.",
         "indicators": {
-          "price": 1.7184,
-          "rsi": 27.02109582160385,
-          "ema20": 1.7419385521374635,
-          "ema50": 1.7636592723405249,
-          "macd": -0.015486648285529814,
-          "macd_signal": -0.014434806294581798,
-          "bb_upper": 1.7851791655167157,
-          "bb_mid": 1.7448299999999999,
-          "bb_lower": 1.704480834483284,
-          "bb_position": 17.248393291987004,
-          "atr": 0.009128571428571406,
-          "vol_ratio": 2.4074104342673848,
+          "price": 1.7255,
+          "rsi": 31.75095176009195,
+          "ema20": 1.7426147426136542,
+          "ema50": 1.7639377037130741,
+          "macd": -0.014920266519148129,
+          "macd_signal": -0.01432152994130546,
+          "bb_upper": 1.7846707615910045,
+          "bb_mid": 1.745185,
+          "bb_lower": 1.7056992384089955,
+          "bb_position": 25.073293249477896,
+          "atr": 0.009364285714285698,
+          "vol_ratio": 2.774290174801572,
           "trend_5": "baisse",
-          "pct_5h": -0.825301552490332
+          "pct_5h": -0.41553644600911144
         },
-        "ts": "2026-04-12T18:24:24.425198"
+        "ts": "2026-04-12T18:46:54.987370"
       }
     },
     "DYDX": {
       "technical": {
         "signal": "sell",
         "confidence": 0.8,
-        "sl_atr": 2.0,
-        "tp_atr": 3.0,
+        "sl_atr": 2.5,
+        "tp_atr": 3.5,
         "key_levels": {
-          "support": 0.090591,
-          "resistance": 0.096656
+          "support": 0.090559,
+          "resistance": 0.096668
         },
         "regime": "trending",
-        "reason": "Le RSI est en dessous de 30, ce qui indique une survente. L'EMA croisement est \u00e0 la baisse et le momentum 5h est n\u00e9gatif, ce qui sugg\u00e8re une tendance baissi\u00e8re. Le volume ratio est inf\u00e9rieur \u00e0 1, ce qui peut indiquer une faiblesse dans le march\u00e9. La position BB est \u00e0 26%, ce qui est un niveau \u00e9lev\u00e9 et peut indiquer une pression de vente.",
+        "reason": "Le RSI est en dessous de 30, ce qui indique une survente. De plus, l'EMA croisement est \u00e0 la baisse et le momentum 5h est n\u00e9gatif, ce qui sugg\u00e8re une tendance baissi\u00e8re. Le volume ratio est sup\u00e9rieur \u00e0 1, ce qui indique une activit\u00e9 de vente. Enfin, la position BB est faible, ce qui sugg\u00e8re une pression de vente.",
         "indicators": {
-          "price": 0.09215,
-          "rsi": 36.714096127032455,
-          "ema20": 0.09345892193123959,
-          "ema50": 0.09469575403917657,
-          "macd": -0.000783859527352021,
-          "macd_signal": -0.0007301493453943672,
-          "bb_upper": 0.09665613147847098,
-          "bb_mid": 0.0936235,
-          "bb_lower": 0.09059086852152902,
-          "bb_position": 25.70591727909311,
-          "atr": 0.0008321428571428577,
-          "vol_ratio": 0.911445070802755,
+          "price": 0.09195,
+          "rsi": 35.18817789381025,
+          "ema20": 0.09343987431219196,
+          "ema50": 0.09468791090192168,
+          "macd": -0.0007998139433064294,
+          "macd_signal": -0.0007333402285852489,
+          "bb_upper": 0.09666783100608617,
+          "bb_mid": 0.0936135,
+          "bb_lower": 0.09055916899391384,
+          "bb_position": 22.768177439097954,
+          "atr": 0.0008385714285714286,
+          "vol_ratio": 1.5289288347299927,
           "trend_5": "baisse",
-          "pct_5h": -1.5386259215728288
+          "pct_5h": -1.7523239662357117
         },
-        "ts": "2026-04-12T18:24:56.340461"
+        "ts": "2026-04-12T18:47:13.220805"
       }
     }
   },
@@ -635,25 +635,25 @@
     "SOL": {
       "bull": {
         "arguments": [
-          "Le RSI est en dessous de 30, ce qui indique une survente. Cela peut signifier que le march\u00e9 est sur le point de se redresser.",
-          "L'indicateur de tendance 5h indique une tendance baissi\u00e8re, mais cela peut \u00eatre une opportunit\u00e9 pour les traders \u00e0 la recherche d'une reprise.",
-          "Le march\u00e9 est en phase de consolidation apr\u00e8s une tendance baissi\u00e8re, ce qui peut indiquer une reprise \u00e0 la hausse."
+          "L'indicateur RSI de 14 est en dessous de 30, ce qui signifie que le march\u00e9 est sur-ventil\u00e9 et que la pression vendeuse est faible. Cela sugg\u00e8re que le march\u00e9 pourrait se redresser bient\u00f4t.",
+          "Le volume ratio est inf\u00e9rieur \u00e0 1x, ce qui signifie que la plupart des transactions sont effectu\u00e9es par des vendeurs. Cela sugg\u00e8re que la pression vendeuse est faible et que le march\u00e9 pourrait se redresser bient\u00f4t.",
+          "Le signal de baleine est positif, ce qui signifie que de grandes op\u00e9rations sont en train d'acheter le march\u00e9. Cela sugg\u00e8re que le march\u00e9 pourrait se redresser bient\u00f4t."
         ],
         "confidence": 0.8,
-        "upside_target": 5.0,
-        "entry_timing": "pullback",
-        "ts": "2026-04-12T18:23:09.073653"
+        "upside_target": 3.0,
+        "entry_timing": "now",
+        "ts": "2026-04-12T18:47:44.599122"
       },
       "bear": {
         "arguments": [
-          "Le RSI est en dessous de 30, ce qui indique une survente. Cela peut signifier que le march\u00e9 est sur le point de se redresser.",
-          "L'indicateur de tendance 5h indique une tendance baissi\u00e8re, mais cela peut \u00eatre une opportunit\u00e9 pour les traders \u00e0 la recherche d'une reprise.",
-          "Le march\u00e9 est en phase de consolidation apr\u00e8s une tendance baissi\u00e8re, ce qui peut indiquer une reprise \u00e0 la hausse."
+          "L'indicateur RSI de 14 est en dessous de 30, ce qui signifie que le march\u00e9 est sur-ventil\u00e9 et que la pression vendeuse est faible. Cela sugg\u00e8re que le march\u00e9 pourrait se redresser bient\u00f4t.",
+          "Le volume ratio est inf\u00e9rieur \u00e0 1x, ce qui signifie que la plupart des transactions sont effectu\u00e9es par des vendeurs. Cela sugg\u00e8re que la pression vendeuse est faible et que le march\u00e9 pourrait se redresser bient\u00f4t.",
+          "Le signal de baleine est positif, ce qui signifie que de grandes op\u00e9rations sont en train d'acheter le march\u00e9. Cela sugg\u00e8re que le march\u00e9 pourrait se redresser bient\u00f4t."
         ],
-        "risk_level": "high",
-        "downside_target": 2.0,
-        "stop_loss_suggestion": 80.138146,
-        "ts": "2026-04-12T18:23:15.093809"
+        "risk_level": "low",
+        "downside_target": 0.0,
+        "stop_loss_suggestion": 0.0,
+        "ts": "2026-04-12T18:47:53.294798"
       }
     },
     "ETH": {
@@ -662,42 +662,40 @@
         "confidence": 0.3,
         "upside_target": 0.0,
         "entry_timing": "wait",
-        "ts": "2026-04-12T18:24:10.961742"
+        "ts": "2026-04-12T18:46:24.499807"
       },
       "bear": {
         "arguments": [
-          "L'analyse technique indique une tendance \u00e0 la baisse avec une RSI en dessous de 30, ce qui sugg\u00e8re une survente.",
-          "Le volume ratio est inf\u00e9rieur \u00e0 1x, ce qui peut indiquer une faible demande.",
-          "La position de la barre de Bollinger est faible, ce qui peut signifier une pression de vente forte."
+          "1. Le RSI est en dessous de 30, ce qui indique que l'actif est sur-ventil\u00e9 et pourrait \u00eatre susceptible de retomber. C'est un signe de surach\u00e8vement qui pourrait entra\u00eener une correction \u00e0 la baisse.",
+          "2. Le volume ratio est inf\u00e9rieur \u00e0 1, ce qui sugg\u00e8re que les vendeurs sont plus actifs que les acheteurs. Cela pourrait indiquer une pression \u00e0 la baisse.",
+          "3. Le momentum 5h est n\u00e9gatif, ce qui indique une tendance \u00e0 la baisse. Cela sugg\u00e8re que l'actif pourrait continuer \u00e0 chuter dans les prochaines heures."
         ],
         "risk_level": "medium",
-        "downside_target": 2146.163401,
-        "stop_loss_suggestion": 2297.456599,
-        "ts": "2026-04-12T18:24:17.725853"
+        "downside_target": 2146.178688,
+        "stop_loss_suggestion": 2146.178688,
+        "ts": "2026-04-12T18:46:32.431258"
       }
     },
     "BTC": {
       "bull": {
-        "arguments": [
-          "L'indicateur RSI(14) est en dessous de 30, ce qui indique une survente du march\u00e9 et une opportunit\u00e9 d'achat.",
-          "Le march\u00e9 est en tendance haussi\u00e8re avec une volatilit\u00e9 moyenne, ce qui sugg\u00e8re une forte probabilit\u00e9 de poursuite de la tendance.",
-          "Le signal whales est neutre, ce qui signifie que les grands acteurs ne sont pas en train de vendre massivement le march\u00e9."
-        ],
-        "confidence": 0.8,
-        "upside_target": 50000,
-        "entry_timing": "now",
-        "ts": "2026-04-12T18:23:46.978748"
+        "arguments": [],
+        "confidence": 0.3,
+        "upside_target": 0.0,
+        "entry_timing": "wait",
+        "ts": "2026-04-12T18:45:58.911527"
       },
       "bear": {
         "arguments": [
-          "L'indicateur RSI(14) est en dessous de 30, ce qui indique une survente du march\u00e9 et une opportunit\u00e9 d'achat.",
-          "Le march\u00e9 est en tendance haussi\u00e8re avec une volatilit\u00e9 moyenne, ce qui sugg\u00e8re une forte probabilit\u00e9 de poursuite de la tendance.",
-          "Le signal whales est neutre, ce qui signifie que les grands acteurs ne sont pas en train de vendre massivement le march\u00e9."
+          "L'indicateur RSI(14) est en dessous de 30, ce qui indique une survente du march\u00e9, ce qui pourrait entra\u00eener une reprise \u00e0 la hausse.",
+          "Le signal de croisement de l'EMA est \u00e0 la baisse, ce qui sugg\u00e8re que la tendance actuelle de la baisse pourrait se poursuivre.",
+          "Le momentum 5h est n\u00e9gatif, ce qui indique une perte de vitesse de la tendance actuelle.",
+          "Le risque de volatilit\u00e9 est de niveau moyen, ce qui pourrait entra\u00eener des mouvements de march\u00e9 impr\u00e9visibles.",
+          "Le signal de whales est baissier, ce qui pourrait avoir un impact n\u00e9gatif sur le march\u00e9."
         ],
         "risk_level": "high",
-        "downside_target": 70061.03835,
-        "stop_loss_suggestion": 2.0,
-        "ts": "2026-04-12T18:23:53.561751"
+        "downside_target": 0.0,
+        "stop_loss_suggestion": 0.0,
+        "ts": "2026-04-12T18:46:06.782151"
       }
     },
     "AVAX": {
@@ -1010,50 +1008,45 @@
     "ATOM": {
       "bull": {
         "arguments": [
-          "arg1",
-          "arg2",
-          "arg3"
+          "L'indicateur RSI(14) est en dessous de 30, ce qui indique une survente et une opportunit\u00e9 d'achat.",
+          "Le volume ratio est sup\u00e9rieur \u00e0 2.5x, ce qui sugg\u00e8re une participation accrue des investisseurs \u00e0 la hausse.",
+          "Le signal de baleine est bullish, ce qui peut indiquer une forte demande pour le symbole ATOM."
         ],
-        "confidence": 0.9,
-        "upside_target": 1.785179,
-        "entry_timing": "pullback",
-        "ts": "2026-04-12T18:24:27.184087"
+        "confidence": 0.8,
+        "upside_target": 3.5,
+        "entry_timing": "now",
+        "ts": "2026-04-12T18:47:00.251633"
       },
       "bear": {
         "arguments": [
-          "L'indicateur RSI est en dessous de 30, ce qui indique une survente. Cela pourrait entra\u00eener une reprise \u00e0 la baisse.",
-          "Le volume ratio est sup\u00e9rieur \u00e0 2, ce qui sugg\u00e8re une pression vendeuse.",
-          "Le momentum 5h est n\u00e9gatif, ce qui sugg\u00e8re une tendance \u00e0 la baisse.",
-          "Le signal technique est 'sell' avec une confiance de 80%."
+          "L'indicateur RSI(14) est en dessous de 30, ce qui indique une survente et une opportunit\u00e9 d'achat.",
+          "Le volume ratio est sup\u00e9rieur \u00e0 2.5x, ce qui sugg\u00e8re une participation accrue des investisseurs \u00e0 la hausse.",
+          "Le signal de baleine est bullish, ce qui peut indiquer une forte demande pour le symbole ATOM."
         ],
         "risk_level": "high",
         "downside_target": 0.0,
         "stop_loss_suggestion": 0.0,
-        "ts": "2026-04-12T18:24:33.310722"
+        "ts": "2026-04-12T18:47:05.621896"
       }
     },
     "DYDX": {
       "bull": {
-        "arguments": [
-          "L'indicateur RSI est en dessous de 30, ce qui indique une survente et une opportunit\u00e9 d'achat.",
-          "Le volume ratio est sup\u00e9rieur \u00e0 1, ce qui peut indiquer une force dans le march\u00e9.",
-          "La position BB est \u00e0 26%, ce qui est un niveau \u00e9lev\u00e9 et peut indiquer une pression de vente."
-        ],
-        "confidence": 0.8,
-        "upside_target": 0.096656,
-        "entry_timing": "now",
-        "ts": "2026-04-12T18:25:02.333716"
+        "arguments": [],
+        "confidence": 0.3,
+        "upside_target": 0.0,
+        "entry_timing": "wait",
+        "ts": "2026-04-12T18:47:21.724593"
       },
       "bear": {
         "arguments": [
-          "Le RSI est en dessous de 30, ce qui indique une survente et une opportunit\u00e9 d'achat.",
-          "Le volume ratio est sup\u00e9rieur \u00e0 1, ce qui peut indiquer une force dans le march\u00e9.",
-          "La position BB est \u00e0 26%, ce qui est un niveau \u00e9lev\u00e9 et peut indiquer une pression de vente."
+          "Le signal technique indique une tendance baissi\u00e8re avec un RSI en dessous de 30, ce qui sugg\u00e8re une survente.",
+          "Le volume ratio est sup\u00e9rieur \u00e0 1, ce qui indique une activit\u00e9 de vente.",
+          "La position BB est faible, ce qui sugg\u00e8re une pression de vente."
         ],
-        "risk_level": "high",
-        "downside_target": 0.090591,
-        "stop_loss_suggestion": 0.096656,
-        "ts": "2026-04-12T18:25:07.871003"
+        "risk_level": "medium",
+        "downside_target": 0.090559,
+        "stop_loss_suggestion": 0.09195,
+        "ts": "2026-04-12T18:47:27.674293"
       }
     }
   },
@@ -1360,14 +1353,6 @@
     "ts": "2026-04-01T00:00:03.656182"
   },
   "agent_signals": [
-    {
-      "agent": "whales",
-      "symbol": "BTC",
-      "action": "bullish",
-      "confidence": 0.8,
-      "reason": "Plusieurs transactions importantes ont \u00e9t\u00e9 effectu\u00e9es sur la plateforme d'\u00e9change, ce qui sugg\u00e8re une activit\u00e9 de trading intense. Cela pourrait indiquer une tendance haussi\u00e8re pour BTC.",
-      "ts": "2026-04-10T21:21:00.661256"
-    },
     {
       "agent": "whales",
       "symbol": "BTC",
@@ -2959,6 +2944,14 @@
       "confidence": 0.8,
       "reason": "Les transactions de whales sur ETH sugg\u00e8rent une activit\u00e9 positive et une possible reprise du march\u00e9.",
       "ts": "2026-04-12T18:13:47.442903"
+    },
+    {
+      "agent": "whales",
+      "symbol": "BTC",
+      "action": "bullish",
+      "confidence": 0.7,
+      "reason": "Plusieurs transactions de grande envergure ont \u00e9t\u00e9 effectu\u00e9es, ce qui sugg\u00e8re une activit\u00e9 de whales. Les transactions de grande envergure peuvent souvent avoir un impact positif sur le prix.",
+      "ts": "2026-04-12T18:34:45.817939"
     }
   ],
   "trade_history": [
@@ -3380,591 +3373,9 @@
   "regime": {
     "trend": "bull",
     "volatility": "medium",
-    "ts": "2026-04-12T18:24:45.834684"
+    "ts": "2026-04-12T18:48:09.716799"
   },
   "agent_messages": [
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR ETH: risk=high",
-      "ts": "2026-04-12T16:15:52.082307"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL ATOM: conf=0.80",
-      "ts": "2026-04-12T16:16:08.246115"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR ATOM: risk=medium",
-      "ts": "2026-04-12T16:16:15.806176"
-    },
-    {
-      "from": "orchestrator",
-      "to": "all",
-      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
-      "ts": "2026-04-12T16:16:32.090199"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL DYDX: conf=0.80",
-      "ts": "2026-04-12T16:16:58.376228"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR DYDX: risk=medium",
-      "ts": "2026-04-12T16:17:10.702481"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL SOL: conf=0.70",
-      "ts": "2026-04-12T16:17:21.337977"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR SOL: risk=high",
-      "ts": "2026-04-12T16:17:26.278520"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL BTC: conf=0.30",
-      "ts": "2026-04-12T16:17:37.069662"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR BTC: risk=medium",
-      "ts": "2026-04-12T16:17:41.957521"
-    },
-    {
-      "from": "orchestrator",
-      "to": "all",
-      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
-      "ts": "2026-04-12T16:17:57.497054"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL ETH: conf=0.80",
-      "ts": "2026-04-12T16:18:11.264618"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR ETH: risk=medium",
-      "ts": "2026-04-12T16:18:16.617667"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL ATOM: conf=0.80",
-      "ts": "2026-04-12T16:18:32.034264"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR ATOM: risk=medium",
-      "ts": "2026-04-12T16:18:40.071484"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL DYDX: conf=0.80",
-      "ts": "2026-04-12T16:19:06.437748"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR DYDX: risk=medium",
-      "ts": "2026-04-12T16:19:11.725201"
-    },
-    {
-      "from": "orchestrator",
-      "to": "all",
-      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
-      "ts": "2026-04-12T16:19:21.929331"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL SOL: conf=0.70",
-      "ts": "2026-04-12T16:19:43.288942"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR SOL: risk=medium",
-      "ts": "2026-04-12T16:19:55.826077"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL BTC: conf=0.80",
-      "ts": "2026-04-12T16:20:16.530746"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR BTC: risk=low",
-      "ts": "2026-04-12T16:20:24.320255"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL ETH: conf=0.70",
-      "ts": "2026-04-12T16:20:39.620927"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR ETH: risk=high",
-      "ts": "2026-04-12T16:20:49.346873"
-    },
-    {
-      "from": "orchestrator",
-      "to": "all",
-      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
-      "ts": "2026-04-12T16:21:05.523098"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL ATOM: conf=0.80",
-      "ts": "2026-04-12T16:21:26.864732"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR ATOM: risk=high",
-      "ts": "2026-04-12T16:21:38.498821"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL DYDX: conf=0.80",
-      "ts": "2026-04-12T16:21:50.207741"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR DYDX: risk=medium",
-      "ts": "2026-04-12T16:21:55.986376"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL SOL: conf=0.70",
-      "ts": "2026-04-12T16:22:17.536591"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR SOL: risk=medium",
-      "ts": "2026-04-12T16:22:30.351289"
-    },
-    {
-      "from": "orchestrator",
-      "to": "all",
-      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
-      "ts": "2026-04-12T16:22:43.093599"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL BTC: conf=0.80",
-      "ts": "2026-04-12T16:22:56.812473"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR BTC: risk=medium",
-      "ts": "2026-04-12T16:23:04.120107"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL ETH: conf=0.80",
-      "ts": "2026-04-12T16:23:17.125537"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR ETH: risk=high",
-      "ts": "2026-04-12T16:23:22.825910"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL ATOM: conf=0.80",
-      "ts": "2026-04-12T16:23:36.518313"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR ATOM: risk=medium",
-      "ts": "2026-04-12T16:23:41.773952"
-    },
-    {
-      "from": "orchestrator",
-      "to": "all",
-      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
-      "ts": "2026-04-12T16:23:53.462610"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL DYDX: conf=0.70",
-      "ts": "2026-04-12T16:24:17.023111"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR DYDX: risk=high",
-      "ts": "2026-04-12T16:24:27.102412"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL SOL: conf=0.80",
-      "ts": "2026-04-12T16:24:39.063183"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR SOL: risk=medium",
-      "ts": "2026-04-12T16:24:56.125585"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL BTC: conf=0.30",
-      "ts": "2026-04-12T16:25:20.123847"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR BTC: risk=medium",
-      "ts": "2026-04-12T16:25:26.235238"
-    },
-    {
-      "from": "orchestrator",
-      "to": "all",
-      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
-      "ts": "2026-04-12T16:25:37.244440"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL ETH: conf=0.80",
-      "ts": "2026-04-12T16:25:51.239231"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR ETH: risk=medium",
-      "ts": "2026-04-12T16:25:56.413936"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL ATOM: conf=0.80",
-      "ts": "2026-04-12T16:26:12.879542"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR ATOM: risk=high",
-      "ts": "2026-04-12T16:26:19.986227"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL DYDX: conf=0.70",
-      "ts": "2026-04-12T16:26:31.472309"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR DYDX: risk=medium",
-      "ts": "2026-04-12T16:26:37.353348"
-    },
-    {
-      "from": "orchestrator",
-      "to": "all",
-      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
-      "ts": "2026-04-12T16:26:48.411175"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL SOL: conf=0.30",
-      "ts": "2026-04-12T16:27:14.418709"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR SOL: risk=high",
-      "ts": "2026-04-12T16:27:21.228422"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL BTC: conf=0.80",
-      "ts": "2026-04-12T16:27:33.442807"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR BTC: risk=high",
-      "ts": "2026-04-12T16:27:42.931481"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL ETH: conf=0.80",
-      "ts": "2026-04-12T16:27:58.015958"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR ETH: risk=high",
-      "ts": "2026-04-12T16:28:07.294537"
-    },
-    {
-      "from": "orchestrator",
-      "to": "all",
-      "content": "DIRECTIVE CEO: prudence",
-      "ts": "2026-04-12T16:28:54.276898"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL ATOM: conf=0.70",
-      "ts": "2026-04-12T16:29:14.320840"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR ATOM: risk=medium",
-      "ts": "2026-04-12T16:29:23.030020"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL DYDX: conf=0.70",
-      "ts": "2026-04-12T16:29:38.910651"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR DYDX: risk=medium",
-      "ts": "2026-04-12T16:29:51.677775"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL SOL: conf=0.30",
-      "ts": "2026-04-12T16:30:11.112827"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR SOL: risk=medium",
-      "ts": "2026-04-12T16:30:17.400323"
-    },
-    {
-      "from": "orchestrator",
-      "to": "all",
-      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
-      "ts": "2026-04-12T16:30:32.325472"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL BTC: conf=0.60",
-      "ts": "2026-04-12T16:30:47.052183"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR BTC: risk=medium",
-      "ts": "2026-04-12T16:30:53.677663"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL ETH: conf=0.80",
-      "ts": "2026-04-12T16:31:08.732647"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR ETH: risk=medium",
-      "ts": "2026-04-12T16:31:15.393139"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL ATOM: conf=0.80",
-      "ts": "2026-04-12T16:31:29.515978"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR ATOM: risk=medium",
-      "ts": "2026-04-12T16:31:35.604057"
-    },
-    {
-      "from": "orchestrator",
-      "to": "all",
-      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
-      "ts": "2026-04-12T16:31:51.275958"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL DYDX: conf=0.80",
-      "ts": "2026-04-12T16:32:06.994184"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR DYDX: risk=high",
-      "ts": "2026-04-12T16:32:13.015210"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL SOL: conf=0.80",
-      "ts": "2026-04-12T16:32:25.181962"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR SOL: risk=medium",
-      "ts": "2026-04-12T16:32:31.623378"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL BTC: conf=0.80",
-      "ts": "2026-04-12T16:32:47.198235"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR BTC: risk=medium",
-      "ts": "2026-04-12T16:32:55.084323"
-    },
-    {
-      "from": "orchestrator",
-      "to": "all",
-      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
-      "ts": "2026-04-12T16:33:10.645096"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL ETH: conf=0.60",
-      "ts": "2026-04-12T16:33:25.370999"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR ETH: risk=medium",
-      "ts": "2026-04-12T16:33:33.022833"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL ATOM: conf=0.70",
-      "ts": "2026-04-12T16:33:48.306693"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR ATOM: risk=medium",
-      "ts": "2026-04-12T16:34:01.368031"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL DYDX: conf=0.70",
-      "ts": "2026-04-12T16:34:20.633305"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR DYDX: risk=high",
-      "ts": "2026-04-12T16:34:26.605280"
-    },
-    {
-      "from": "orchestrator",
-      "to": "all",
-      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
-      "ts": "2026-04-12T16:34:41.651751"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL SOL: conf=0.80",
-      "ts": "2026-04-12T16:34:59.527210"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR SOL: risk=medium",
-      "ts": "2026-04-12T16:35:12.290515"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL BTC: conf=0.70",
-      "ts": "2026-04-12T16:35:28.592339"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR BTC: risk=medium",
-      "ts": "2026-04-12T16:35:37.756541"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL ETH: conf=0.80",
-      "ts": "2026-04-12T16:35:50.585166"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR ETH: risk=medium",
-      "ts": "2026-04-12T16:35:57.181463"
-    },
-    {
-      "from": "orchestrator",
-      "to": "all",
-      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
-      "ts": "2026-04-12T16:36:12.526889"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL ATOM: conf=0.80",
-      "ts": "2026-04-12T16:36:27.026630"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR ATOM: risk=medium",
-      "ts": "2026-04-12T16:36:34.606573"
-    },
     {
       "from": "bull",
       "to": "bear",
@@ -6382,6 +5793,588 @@
       "to": "trader",
       "content": "BEAR DYDX: risk=high",
       "ts": "2026-04-12T18:25:07.874389"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.30",
+      "ts": "2026-04-12T18:25:34.694296"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=medium",
+      "ts": "2026-04-12T18:25:46.361988"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.70",
+      "ts": "2026-04-12T18:26:09.883261"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=high",
+      "ts": "2026-04-12T18:26:22.762590"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
+      "ts": "2026-04-12T18:26:43.949444"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.70",
+      "ts": "2026-04-12T18:27:02.806551"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=medium",
+      "ts": "2026-04-12T18:27:13.006504"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ATOM: conf=0.80",
+      "ts": "2026-04-12T18:27:31.574446"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ATOM: risk=medium",
+      "ts": "2026-04-12T18:27:38.466437"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL DYDX: conf=0.60",
+      "ts": "2026-04-12T18:27:54.117595"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR DYDX: risk=medium",
+      "ts": "2026-04-12T18:28:02.675616"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
+      "ts": "2026-04-12T18:28:18.386051"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.80",
+      "ts": "2026-04-12T18:28:48.764922"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=medium",
+      "ts": "2026-04-12T18:29:15.712873"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.70",
+      "ts": "2026-04-12T18:29:33.944466"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=high",
+      "ts": "2026-04-12T18:29:43.065830"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.80",
+      "ts": "2026-04-12T18:30:08.014810"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=high",
+      "ts": "2026-04-12T18:30:24.711966"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
+      "ts": "2026-04-12T18:30:44.396238"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ATOM: conf=0.80",
+      "ts": "2026-04-12T18:31:07.703034"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ATOM: risk=high",
+      "ts": "2026-04-12T18:31:18.056961"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL DYDX: conf=0.50",
+      "ts": "2026-04-12T18:31:42.321925"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR DYDX: risk=high",
+      "ts": "2026-04-12T18:31:51.165068"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.80",
+      "ts": "2026-04-12T18:32:14.538992"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=high",
+      "ts": "2026-04-12T18:32:27.210179"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
+      "ts": "2026-04-12T18:32:51.016540"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.70",
+      "ts": "2026-04-12T18:33:10.557171"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=high",
+      "ts": "2026-04-12T18:33:19.068011"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.80",
+      "ts": "2026-04-12T18:33:36.517926"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=low",
+      "ts": "2026-04-12T18:33:46.012583"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ATOM: conf=0.80",
+      "ts": "2026-04-12T18:34:14.658406"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ATOM: risk=medium",
+      "ts": "2026-04-12T18:34:37.519605"
+    },
+    {
+      "from": "whales",
+      "to": "trader",
+      "content": "WHALE SIGNAL BTC: BULLISH \u2014 Plusieurs transactions de grande envergure ont \u00e9t\u00e9 effectu\u00e9es, ce qui sugg\u00e8re une activit\u00e9 de whales. Les transactions de grande envergure peuvent souvent avoir un impact positif sur le prix.",
+      "ts": "2026-04-12T18:34:45.815350"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
+      "ts": "2026-04-12T18:35:01.571901"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL DYDX: conf=0.30",
+      "ts": "2026-04-12T18:35:40.531769"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR DYDX: risk=medium",
+      "ts": "2026-04-12T18:35:49.799710"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.30",
+      "ts": "2026-04-12T18:36:02.345151"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=medium",
+      "ts": "2026-04-12T18:36:07.755122"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.70",
+      "ts": "2026-04-12T18:36:21.405256"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=medium",
+      "ts": "2026-04-12T18:36:38.491293"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
+      "ts": "2026-04-12T18:36:49.672654"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.80",
+      "ts": "2026-04-12T18:37:04.682629"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=high",
+      "ts": "2026-04-12T18:37:11.443798"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ATOM: conf=0.80",
+      "ts": "2026-04-12T18:37:25.097886"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ATOM: risk=high",
+      "ts": "2026-04-12T18:37:32.131111"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL DYDX: conf=0.30",
+      "ts": "2026-04-12T18:37:48.087879"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR DYDX: risk=high",
+      "ts": "2026-04-12T18:37:54.686839"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
+      "ts": "2026-04-12T18:38:09.275709"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.70",
+      "ts": "2026-04-12T18:38:23.548218"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=high",
+      "ts": "2026-04-12T18:38:29.512025"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.30",
+      "ts": "2026-04-12T18:38:42.059295"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=medium",
+      "ts": "2026-04-12T18:38:49.049651"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.80",
+      "ts": "2026-04-12T18:39:11.643328"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=high",
+      "ts": "2026-04-12T18:39:27.955760"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
+      "ts": "2026-04-12T18:39:38.724513"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ATOM: conf=0.70",
+      "ts": "2026-04-12T18:39:56.624030"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ATOM: risk=medium",
+      "ts": "2026-04-12T18:40:06.902285"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL DYDX: conf=0.30",
+      "ts": "2026-04-12T18:40:23.699809"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR DYDX: risk=medium",
+      "ts": "2026-04-12T18:40:31.875114"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.50",
+      "ts": "2026-04-12T18:40:43.169604"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=medium",
+      "ts": "2026-04-12T18:40:49.605802"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
+      "ts": "2026-04-12T18:41:05.267593"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.30",
+      "ts": "2026-04-12T18:41:21.278482"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=medium",
+      "ts": "2026-04-12T18:41:26.858412"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.50",
+      "ts": "2026-04-12T18:41:38.483580"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=high",
+      "ts": "2026-04-12T18:41:50.490142"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ATOM: conf=0.30",
+      "ts": "2026-04-12T18:42:01.879564"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ATOM: risk=medium",
+      "ts": "2026-04-12T18:42:07.363787"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
+      "ts": "2026-04-12T18:42:18.633667"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL DYDX: conf=0.60",
+      "ts": "2026-04-12T18:42:31.927100"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR DYDX: risk=high",
+      "ts": "2026-04-12T18:42:37.262415"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.70",
+      "ts": "2026-04-12T18:42:52.754585"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=medium",
+      "ts": "2026-04-12T18:43:02.765992"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.70",
+      "ts": "2026-04-12T18:43:15.429436"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=medium",
+      "ts": "2026-04-12T18:43:22.116914"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
+      "ts": "2026-04-12T18:43:37.939873"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.30",
+      "ts": "2026-04-12T18:44:05.867741"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=medium",
+      "ts": "2026-04-12T18:44:12.492570"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ATOM: conf=0.80",
+      "ts": "2026-04-12T18:44:30.441371"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ATOM: risk=medium",
+      "ts": "2026-04-12T18:44:35.270659"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL DYDX: conf=0.30",
+      "ts": "2026-04-12T18:44:56.031214"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR DYDX: risk=high",
+      "ts": "2026-04-12T18:45:01.861480"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
+      "ts": "2026-04-12T18:45:13.099025"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.80",
+      "ts": "2026-04-12T18:45:30.150597"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=high",
+      "ts": "2026-04-12T18:45:38.308557"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.30",
+      "ts": "2026-04-12T18:45:58.914823"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=high",
+      "ts": "2026-04-12T18:46:06.785330"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.30",
+      "ts": "2026-04-12T18:46:24.503204"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=medium",
+      "ts": "2026-04-12T18:46:32.434441"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
+      "ts": "2026-04-12T18:46:45.438084"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ATOM: conf=0.80",
+      "ts": "2026-04-12T18:47:00.254806"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ATOM: risk=high",
+      "ts": "2026-04-12T18:47:05.625126"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL DYDX: conf=0.30",
+      "ts": "2026-04-12T18:47:21.727697"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR DYDX: risk=medium",
+      "ts": "2026-04-12T18:47:27.677472"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.80",
+      "ts": "2026-04-12T18:47:44.602390"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=low",
+      "ts": "2026-04-12T18:47:53.298260"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
+      "ts": "2026-04-12T18:48:09.714078"
     }
   ],
   "daily_pnl": 0.0,
