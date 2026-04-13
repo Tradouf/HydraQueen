@@ -89,28 +89,28 @@
         "sl_atr": 2.0,
         "tp_atr": 4.0,
         "key_levels": {
-          "support": 82.0,
-          "resistance": 83.0
+          "support": 81.386705,
+          "resistance": 82.695695
         },
         "regime": "trending",
-        "reason": "L'indicateur RSI est en dessous de 70, ce qui indique une survente. De plus, la tendance 5 bougies est \u00e0 la hausse et le momentum 5h est positif. Cependant, le prix est en dessous de la moyenne mobile \u00e0 20 p\u00e9riodes, ce qui pourrait indiquer une pression de vente. Cependant, le volume ratio est sup\u00e9rieur \u00e0 1, ce qui sugg\u00e8re une activit\u00e9 de trading accrue. En cons\u00e9quence, il est recommand\u00e9 d'acheter avec une stop loss \u00e0 1.5x l'ATR et un take profit \u00e0 4x l'ATR.",
+        "reason": "Le prix est en dessous de la moyenne mobile 20, le RSI est en dessous de 50, et le volume ratio est sup\u00e9rieur \u00e0 1.3. De plus, la tendance 5 bougies est \u00e0 la hausse et le momentum 5h est positif.",
         "indicators": {
-          "price": 82.483,
-          "rsi": 53.98209121228207,
-          "ema20": 82.07913717719191,
-          "ema50": 82.58046656154411,
-          "macd": -0.17508478981208953,
-          "macd_signal": -0.2566818506860567,
-          "bb_upper": 82.69177900518609,
-          "bb_mid": 82.0402,
-          "bb_lower": 81.3886209948139,
-          "bb_position": 83.97899536937507,
+          "price": 82.503,
+          "rsi": 54.219369172827285,
+          "ema20": 82.08104193909668,
+          "ema50": 82.5812508752696,
+          "macd": -0.1734893482166484,
+          "macd_signal": -0.2563627623669685,
+          "bb_upper": 82.69569525751113,
+          "bb_mid": 82.0412,
+          "bb_lower": 81.38670474248887,
+          "bb_position": 85.27909443959139,
           "atr": 0.5283571428571422,
-          "vol_ratio": 1.044112818950815,
+          "vol_ratio": 1.304247450129917,
           "trend_5": "hausse",
-          "pct_5h": 0.8189407551367163
+          "pct_5h": 0.8433867478273596
         },
-        "ts": "2026-04-13T14:57:30.565825"
+        "ts": "2026-04-13T14:59:38.349762"
       }
     },
     "ETH": {
@@ -120,59 +120,59 @@
         "sl_atr": 2.0,
         "tp_atr": 4.0,
         "key_levels": {
-          "support": 2177.731105,
-          "resistance": 2211.848895
+          "support": 2177.575517,
+          "resistance": 2211.174483
         },
         "regime": "trending",
-        "reason": "L'EMA croisement est \u00e0 la baisse, indiquant une tendance baissi\u00e8re. Le RSI est \u00e0 45.9, ce qui est dans une zone neutre, et le MACD est n\u00e9gatif, ce qui sugg\u00e8re une tendance baissi\u00e8re. Le volume ratio est l\u00e9g\u00e8rement sup\u00e9rieur \u00e0 1, ce qui pourrait indiquer une pression vendeuse. Cependant, la tendance 5 bougies et le momentum 5h sont \u00e0 la hausse, ce qui pourrait indiquer une reprise. Il est donc pr\u00e9f\u00e9rable de patienter avant de prendre une position.",
+        "reason": "Le RSI est \u00e0 un niveau neutre, l'EMA croisement est \u00e0 la baisse et le MACD est n\u00e9gatif, indiquant une tendance baissi\u00e8re. Le volume ratio est faible, ce qui peut sugg\u00e9rer une faible volatilit\u00e9. Cependant, la tendance 5 bougies et le momentum 5h sont \u00e0 la hausse, ce qui peut indiquer une reprise potentielle. Il est donc pr\u00e9f\u00e9rable de rester en attente et de surveiller la situation.",
         "indicators": {
-          "price": 2191.8,
-          "rsi": 45.85888417384001,
-          "ema20": 2194.365573599577,
-          "ema50": 2207.2963321721763,
-          "macd": -7.516747150580613,
-          "macd_signal": -8.418614986775756,
-          "bb_upper": 2211.8488948861623,
-          "bb_mid": 2194.79,
-          "bb_lower": 2177.7311051138377,
-          "bb_position": 41.236243555187194,
-          "atr": 12.292857142857136,
-          "vol_ratio": 1.4596952775703977,
+          "price": 2193.3,
+          "rsi": 46.88411802339448,
+          "ema20": 2194.238240208353,
+          "ema50": 2206.73997506484,
+          "macd": -6.73599638819087,
+          "macd_signal": -8.08592974369683,
+          "bb_upper": 2211.1744830747634,
+          "bb_mid": 2194.375,
+          "bb_lower": 2177.5755169252366,
+          "bb_position": 46.80049679143191,
+          "atr": 11.428571428571429,
+          "vol_ratio": 0.05765791731557296,
           "trend_5": "hausse",
-          "pct_5h": 0.3571428571428655
+          "pct_5h": 0.29723797329431134
         },
-        "ts": "2026-04-13T14:58:18.840766"
+        "ts": "2026-04-13T15:00:16.890907"
       }
     },
     "BTC": {
       "technical": {
-        "signal": "wait",
+        "signal": "buy",
         "confidence": 0.7,
         "sl_atr": 2.0,
         "tp_atr": 4.0,
         "key_levels": {
-          "support": 70574.758968,
-          "resistance": 71359.741032
+          "support": 70575.051479,
+          "resistance": 71356.648521
         },
         "regime": "trending",
-        "reason": "L'EMA croisement est \u00e0 la baisse, le RSI est \u00e0 49.4, ce qui indique une tendance baissi\u00e8re. Le volume ratio est l\u00e9g\u00e8rement sup\u00e9rieur \u00e0 1, ce qui sugg\u00e8re une certaine pression vendeuse. Cependant, la tendance 5 bougies est \u00e0 la hausse et le momentum 5h est positif. Il est donc pr\u00e9f\u00e9rable de patienter avant de prendre une d\u00e9cision.",
+        "reason": "Le RSI est sous 50, indiquant une survente potentielle. L'EMA20 est en dessous de l'EMA50, ce qui sugg\u00e8re une tendance baissi\u00e8re. Cependant, le volume ratio est sup\u00e9rieur \u00e0 1, ce qui peut indiquer une demande accrue. De plus, la tendance des 5 bougies est \u00e0 la hausse et le momentum 5h est positif. Ces facteurs sugg\u00e8rent une opportunit\u00e9 d'achat.",
         "indicators": {
-          "price": 71093.0,
-          "rsi": 49.377863284121965,
-          "ema20": 71004.53417088895,
-          "ema50": 71419.52583866789,
-          "macd": -193.15208925095794,
-          "macd_signal": -246.44763356582848,
-          "bb_upper": 71359.74103241353,
-          "bb_mid": 70967.25,
-          "bb_lower": 70574.75896758647,
-          "bb_position": 66.01947428285575,
+          "price": 71065.0,
+          "rsi": 48.70012669721089,
+          "ema20": 71001.86750422227,
+          "ema50": 71418.42779945221,
+          "macd": -195.38570748457278,
+          "macd_signal": -246.89435721255145,
+          "bb_upper": 71356.64852124752,
+          "bb_mid": 70965.85,
+          "bb_lower": 70575.05147875249,
+          "bb_position": 62.68556488948383,
           "atr": 308.2142857142857,
-          "vol_ratio": 1.072904232712823,
+          "vol_ratio": 1.0813776377290754,
           "trend_5": "hausse",
-          "pct_5h": 0.6227619492449011
+          "pct_5h": 0.583131643383862
         },
-        "ts": "2026-04-13T14:57:49.662688"
+        "ts": "2026-04-13T15:00:00.961213"
       }
     },
     "AVAX": {
@@ -546,64 +546,64 @@
     },
     "ATOM": {
       "technical": {
-        "signal": "wait",
+        "signal": "buy",
         "confidence": 0.7,
-        "sl_atr": 2.0,
+        "sl_atr": 2.5,
         "tp_atr": 4.0,
         "key_levels": {
-          "support": 1.71135,
-          "resistance": 1.74624
+          "support": 1.71212,
+          "resistance": 1.74482
         },
         "regime": "trending",
-        "reason": "Le RSI est \u00e0 un niveau neutre, l'EMA croisement est \u00e0 la baisse et le MACD est n\u00e9gatif. Cependant, le volume ratio est faible et la tendance 5 bougies est \u00e0 la hausse. Le momentum 5h est positif. Il est pr\u00e9f\u00e9rable de patienter pour une confirmation de la tendance.",
+        "reason": "Le RSI est \u00e0 52.6, ce qui indique une tendance haussi\u00e8re. Le volume ratio est de 0.10x, ce qui sugg\u00e8re une forte demande. Le momentum 5h est positif et la tendance 5 bougies est \u00e9galement haussi\u00e8re. Cependant, le EMA croisement est biaisseur, ce qui pourrait indiquer une correction \u00e0 venir. Cependant, le prix est actuellement en dessous de la moyenne mobile \u00e0 20 p\u00e9riodes, ce qui pourrait indiquer une opportunit\u00e9 d'achat.",
         "indicators": {
-          "price": 1.7335,
-          "rsi": 51.053239673146244,
-          "ema20": 1.7284389365934303,
-          "ema50": 1.7439926858053354,
-          "macd": -0.005736238666795623,
-          "macd_signal": -0.007312750372330392,
-          "bb_upper": 1.7462395859494557,
-          "bb_mid": 1.7287950000000003,
-          "bb_lower": 1.7113504140505449,
-          "bb_position": 63.485559398291755,
-          "atr": 0.010921428571428606,
-          "vol_ratio": 0.5679024431697971,
+          "price": 1.7361,
+          "rsi": 52.59739108888195,
+          "ema20": 1.7293408966581234,
+          "ema50": 1.7437425414006975,
+          "macd": -0.004353943059480114,
+          "macd_signal": -0.006695422464846288,
+          "bb_upper": 1.7448198720420083,
+          "bb_mid": 1.7284700000000002,
+          "bb_lower": 1.712120127957992,
+          "bb_position": 73.33351594555562,
+          "atr": 0.01063571428571432,
+          "vol_ratio": 0.09842834234411786,
           "trend_5": "hausse",
-          "pct_5h": 1.4810912071186102
+          "pct_5h": 0.9653969177086332
         },
-        "ts": "2026-04-13T14:55:44.524564"
+        "ts": "2026-04-13T15:00:53.719662"
       }
     },
     "DYDX": {
       "technical": {
         "signal": "buy",
-        "confidence": 0.7,
+        "confidence": 0.8,
         "sl_atr": 2.0,
         "tp_atr": 4.0,
         "key_levels": {
-          "support": 0.090905,
-          "resistance": 0.093655
+          "support": 0.090915,
+          "resistance": 0.093636
         },
         "regime": "trending",
-        "reason": "L'indicateur MACD est n\u00e9gatif, mais le momentum 5h est positif. Le prix est en dessous de la moyenne mobile 20, ce qui indique une tendance baissi\u00e8re. Cependant, le volume ratio est sup\u00e9rieur \u00e0 1, ce qui sugg\u00e8re une forte demande. Le RSI est en dessous de 70, ce qui indique que le march\u00e9 n'est pas surachat\u00e9. Enfin, la position de la barre de Bollinger est \u00e0 89%, ce qui indique une forte pression vendeuse. Cependant, la tendance 5 bougies est \u00e0 la hausse, ce qui sugg\u00e8re une r\u00e9sistance \u00e0 la baisse. En cons\u00e9quence, il est recommand\u00e9 d'acheter DYDX avec une stop loss \u00e0 2 ATR et un take profit \u00e0 4 ATR.",
+        "reason": "Le RSI est \u00e0 un niveau neutre, l'EMA20 est en dessous de l'EMA50 indiquant une tendance baissi\u00e8re, mais le volume ratio est sup\u00e9rieur \u00e0 1, ce qui sugg\u00e8re une pression d'achat. Le momentum 5h est positif et la tendance 5 bougies est \u00e0 la hausse. Le Bollinger Band est \u00e0 86%, ce qui indique une pression d'achat forte. Le MACD est n\u00e9gatif, mais le signal est plus n\u00e9gatif, ce qui sugg\u00e8re une pression d'achat. Le ATR est faible, ce qui indique une volatilit\u00e9 faible. En conclusion, il est recommand\u00e9 d'acheter DYDX avec une stop loss \u00e0 2 ATR et un take profit \u00e0 4 ATR.",
         "indicators": {
-          "price": 0.09334,
-          "rsi": 54.466259228043064,
-          "ema20": 0.09241579603151479,
-          "ema50": 0.09335333909080687,
-          "macd": -0.00027469666159904427,
-          "macd_signal": -0.00043310114060155896,
-          "bb_upper": 0.09365484161767273,
-          "bb_mid": 0.09228,
-          "bb_lower": 0.09090515838232727,
-          "bb_position": 88.54989499788066,
+          "price": 0.09325,
+          "rsi": 53.99846041285455,
+          "ema20": 0.09240722460294336,
+          "ema50": 0.09334980967904216,
+          "macd": -0.0002818761487785315,
+          "macd_signal": -0.0004345370380374564,
+          "bb_upper": 0.09363625018009637,
+          "bb_mid": 0.0922755,
+          "bb_lower": 0.09091474981990362,
+          "bb_position": 85.80745438266206,
           "atr": 0.0009614285714285704,
-          "vol_ratio": 1.6521811166148415,
+          "vol_ratio": 1.733911183901018,
           "trend_5": "hausse",
-          "pct_5h": 2.6165347405453026
+          "pct_5h": 2.517590149516271
         },
-        "ts": "2026-04-13T14:56:27.531036"
+        "ts": "2026-04-13T14:59:23.276216"
       }
     }
   },
@@ -635,69 +635,73 @@
     "SOL": {
       "bull": {
         "arguments": [
-          "L'indicateur RSI est en dessous de 70, ce qui indique une survente, ce qui pourrait signifier une r\u00e9action \u00e0 la baisse et une opportunit\u00e9 d'achat.",
-          "Le volume ratio est sup\u00e9rieur \u00e0 1, ce qui sugg\u00e8re une activit\u00e9 de trading accrue, ce qui pourrait soutenir une pouss\u00e9e \u00e0 la hausse.",
-          "Le signal whales est bullish, ce qui indique une tendance \u00e0 la hausse et une confiance des grands traders dans cette action."
+          "L'indicateur de force relative (RSI) est en dessous de 50, ce qui sugg\u00e8re une sous-estimation du prix. De plus, la moyenne mobile 20 est en dessous du prix actuel, ce qui indique une tendance \u00e0 la hausse.",
+          "Le volume ratio est sup\u00e9rieur \u00e0 1.3, ce qui sugg\u00e8re une participation active des investisseurs au march\u00e9. Cela pourrait indiquer une forte demande pour le SOL.",
+          "La tendance 5 bougies est \u00e0 la hausse, ce qui sugg\u00e8re une tendance \u00e0 la hausse. De plus, le momentum 5h est positif, ce qui indique une force croissante du march\u00e9."
         ],
         "confidence": 0.8,
         "upside_target": 4.0,
         "entry_timing": "now",
-        "ts": "2026-04-13T14:57:36.653178"
+        "ts": "2026-04-13T14:59:45.639889"
       },
       "bear": {
         "arguments": [
-          "L'indicateur RSI est en dessous de 70, ce qui indique une survente, ce qui pourrait signifier une r\u00e9action \u00e0 la baisse et une opportunit\u00e9 d'achat.",
-          "Le volume ratio est sup\u00e9rieur \u00e0 1, ce qui sugg\u00e8re une activit\u00e9 de trading accrue, ce qui pourrait soutenir une pouss\u00e9e \u00e0 la hausse.",
-          "Le signal whales est bullish, ce qui indique une tendance \u00e0 la hausse et une confiance des grands traders dans cette action."
+          "L'indicateur de force relative (RSI) est en dessous de 50, ce qui sugg\u00e8re une sous-estimation du prix. De plus, la moyenne mobile 20 est en dessous du prix actuel, ce qui indique une tendance \u00e0 la hausse.",
+          "Le volume ratio est sup\u00e9rieur \u00e0 1.3, ce qui sugg\u00e8re une participation active des investisseurs au march\u00e9. Cela pourrait indiquer une forte demande pour le SOL.",
+          "La tendance 5 bougies est \u00e0 la hausse, ce qui sugg\u00e8re une tendance \u00e0 la hausse. De plus, le momentum 5h est positif, ce qui indique une force croissante du march\u00e9."
         ],
-        "risk_level": "medium",
-        "downside_target": 2.0,
-        "stop_loss_suggestion": 1.5,
-        "ts": "2026-04-13T14:57:42.418794"
+        "risk_level": "high",
+        "downside_target": 0.0,
+        "stop_loss_suggestion": 0.0,
+        "ts": "2026-04-13T14:59:52.598911"
       }
     },
     "ETH": {
       "bull": {
         "arguments": [
-          "Le prix est en dessous de la moyenne mobile 20, ce qui indique une opportunit\u00e9 d'achat.",
-          "Le RSI est \u00e0 un niveau neutre, ce qui sugg\u00e8re que le march\u00e9 n'est pas sur-achet\u00e9.",
-          "Le volume est en hausse, ce qui pourrait indiquer une r\u00e9sistance \u00e0 la baisse."
+          "L'EMA croisement est \u00e0 la baisse, ce qui indique une tendance baissi\u00e8re, mais le momentum 5h est \u00e0 la hausse, ce qui peut sugg\u00e9rer une reprise potentielle.",
+          "Le RSI est \u00e0 un niveau neutre, ce qui signifie que le march\u00e9 n'est pas sur\u00e9valu\u00e9 et qu'il peut continuer \u00e0 monter.",
+          "Le volume ratio est faible, ce qui peut sugg\u00e9rer une faible volatilit\u00e9, ce qui est favorable pour un trade \u00e0 long terme."
         ],
-        "confidence": 0.7,
+        "confidence": 0.8,
         "upside_target": 4.0,
         "entry_timing": "now",
-        "ts": "2026-04-13T14:55:29.689366"
+        "ts": "2026-04-13T15:00:22.890924"
       },
       "bear": {
         "arguments": [
-          "Le Bollinger Band est \u00e0 49%, ce qui indique une tendance haussi\u00e8re, ce qui pourrait \u00eatre une fausse indication de tendance.",
-          "Le momentum 5h est positif, ce qui pourrait indiquer une r\u00e9sistance \u00e0 la baisse.",
-          "Le signal whales est bullish, ce qui pourrait indiquer une surachat du march\u00e9."
+          "Le RSI est \u00e0 un niveau neutre, ce qui peut indiquer une sur\u00e9valuation du march\u00e9 et une reprise potentielle vers le bas.",
+          "Le volume ratio est faible, ce qui peut sugg\u00e9rer une faible volatilit\u00e9, ce qui est favorable pour un trade \u00e0 long terme, mais cela peut \u00e9galement signifier une faiblesse de la demande.",
+          "Le momentum 5h est \u00e0 la hausse, ce qui peut sugg\u00e9rer une reprise potentielle, mais cela peut \u00e9galement signifier que le march\u00e9 est surchauff\u00e9 et que une correction est imminente."
         ],
         "risk_level": "medium",
-        "downside_target": 2177.923096,
-        "stop_loss_suggestion": 2177.923096,
-        "ts": "2026-04-13T14:55:38.464355"
+        "downside_target": 2177.575517,
+        "stop_loss_suggestion": 2193.3,
+        "ts": "2026-04-13T15:00:29.544369"
       }
     },
     "BTC": {
       "bull": {
-        "arguments": [],
-        "confidence": 0.3,
-        "upside_target": 0.0,
-        "entry_timing": "wait",
-        "ts": "2026-04-13T14:58:05.706830"
+        "arguments": [
+          "Le RSI est sous 50, indiquant une survente potentielle.",
+          "Le volume ratio est sup\u00e9rieur \u00e0 1, ce qui peut indiquer une demande accrue.",
+          "La tendance des 5 bougies est \u00e0 la hausse et le momentum 5h est positif."
+        ],
+        "confidence": 0.7,
+        "upside_target": 4.0,
+        "entry_timing": "now",
+        "ts": "2026-04-13T15:00:05.066867"
       },
       "bear": {
         "arguments": [
-          "L'EMA croisement est \u00e0 la baisse, ce qui indique une tendance baissi\u00e8re.",
-          "Le volume ratio est l\u00e9g\u00e8rement sup\u00e9rieur \u00e0 1, ce qui sugg\u00e8re une certaine pression vendeuse.",
-          "Le RSI est \u00e0 49.38, ce qui est dans une zone neutre et ne permet pas de confirmer une tendance claire."
+          "Le RSI est sous 50, indiquant une survente potentielle.",
+          "Le volume ratio est sup\u00e9rieur \u00e0 1, ce qui peut indiquer une demande accrue.",
+          "La tendance des 5 bougies est \u00e0 la hausse et le momentum 5h est positif."
         ],
         "risk_level": "medium",
-        "downside_target": 70574.758968,
-        "stop_loss_suggestion": 71004.53417088895,
-        "ts": "2026-04-13T14:58:10.904235"
+        "downside_target": 0.0,
+        "stop_loss_suggestion": 0.0,
+        "ts": "2026-04-13T15:00:09.034768"
       }
     },
     "AVAX": {
@@ -1010,45 +1014,49 @@
     "ATOM": {
       "bull": {
         "arguments": [
-          "Le signal de trading est actuellement 'wait', ce qui signifie que le march\u00e9 est en phase de consolidation ou de correction. Cependant, le volume ratio est faible, ce qui sugg\u00e8re que la pression vendeuse n'est pas tr\u00e8s forte. De plus, la tendance 5 bougies est \u00e0 la hausse, ce qui indique que les acheteurs sont actuellement en contr\u00f4le. Le momentum 5h est \u00e9galement positif, ce qui sugg\u00e8re que la tendance de la force est \u00e0 la hausse. Il est donc pr\u00e9f\u00e9rable de patienter pour une confirmation de la tendance.",
-          "Le RSI est \u00e0 un niveau neutre, ce qui signifie que le march\u00e9 n'est ni surachet\u00e9 ni survendu. Cela sugg\u00e8re que le march\u00e9 est en phase de consolidation et que les acheteurs peuvent entrer \u00e0 la hausse \u00e0 un moment appropri\u00e9. De plus, le volume ratio est faible, ce qui indique que la pression vendeuse n'est pas tr\u00e8s forte. Il est donc pr\u00e9f\u00e9rable de patienter pour une confirmation de la tendance.",
-          "Le signal de trading est actuellement 'wait', ce qui signifie que le march\u00e9 est en phase de consolidation ou de correction. Cependant, le volume ratio est faible, ce qui sugg\u00e8re que la pression vendeuse n'est pas tr\u00e8s forte. De plus, la tendance 5 bougies est \u00e0 la hausse, ce qui indique que les acheteurs sont actuellement en contr\u00f4le. Le momentum 5h est \u00e9galement positif, ce qui sugg\u00e8re que la tendance de la force est \u00e0 la hausse. Il est donc pr\u00e9f\u00e9rable de patienter pour une confirmation de la tendance."
+          "L'indicateur RSI est \u00e0 52.6, ce qui indique une tendance haussi\u00e8re.",
+          "Le volume ratio est de 0.10x, ce qui sugg\u00e8re une forte demande.",
+          "Le prix est actuellement en dessous de la moyenne mobile \u00e0 20 p\u00e9riodes, ce qui pourrait indiquer une opportunit\u00e9 d'achat."
         ],
-        "confidence": 0.8,
-        "upside_target": 4.0,
+        "confidence": 0.7,
+        "upside_target": 1.74482,
         "entry_timing": "now",
-        "ts": "2026-04-13T14:56:00.021702"
+        "ts": "2026-04-13T15:00:58.979962"
       },
       "bear": {
         "arguments": [
-          "Le signal de trading est actuellement 'wait', ce qui signifie que le march\u00e9 est en phase de consolidation ou de correction. Cependant, le volume ratio est faible, ce qui sugg\u00e8re que la pression vendeuse n'est pas tr\u00e8s forte. De plus, la tendance 5 bougies est \u00e0 la hausse, ce qui indique que les acheteurs sont actuellement en contr\u00f4le. Le momentum 5h est \u00e9galement positif, ce qui sugg\u00e8re que la tendance de la force est \u00e0 la hausse. Il est donc pr\u00e9f\u00e9rable de patienter pour une confirmation de la tendance.",
-          "Le RSI est \u00e0 un niveau neutre, ce qui signifie que le march\u00e9 n'est ni surachet\u00e9 ni survendu. Cela sugg\u00e8re que le march\u00e9 est en phase de consolidation et que les acheteurs peuvent entrer \u00e0 la hausse \u00e0 un moment appropri\u00e9. De plus, le volume ratio est faible, ce qui indique que la pression vendeuse n'est pas tr\u00e8s forte. Il est donc pr\u00e9f\u00e9rable de patienter pour une confirmation de la tendance.",
-          "Le signal de trading est actuellement 'wait', ce qui signifie que le march\u00e9 est en phase de consolidation ou de correction. Cependant, le volume ratio est faible, ce qui sugg\u00e8re que la pression vendeuse n'est pas tr\u00e8s forte. De plus, la tendance 5 bougies est \u00e0 la hausse, ce qui indique que les acheteurs sont actuellement en contr\u00f4le. Le momentum 5h est \u00e9galement positif, ce qui sugg\u00e8re que la tendance de la force est \u00e0 la hausse. Il est donc pr\u00e9f\u00e9rable de patienter pour une confirmation de la tendance."
+          "Le RSI de ATOM est \u00e0 52.1, ce qui indique une tendance haussi\u00e8re, mais il est important de noter que ce n'est pas une valeur extr\u00eamement haute qui pourrait indiquer une surachat. Cela pourrait sugg\u00e9rer que la pression haussi\u00e8re est en train de se d\u00e9gonfler.",
+          "Le volume ratio est inf\u00e9rieur \u00e0 1, ce qui sugg\u00e8re une demande plus forte que la offre, mais cela ne signifie pas n\u00e9cessairement que la tendance va continuer \u00e0 monter. Il pourrait y avoir une correction \u00e0 venir.",
+          "Le Bollinger Band est \u00e0 68%, ce qui indique une tendance haussi\u00e8re, mais cela est \u00e9galement un niveau relativement \u00e9lev\u00e9. Cela pourrait indiquer que la pression haussi\u00e8re est en train de se d\u00e9gonfler et qu'une correction est \u00e0 venir."
         ],
         "risk_level": "medium",
         "downside_target": 0.0,
         "stop_loss_suggestion": 0.0,
-        "ts": "2026-04-13T14:56:16.448508"
+        "ts": "2026-04-13T14:58:59.916821"
       }
     },
     "DYDX": {
       "bull": {
         "arguments": [
-          "Le signal MACD est n\u00e9gatif, ce qui sugg\u00e8re une tendance baissi\u00e8re. Cependant, le momentum 5h est positif, ce qui indique une forte demande. Le volume ratio est sup\u00e9rieur \u00e0 1, ce qui sugg\u00e8re une forte demande. Le RSI est en dessous de 70, ce qui indique que le march\u00e9 n'est pas surachat\u00e9. Enfin, la position de la barre de Bollinger est \u00e0 89%, ce qui indique une forte pression vendeuse. Cependant, la tendance 5 bougies est \u00e0 la hausse, ce qui sugg\u00e8re une r\u00e9sistance \u00e0 la baisse.",
-          "Le volume ratio est sup\u00e9rieur \u00e0 1, ce qui sugg\u00e8re une forte demande. Le RSI est en dessous de 70, ce qui indique que le march\u00e9 n'est pas surachat\u00e9. Enfin, la position de la barre de Bollinger est \u00e0 89%, ce qui indique une forte pression vendeuse. Cependant, la tendance 5 bougies est \u00e0 la hausse, ce qui sugg\u00e8re une r\u00e9sistance \u00e0 la baisse.",
-          "Le RSI est en dessous de 70, ce qui indique que le march\u00e9 n'est pas surachat\u00e9. Enfin, la position de la barre de Bollinger est \u00e0 89%, ce qui indique une forte pression vendeuse. Cependant, la tendance 5 bougies est \u00e0 la hausse, ce qui sugg\u00e8re une r\u00e9sistance \u00e0 la baisse."
+          "Le RSI est \u00e0 un niveau neutre, ce qui indique une pression d'achat.",
+          "Le volume ratio est sup\u00e9rieur \u00e0 1, ce qui sugg\u00e8re une pression d'achat.",
+          "Le Bollinger Band est \u00e0 86%, ce qui indique une pression d'achat forte."
         ],
         "confidence": 0.8,
-        "upside_target": 0.093655,
+        "upside_target": 4.0,
         "entry_timing": "now",
-        "ts": "2026-04-13T14:56:42.263138"
+        "ts": "2026-04-13T14:59:28.079353"
       },
       "bear": {
-        "arguments": [],
+        "arguments": [
+          "Le momentum 5h est positif ce qui indique une pression d'achat.",
+          "Le MACD est n\u00e9gatif ce qui sugg\u00e8re une pression d'achat.",
+          "Le ATR est faible ce qui indique une volatilit\u00e9 faible."
+        ],
         "risk_level": "medium",
-        "downside_target": 0.0,
-        "stop_loss_suggestion": 0.0,
-        "ts": "2026-04-13T14:56:57.844364"
+        "downside_target": 0.090915,
+        "stop_loss_suggestion": 0.093636,
+        "ts": "2026-04-13T14:59:32.570570"
       }
     }
   },
@@ -3375,99 +3383,9 @@
   "regime": {
     "trend": "bull",
     "volatility": "medium",
-    "ts": "2026-04-13T14:57:20.125701"
+    "ts": "2026-04-13T15:00:40.577965"
   },
   "agent_messages": [
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR ATOM: risk=medium",
-      "ts": "2026-04-13T07:45:50.747161"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL DYDX: conf=0.50",
-      "ts": "2026-04-13T07:46:02.457371"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR DYDX: risk=medium",
-      "ts": "2026-04-13T07:46:11.777716"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL SOL: conf=0.30",
-      "ts": "2026-04-13T07:46:25.112817"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR SOL: risk=medium",
-      "ts": "2026-04-13T07:46:31.593617"
-    },
-    {
-      "from": "orchestrator",
-      "to": "all",
-      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
-      "ts": "2026-04-13T07:46:46.099382"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL BTC: conf=0.30",
-      "ts": "2026-04-13T07:47:05.565650"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR BTC: risk=medium",
-      "ts": "2026-04-13T07:47:11.606619"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL ETH: conf=0.80",
-      "ts": "2026-04-13T07:47:27.840343"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR ETH: risk=medium",
-      "ts": "2026-04-13T07:47:36.463429"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL ATOM: conf=0.80",
-      "ts": "2026-04-13T07:47:48.777319"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR ATOM: risk=medium",
-      "ts": "2026-04-13T07:47:56.690256"
-    },
-    {
-      "from": "bull",
-      "to": "bear",
-      "content": "BULL DYDX: conf=0.60",
-      "ts": "2026-04-13T07:48:09.499928"
-    },
-    {
-      "from": "bear",
-      "to": "trader",
-      "content": "BEAR DYDX: risk=medium",
-      "ts": "2026-04-13T07:48:13.896641"
-    },
-    {
-      "from": "orchestrator",
-      "to": "all",
-      "content": "DIRECTIVE CEO: prudence",
-      "ts": "2026-04-13T07:48:58.508073"
-    },
     {
       "from": "bull",
       "to": "bear",
@@ -6377,6 +6295,96 @@
       "to": "trader",
       "content": "BEAR BTC: risk=medium",
       "ts": "2026-04-13T14:58:10.907588"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.70",
+      "ts": "2026-04-13T14:58:27.290582"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=medium",
+      "ts": "2026-04-13T14:58:34.826991"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ATOM: conf=0.70",
+      "ts": "2026-04-13T14:58:51.704817"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ATOM: risk=medium",
+      "ts": "2026-04-13T14:58:59.919977"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
+      "ts": "2026-04-13T14:59:11.302821"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL DYDX: conf=0.80",
+      "ts": "2026-04-13T14:59:28.082718"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR DYDX: risk=medium",
+      "ts": "2026-04-13T14:59:32.574207"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL SOL: conf=0.80",
+      "ts": "2026-04-13T14:59:45.643396"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR SOL: risk=high",
+      "ts": "2026-04-13T14:59:52.602230"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL BTC: conf=0.70",
+      "ts": "2026-04-13T15:00:05.069998"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR BTC: risk=medium",
+      "ts": "2026-04-13T15:00:09.038439"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ETH: conf=0.80",
+      "ts": "2026-04-13T15:00:22.894152"
+    },
+    {
+      "from": "bear",
+      "to": "trader",
+      "content": "BEAR ETH: risk=medium",
+      "ts": "2026-04-13T15:00:29.547487"
+    },
+    {
+      "from": "orchestrator",
+      "to": "all",
+      "content": "DIRECTIVE CEO: Maintenir longs BTC/ETH avec SL serr\u00e9s, ignorer altcoins faible volume",
+      "ts": "2026-04-13T15:00:40.574721"
+    },
+    {
+      "from": "bull",
+      "to": "bear",
+      "content": "BULL ATOM: conf=0.70",
+      "ts": "2026-04-13T15:00:58.983102"
     }
   ],
   "daily_pnl": 0.0,

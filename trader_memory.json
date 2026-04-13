@@ -1,15 +1,5 @@
 [
   {
-    "ts": "2026-04-12T23:02:33.925753",
-    "symbol": "DYDX",
-    "side": "buy",
-    "entry": 0.09316,
-    "exit": 0.09265,
-    "pnl_pct": -0.55,
-    "reason": "SL fixe (-0.547% <= -0.350%)",
-    "outcome": "LOSS"
-  },
-  {
     "ts": "2026-04-12T23:37:07.991570",
     "type": "flip",
     "symbol": "ATOM",
@@ -205,5 +195,15 @@
     "pnl_pct": -0.37,
     "reason": "SL fixe (-0.369% <= -0.350%)",
     "outcome": "LOSS"
+  },
+  {
+    "ts": "2026-04-13T15:00:44.912120",
+    "symbol": "SOL",
+    "side": "buy",
+    "entry": 82.132,
+    "exit": 82.4995,
+    "pnl_pct": 0.45,
+    "reason": "TRAIL (pnl=0.447% pic=0.710% recul=0.263%)",
+    "outcome": "WIN"
   }
 ]
