@@ -37,6 +37,8 @@ from agents.agent_scalper import AgentScalper
 from agents.agent_learner import AgentLearner
 from agents.agent_symbol_selector import AgentSymbolSelector
 from agents.agent_trader import AgentTrader
+from agents.feature_engine import FeatureEngine
+from agents.regime_engine import RegimeEngine
 
 
 def _setup_logging() -> None:
@@ -154,6 +156,8 @@ class SalleDesMarchesV5:
         self.learner = AgentLearner(self.memory)
         self.symbol_selector = AgentSymbolSelector(self.memory)
         self.trader = AgentTrader(self.memory, self.exchange)
+        self.featureengine = FeatureEngine(self.memory, self.exchange)
+        self.regimeengine = RegimeEngine(self.memory)
 
         self.last_entry_ts: Dict[str, float] = {}
         self.last_news_ts = 0.0
@@ -187,6 +191,15 @@ class SalleDesMarchesV5:
             logger.info("[SIM] Positions reset (%d supprimées)", len(current))
         except Exception as e:
             logger.warning("[SIM] reset positions error: %r", e)
+        
+    def _get_orderbook_snapshot(self, symbol: str) -> Dict:
+        try:
+            snapshot = self.orderbook.analyze(symbol) or {}
+            if isinstance(snapshot, dict):
+                return snapshot
+        except Exception as e:
+            logger.warning("ORDERBOOK SNAPSHOT %s error %r", symbol, e)
+        return {}
 
     def _mark_trade_exit(self, symbol: str, reason: str = "exit") -> None:
         self._exit_cooldowns[symbol] = time.time()
@@ -801,6 +814,7 @@ class SalleDesMarchesV5:
             TRAIL_DROP_PCT * 100,
         )
         logger.info("Logs fichier: logs/sdm.log (rotation 10Mo × 5)")
+        logger.info("Pipeline V5.9 active: FeatureEngine + RegimeEngine")
 
         while True:
             t0 = time.time()
@@ -854,9 +868,55 @@ class SalleDesMarchesV5:
                         continue
 
                     stats["analyzed"] += 1
+                    symbol_regime = regime
+                    
+                    try:
+                        snapshot = self._get_orderbook_snapshot(symbol)
+                        if snapshot:
+                            self.memory.update_orderbook_snapshot(symbol, snapshot)
 
-                    bull = self.bull.analyze(symbol, regime, tech)
-                    bear = self.bear.analyze(symbol, regime, tech)
+                        previous_features = self.memory.get_advanced_features(symbol) or {}
+                        features = self.featureengine.compute(
+                            symbol=symbol,
+                            technical=tech,
+                            orderbook=snapshot,
+                            regime=regime,
+                            previous=previous_features,
+                        )
+                        self.memory.update_advanced_features(symbol, features)
+
+                        previous_symbol_regime = self.memory.get_regime_for_symbol(symbol) or {}
+                        symbol_regime = self.regimeengine.assess(
+                            symbol,
+                            features,
+                            previous_regime=previous_symbol_regime,
+                        )
+                        self.memory.update_regime_for_symbol(symbol, symbol_regime)
+
+                        logger.info(
+                            "FEATURE PIPELINE %s slope=%.3f vol=%s micro=%s ob=%.3f",
+                            symbol,
+                            float(features.get("slope_alignment_score", 0.0) or 0.0),
+                            str(features.get("volatility_state", "unknown")),
+                            str(features.get("microtrend", "unknown")),
+                            float(features.get("orderbook_imbalance", 0.0) or 0.0),
+                        )
+                        logger.info(
+                            "REGIME PIPELINE %s trend=%s vol=%s risk=%s",
+                            symbol,
+                            str(symbol_regime.get("trend", "unknown")),
+                            str(symbol_regime.get("volatility", "medium")),
+                            str(symbol_regime.get("risk", "medium")),
+                        )
+                    except Exception as e:
+                        logger.warning(
+                            "PIPELINE V5.9 %s fallback regime global error: %r",
+                            symbol,
+                            e,
+                        )
+                        symbol_regime = regime
+                    bull = self.bull.analyze(symbol, symbol_regime, tech)
+                    bear = self.bear.analyze(symbol, symbol_regime, tech)
                     cons = _consensus(bull, bear, tech)
 
                     side = cons.get("side", "wait")
@@ -878,7 +938,7 @@ class SalleDesMarchesV5:
                             logger.info("SKIP %s — %s", symbol, skip_reason)
                         continue
 
-                    prices = self.scalper.decide(symbol, side, tech, regime, cons)
+                    prices = self.scalper.decide(symbol, side, tech, symbol_regime, cons)
                     entry = self._round_px(symbol, float(prices.get("entry", 0)))
                     sl = self._round_px(symbol, float(prices.get("sl", 0)))
                     tp = self._round_px(symbol, float(prices.get("tp", 0)))
