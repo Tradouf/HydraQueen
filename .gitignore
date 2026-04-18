@@ -4,3 +4,4 @@ hl_config.json
 # Secrets
 .env
 hl_config.json
+.aider*

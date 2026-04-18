@@ -26,13 +26,7 @@ class HyperliquidClientError(Exception):
 
 
 class HyperliquidClient:
-    """Client Hyperliquid wrappant le SDK pour le grid bot HYDRAQUEEN.
-
-    Les méthodes publiques (get_all_mids, get_meta, get_l2_snapshot, etc.)
-    fonctionnent sans wallet (Info class).
-    Les méthodes privées (place_order, cancel_order, etc.) nécessitent
-    un wallet configuré via hl_config.json ou paramètre direct.
-    """
+    """Client Hyperliquid wrappant le SDK pour le grid bot HYDRAQUEEN."""
 
     def __init__(
         self,
@@ -100,7 +94,6 @@ class HyperliquidClient:
                 account_address=account_address,
                 spot_meta=_empty_spot,
             )
-
             logger.info(
                 "Exchange client initialisé — wallet %s...%s",
                 self._wallet_address[:6],
@@ -381,12 +374,49 @@ class HyperliquidClient:
                     "sz": float(f.get("sz", 0)),
                     "px": float(f.get("px", 0)),
                     "closed_pnl": float(f.get("closedPnl", 0)),
+                    "fee": float(f.get("fee", 0) or 0),
+                    "start_position": float(f.get("startPosition", 0) or 0),
+                    "dir": f.get("dir", ""),
                     "time": f.get("time", 0),
                     "oid": f.get("oid"),
                     "hash": f.get("hash", ""),
                 }
             )
         return result[:limit]
+
+    def get_recent_closed_trade(self, coin: str, since_ms: int, max_wait_sec: float = 5.0) -> dict | None:
+        """
+        Attend brièvement qu'un fill de clôture apparaisse pour `coin`,
+        puis retourne le plus récent fill avec closed_pnl != 0 ou réduction de position.
+        """
+        self._require_exchange()
+        deadline = time.time() + max_wait_sec
+
+        while time.time() < deadline:
+            try:
+                fills = self.get_user_fills(coin=coin, limit=20)
+            except Exception as e:
+                logger.warning("get_recent_closed_trade(%s) user_fills error: %s", coin, e)
+                fills = []
+
+            candidates = []
+            for f in fills:
+                if int(f.get("time", 0) or 0) < int(since_ms):
+                    continue
+                start_pos = abs(float(f.get("start_position", 0) or 0))
+                fill_sz = abs(float(f.get("sz", 0) or 0))
+                closed_pnl = float(f.get("closed_pnl", 0) or 0)
+                is_closing = closed_pnl != 0.0 or (start_pos > 0 and fill_sz <= start_pos)
+                if is_closing:
+                    candidates.append(f)
+
+            if candidates:
+                candidates.sort(key=lambda x: int(x.get("time", 0) or 0), reverse=True)
+                return candidates[0]
+
+            time.sleep(0.4)
+
+        return None
 
     def place_order(
         self,
@@ -549,13 +579,6 @@ class HyperliquidClient:
         tp_price: float,
         sl_price: float,
     ) -> dict:
-        """
-        Attache TP/SL à une position existante.
-
-        Essaie d'abord le mode natif `positionTpsl` via l'action `order`.
-        Si la primitive bas niveau n'est pas exposée par le SDK, fallback sur
-        deux trigger orders reduceOnly séparés.
-        """
         self._require_exchange()
 
         sz_decimals = self.get_sz_decimals(coin)
@@ -582,7 +605,7 @@ class HyperliquidClient:
                             "isMarket": True,
                             "triggerPx": str(tp_price),
                             "tpsl": "tp",
-                        }
+                        },
                     },
                 },
                 {
@@ -596,7 +619,7 @@ class HyperliquidClient:
                             "isMarket": True,
                             "triggerPx": str(sl_price),
                             "tpsl": "sl",
-                        }
+                        },
                     },
                 },
             ],
@@ -748,5 +771,4 @@ class HyperliquidClient:
                 len(statuses),
                 first_error,
             )
-
         return results

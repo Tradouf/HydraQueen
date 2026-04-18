@@ -1,33 +1,42 @@
 """
-AgentTechnique — calcule les indicateurs et demande au LLM d'interpréter.
+AgentTechnique V5.9 — calcule les indicateurs, les features avancees et le regime.
+Utilise les vraies APIs FeatureEngine et RegimeEngine.
 """
 from __future__ import annotations
 import logging
 import numpy as np
 import pandas as pd
-from typing import Dict, List, Optional
+from typing import Dict, Optional
 from .base_agent import BaseAgent
 from memory.shared_memory import SharedMemory
-from agents.feature_engine import ohlcv_to_df, compute_price_features
-from agents.regime_engine import infer_markov_state, infer_hmm_state
+
+try:
+    from agents.feature_engine import FeatureEngine
+except Exception:
+    FeatureEngine = None
+
+try:
+    from agents.regime_engine import RegimeEngine
+except Exception:
+    RegimeEngine = None
 
 logger = logging.getLogger("sdm.technical")
+
 
 class AgentTechnical(BaseAgent):
 
     def __init__(self, memory: SharedMemory, exchange_client):
         super().__init__("technical", memory)
         self._client = exchange_client
+        self._feature_engine = FeatureEngine(memory=memory) if FeatureEngine else None
+        self._regime_engine  = RegimeEngine(memory=memory)  if RegimeEngine  else None
 
     def analyze(self, symbol: str) -> Dict:
         df = self._fetch_ohlcv(symbol)
         if df is None or len(df) < 60:
             return {}
 
-        ind = self._compute_indicators(df)
-        advanced = self._compute_advanced_features(df)
-        ind.update({k: v for k, v in advanced.items() if k not in ind})
-
+        ind    = self._compute_indicators(df)
         result = self._interpret(symbol, ind)
 
         try:
@@ -35,53 +44,49 @@ class AgentTechnical(BaseAgent):
         except Exception:
             pass
 
-        try:
-            if hasattr(self.memory, "merge_features"):
-                self.memory.merge_features(symbol, advanced)
-        except Exception as e:
-            logger.warning("TECH %s merge_features error %r", symbol, e)
+        # Features via FeatureEngine
+        features = {}
+        if self._feature_engine is not None:
+            try:
+                features = self._feature_engine.compute(symbol, result) or {}
+            except Exception as e:
+                logger.warning("TECH %s FeatureEngine.compute error: %r", symbol, e)
+
+        # Regime via RegimeEngine
+        regime_features = {}
+        if self._regime_engine is not None and features:
+            try:
+                regime_features = self._regime_engine.assess(symbol, features) or {}
+            except Exception as e:
+                logger.warning("TECH %s RegimeEngine.assess error: %r", symbol, e)
+
+        merged = {**features, **regime_features}
+
+        if merged:
+            try:
+                self.memory.update_advanced_features(symbol, merged)
+            except Exception as e:
+                logger.warning("TECH %s update_advanced_features error: %r", symbol, e)
 
         logger.info(
-            "TECH FEATURES %s slope5=%.5f slope20=%.5f slope50=%.5f align=%s vwapdist=%.4f micro=%s persist=%.2f/%s markov=%s(%.2f) hmm=%s(%.2f)",
+            "TECH FEATURES %s slope=%s micro=%s vwap_rev=%.4f persist=%.2f latent=%s/%s conf=%.2f",
             symbol,
-            float(advanced.get("slope_5", 0.0) or 0.0),
-            float(advanced.get("slope_20", 0.0) or 0.0),
-            float(advanced.get("slope_50", 0.0) or 0.0),
-            advanced.get("slope_alignment", "?"),
-            float(advanced.get("vwap_distance_pct", 0.0) or 0.0),
-            advanced.get("micro_trend", "?"),
-            float(advanced.get("regime_persistence_score", 0.0) or 0.0),
-            advanced.get("regime_persistence_side", "?"),
-            advanced.get("markov_state", "?"),
-            float(advanced.get("markov_confidence", 0.0) or 0.0),
-            advanced.get("hmm_state", "?"),
-            float(advanced.get("hmm_confidence", 0.0) or 0.0),
+            merged.get("slope_multi_horizon", "?"),
+            merged.get("micro_trend", "?"),
+            float(merged.get("vwap_reversion_score", 0.0) or 0.0),
+            float(merged.get("regime_persistence_score", 0.0) or 0.0),
+            merged.get("latent_trend_state", "?"),
+            merged.get("latent_market_state", "?"),
+            float(merged.get("latent_confidence", 0.0) or 0.0),
         )
 
         return result
 
-    def _compute_advanced_features(self, df: pd.DataFrame) -> Dict:
-        try:
-            feat_df = ohlcv_to_df(df) if not isinstance(df, pd.DataFrame) else df
-            if feat_df is None or feat_df.empty:
-                return {"features_valid": False}
-            price_features = compute_price_features(feat_df)
-            markov = infer_markov_state(feat_df["close"])
-            hmm = infer_hmm_state(feat_df["close"])
-            return {
-                **price_features,
-                **markov,
-                **hmm,
-            }
-        except Exception as e:
-            logger.warning("compute_advanced_features error: %r", e)
-            return {"features_valid": False}
-
     def _interpret(self, symbol: str, ind: Dict) -> Dict:
         system = (
             "Tu es analyste technique expert crypto. "
-            "Tu analyses des indicateurs et identifies des signaux de trading précis. "
-            "Réponds UNIQUEMENT en JSON strict."
+            "Tu analyses des indicateurs et identifies des signaux de trading precis. "
+            "Reponds UNIQUEMENT en JSON strict."
         )
         user = (
             f"Symbole: {symbol}\n"
@@ -105,11 +110,9 @@ class AgentTechnical(BaseAgent):
             '"regime":"trending"|"ranging"|"volatile",'
             '"reason":"explication courte"}'
         )
-
         parsed = self._parse_json(self._llm(system, user, temperature=0.1, max_tokens=300))
         if not parsed:
             return {"signal": "wait", "confidence": 0.0, "reason": "parse error"}
-
         parsed["indicators"] = ind
         return parsed
 
@@ -130,45 +133,30 @@ class AgentTechnical(BaseAgent):
     def _compute_indicators(self, df: pd.DataFrame) -> Dict:
         close = df["close"]
         price = float(close.iloc[-1])
-
-        # RSI
         delta = close.diff()
         gain  = delta.clip(lower=0)
         loss  = (-delta).clip(lower=0)
         rs    = gain.ewm(com=13, adjust=False).mean() / loss.ewm(com=13, adjust=False).mean().replace(0, np.nan)
         rsi   = float((100 - 100/(1+rs)).iloc[-1])
-
-        # EMAs
         ema20 = float(close.ewm(span=20, adjust=False).mean().iloc[-1])
         ema50 = float(close.ewm(span=50, adjust=False).mean().iloc[-1])
-
-        # MACD
-        ema12        = close.ewm(span=12, adjust=False).mean()
-        ema26        = close.ewm(span=26, adjust=False).mean()
-        macd         = float((ema12 - ema26).iloc[-1])
-        macd_signal  = float((ema12 - ema26).ewm(span=9, adjust=False).mean().iloc[-1])
-
-        # Bollinger
+        ema12 = close.ewm(span=12, adjust=False).mean()
+        ema26 = close.ewm(span=26, adjust=False).mean()
+        macd        = float((ema12 - ema26).iloc[-1])
+        macd_signal = float((ema12 - ema26).ewm(span=9, adjust=False).mean().iloc[-1])
         bb_mid   = float(close.rolling(20).mean().iloc[-1])
         bb_std   = float(close.rolling(20).std().iloc[-1])
         bb_upper = bb_mid + 2*bb_std
         bb_lower = bb_mid - 2*bb_std
         bb_position = (price - bb_lower) / (bb_upper - bb_lower) * 100 if bb_upper != bb_lower else 50
-
-        # ATR
-        hl = df["high"] - df["low"]
-        hc = (df["high"] - df["close"].shift()).abs()
-        lc = (df["low"]  - df["close"].shift()).abs()
+        hl  = df["high"] - df["low"]
+        hc  = (df["high"] - df["close"].shift()).abs()
+        lc  = (df["low"]  - df["close"].shift()).abs()
         atr = float(pd.concat([hl,hc,lc], axis=1).max(axis=1).rolling(14).mean().iloc[-1])
-
-        # Volume
         vol_ratio = float((df["volume"] / df["volume"].rolling(20).mean()).iloc[-1])
-
-        # Tendance
-        last5   = close.iloc[-5:].tolist()
-        pct_5h  = (last5[-1] - last5[0]) / last5[0] * 100
+        last5  = close.iloc[-5:].tolist()
+        pct_5h = (last5[-1] - last5[0]) / last5[0] * 100
         trend_5 = "hausse" if pct_5h > 0 else "baisse"
-
         return {
             "price": price, "rsi": rsi if not np.isnan(rsi) else 50.0,
             "ema20": ema20, "ema50": ema50,

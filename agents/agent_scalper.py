@@ -1,6 +1,5 @@
 """
-AgentScalper V10.1 compatible main_v5.py
-V10.1 : injection features avancees + garde-fous deterministes avant prompt LLM.
+AgentScalper V10.2 — garde-fous deterministes avec vraies cles features.
 """
 from __future__ import annotations
 import logging
@@ -109,48 +108,48 @@ class AgentScalper(BaseAgent):
         if price <= 0:
             return self._neutral_result("prix indisponible")
 
-        # Lecture features avancees depuis SharedMemory
+        # Lecture features depuis SharedMemory (vraies APIs)
         features = {}
         try:
-            if hasattr(self.memory, "get_features"):
-                features = self.memory.get_features(symbol) or {}
+            features = self.memory.get_advanced_features(symbol) or {}
         except Exception:
             features = {}
 
-        slope_alignment          = str(features.get("slope_alignment", "unknown"))
+        # Vraies cles FeatureEngine / RegimeEngine
+        slope_multi_horizon      = str(features.get("slope_multi_horizon", "unknown"))
+        slope_alignment_score    = float(features.get("slope_alignment_score", 0.0) or 0.0)
         micro_trend              = str(features.get("micro_trend", "unknown"))
-        vwap_distance_pct        = float(features.get("vwap_distance_pct", 0.0) or 0.0)
-        vol_state                = str(features.get("vol_state", "unknown"))
+        vwap_reversion_score     = float(features.get("vwap_reversion_score", 0.0) or 0.0)
         regime_persistence_score = float(features.get("regime_persistence_score", 0.0) or 0.0)
-        ob_imbalance_l5          = float(features.get("ob_imbalance_l5", 0.0) or 0.0)
-        ob_pressure_state        = str(features.get("ob_pressure_state", "unknown"))
-        markov_state             = str(features.get("markov_state", "unknown"))
-        markov_confidence        = float(features.get("markov_confidence", 0.0) or 0.0)
-        hmm_state                = str(features.get("hmm_state", "unknown"))
-        hmm_confidence           = float(features.get("hmm_confidence", 0.0) or 0.0)
+        latent_trend_state       = str(features.get("latent_trend_state", "unknown"))
+        latent_market_state      = str(features.get("latent_market_state", "unknown"))
+        latent_confidence        = float(features.get("latent_confidence", 0.0) or 0.0)
+        hmm_transition_risk      = float(features.get("hmm_like_transition_risk", 0.0) or 0.0)
+        ob_imbalance             = float(ob.get("bid_ask_imbalance", features.get("bid_ask_imbalance", 0.0)) or 0.0)
 
-        # Garde-fous deterministes
+        # Garde-fous deterministes (seuils sur slope_alignment_score)
         side_lower = (side or "").lower()
         if side_lower == "buy":
-            if slope_alignment == "bearish" and micro_trend == "bearish":
-                logger.info("SCALPER %s garde-fou feature_conflict_buy slope=%s micro=%s", symbol, slope_alignment, micro_trend)
+            if slope_alignment_score < -0.8 and micro_trend in ("bear_microtrend", "bearish"):
+                logger.info("SCALPER %s garde-fou feature_conflict_buy slope_score=%.3f micro=%s", symbol, slope_alignment_score, micro_trend)
                 return self._neutral_result("feature_conflict_buy")
-            if ob_pressure_state == "ask_dominant" and ob_imbalance_l5 < -0.15:
-                logger.info("SCALPER %s garde-fou orderbook_conflict_buy pressure=%s imb5=%.3f", symbol, ob_pressure_state, ob_imbalance_l5)
+            if ob_imbalance < -0.15:
+                logger.info("SCALPER %s garde-fou orderbook_conflict_buy imb=%.3f", symbol, ob_imbalance)
                 return self._neutral_result("orderbook_conflict_buy")
         elif side_lower == "sell":
-            if slope_alignment == "bullish" and micro_trend == "bullish":
-                logger.info("SCALPER %s garde-fou feature_conflict_sell slope=%s micro=%s", symbol, slope_alignment, micro_trend)
+            if slope_alignment_score > 0.8 and micro_trend in ("bull_microtrend", "bullish"):
+                logger.info("SCALPER %s garde-fou feature_conflict_sell slope_score=%.3f micro=%s", symbol, slope_alignment_score, micro_trend)
                 return self._neutral_result("feature_conflict_sell")
-            if ob_pressure_state == "bid_dominant" and ob_imbalance_l5 > 0.15:
-                logger.info("SCALPER %s garde-fou orderbook_conflict_sell pressure=%s imb5=%.3f", symbol, ob_pressure_state, ob_imbalance_l5)
+            if ob_imbalance > 0.15:
+                logger.info("SCALPER %s garde-fou orderbook_conflict_sell imb=%.3f", symbol, ob_imbalance)
                 return self._neutral_result("orderbook_conflict_sell")
 
         logger.info(
-            "SCALPER FEATURES %s side=%s slope=%s micro=%s vwap=%.4f vol=%s persist=%.2f ob=%.3f/%s markov=%s(%.2f) hmm=%s(%.2f)",
-            symbol, side_lower.upper(), slope_alignment, micro_trend, vwap_distance_pct,
-            vol_state, regime_persistence_score, ob_imbalance_l5, ob_pressure_state,
-            markov_state, markov_confidence, hmm_state, hmm_confidence,
+            "SCALPER FEATURES %s side=%s slope=%s(%.2f) micro=%s vwap_rev=%.4f persist=%.2f latent=%s/%s conf=%.2f trans_risk=%.3f ob_imb=%.3f",
+            symbol, side_lower.upper(), slope_multi_horizon, slope_alignment_score,
+            micro_trend, vwap_reversion_score, regime_persistence_score,
+            latent_trend_state, latent_market_state, latent_confidence,
+            hmm_transition_risk, ob_imbalance,
         )
 
         atr_pct = (atr / price * 100.0) if atr > 0 else 0.0
@@ -160,7 +159,6 @@ class AgentScalper(BaseAgent):
         system = (
             "Tu es un agent scalper crypto autonome. Le side est impose. "
             "Tu dois proposer UNIQUEMENT des prix coherents d entree, SL et TP. "
-            "Le TP et le SL doivent etre penses a partir d objectifs de PnL (ROE) cibles. "
             "Reponds UNIQUEMENT en JSON strict avec entryprice, slprice, tpprice, confidence, reason."
         )
         user = "\n".join([
@@ -176,22 +174,17 @@ class AgentScalper(BaseAgent):
             f"Spread: {spreadpct:.3%}",
             f"Liquide: {is_liquid}",
             f"Regime: trend={regime.get('trend','?')} vol={regime.get('volatility','?')} risk={regime.get('risk','?')}",
-            f"Levier estime: {self.default_leverage:.1f}x",
-            f"Objectif TP PnL: +{self.tp_pnl_pct*100:.2f}%",
-            f"Objectif SL PnL: -{self.sl_pnl_pct*100:.2f}%",
-            f"Distance TP prix indicative: {tp_price_pct:.3f}% du prix entree",
-            f"Distance SL prix indicative: {sl_price_pct:.3f}% du prix entree",
-            f"Slope alignment: {slope_alignment}",
+            f"Levier: {self.default_leverage:.1f}x | TP cible: +{self.tp_pnl_pct*100:.2f}% | SL cible: -{self.sl_pnl_pct*100:.2f}%",
+            f"Distance TP prix: {tp_price_pct:.3f}% | Distance SL prix: {sl_price_pct:.3f}%",
+            f"Slope multi-horizon: {slope_multi_horizon} (score={slope_alignment_score:.3f})",
             f"Micro trend: {micro_trend}",
-            f"VWAP distance: {vwap_distance_pct:.4%}",
-            f"Volatility state: {vol_state}",
+            f"VWAP reversion score: {vwap_reversion_score:.4f}",
             f"Regime persistence: {regime_persistence_score:.2f}",
-            f"Orderbook imbalance L5: {ob_imbalance_l5:.3f}",
-            f"Orderbook pressure: {ob_pressure_state}",
-            f"Markov state: {markov_state} conf {markov_confidence:.2f}",
-            f"HMM state: {hmm_state} conf {hmm_confidence:.2f}",
-            "Scalp court terme: entree proche du marche, SL credible, TP court. Pas de texte hors JSON.",
-            '{"entryprice": 100.0, "slprice": 99.7333, "tpprice": 100.4, "confidence": 0.63, "reason": "scalp court terme"}',
+            f"Latent state: {latent_trend_state}/{latent_market_state} conf={latent_confidence:.2f}",
+            f"Transition risk: {hmm_transition_risk:.3f}",
+            f"Orderbook imbalance: {ob_imbalance:.3f}",
+            "Scalp court terme. Pas de texte hors JSON.",
+            '{"entryprice": 100.0, "slprice": 99.73, "tpprice": 100.4, "confidence": 0.63, "reason": "scalp"}'
         ])
 
         raw = None
@@ -203,7 +196,7 @@ class AgentScalper(BaseAgent):
 
         parsed = self._safe_parse(raw)
         if not parsed:
-            logger.info("SCALPER %s INVALID_JSON %s raw=%r", symbol, side.upper(), raw)
+            logger.info("SCALPER %s INVALID_JSON %s", symbol, side.upper())
             return self._neutral_result("llm_invalid_json")
 
         entry = float(parsed.get("entryprice") or parsed.get("entry") or book_entry or price)
