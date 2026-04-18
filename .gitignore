@@ -5,3 +5,15 @@ hl_config.json
 .env
 hl_config.json
 .aider*
+
+# cache / runtime
+__pycache__/
+*.pyc
+logs/
+*.log
+memory/shared_memory.json
+memory/sharedmemory.json
+trader_memory.json
+dump*.txt
+trade_report.csv
+*~
