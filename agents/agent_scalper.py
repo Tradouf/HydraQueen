@@ -1,15 +1,10 @@
 """
-AgentScalper V9 compatible main_v5.py
-TP/SL pilotés par objectifs de PnL (ROE) plutôt que par cible ATR/ROE implicite.
-Compatible avec l'appel decide(symbol, side, technical, regime, consensus).
-Retourne toujours: entry float, sl float, tp float, confidence float, reason str
+AgentScalper V10.1 compatible main_v5.py
+V10.1 : injection features avancees + garde-fous deterministes avant prompt LLM.
 """
-
 from __future__ import annotations
-
 import logging
 from typing import Dict, Optional
-
 from .base_agent import BaseAgent
 from memory.shared_memory import SharedMemory
 
@@ -27,7 +22,6 @@ class AgentScalper(BaseAgent):
         self.default_leverage = float(getattr(SETTINGS, "DEFAULT_LEVERAGE", 3) or 3)
         self.tp_pnl_pct = float(getattr(SETTINGS, "SCALP_TP_PNL_PCT", 0.012) or 0.012)
         self.sl_pnl_pct = float(getattr(SETTINGS, "SCALP_SL_PNL_PCT", 0.008) or 0.008)
-
         self.min_sl_pct = 0.0020
         self.max_sl_pct = 0.0080
         self.min_tp_pct = 0.0025
@@ -49,13 +43,14 @@ class AgentScalper(BaseAgent):
                 return None
         return None
 
+    def _neutral_result(self, reason: str) -> Dict:
+        return {"entry": 0.0, "sl": 0.0, "tp": 0.0, "confidence": 0.0, "reason": reason}
+
     def _target_tp_price_pct(self, leverage: float) -> float:
-        lev = max(1.0, float(leverage or self.default_leverage or 3.0))
-        return self.tp_pnl_pct / lev
+        return self.tp_pnl_pct / max(1.0, float(leverage or self.default_leverage or 3.0))
 
     def _target_sl_price_pct(self, leverage: float) -> float:
-        lev = max(1.0, float(leverage or self.default_leverage or 3.0))
-        return self.sl_pnl_pct / lev
+        return self.sl_pnl_pct / max(1.0, float(leverage or self.default_leverage or 3.0))
 
     def _clamp_sl_dist(self, entry: float, sl_dist: float, atr: float) -> float:
         if entry <= 0:
@@ -68,42 +63,14 @@ class AgentScalper(BaseAgent):
     def _build_prices_from_distances(self, side: str, entry: float, sl_dist: float, tp_dist: float) -> Dict:
         side = (side or "").lower()
         if side == "buy":
-            sl = entry - sl_dist
-            tp = entry + tp_dist
+            return {"entry": round(entry, 8), "sl": round(entry - sl_dist, 8), "tp": round(entry + tp_dist, 8)}
         elif side == "sell":
-            sl = entry + sl_dist
-            tp = entry - tp_dist
-        else:
-            return {"entry": 0.0, "sl": 0.0, "tp": 0.0}
-        return {
-            "entry": round(entry, 8),
-            "sl": round(sl, 8),
-            "tp": round(tp, 8),
-        }
-
-    def _fallback_prices(self, side: str, price: float, atr: float) -> Dict:
-        if price <= 0:
-            return {"entry": 0.0, "sl": 0.0, "tp": 0.0, "confidence": 0.0, "reason": "prix invalide"}
-
-        entry = price
-        sl_dist = self._clamp_sl_dist(entry, entry * self._target_sl_price_pct(self.default_leverage), atr)
-        raw_tp_dist = entry * self._target_tp_price_pct(self.default_leverage)
-        tp_floor = max(entry * self.min_tp_pct, sl_dist * self.ratio_min, raw_tp_dist)
-        tp_cap = min(entry * self.max_tp_pct, sl_dist * self.ratio_max)
-        tp_dist = tp_floor if tp_cap < tp_floor else min(max(raw_tp_dist, tp_floor), tp_cap)
-        built = self._build_prices_from_distances(side, entry, sl_dist, tp_dist)
-        return {
-            "entry": built["entry"],
-            "sl": built["sl"],
-            "tp": built["tp"],
-            "confidence": 0.45,
-            "reason": "fallback technique pnl%",
-        }
+            return {"entry": round(entry, 8), "sl": round(entry + sl_dist, 8), "tp": round(entry - tp_dist, 8)}
+        return {"entry": 0.0, "sl": 0.0, "tp": 0.0}
 
     def _normalize(self, side: str, entry: float, sl: float, tp: float, atr: float, leverage: float) -> Optional[Dict]:
         if entry <= 0 or sl <= 0 or tp <= 0:
             return None
-
         side = (side or "").lower()
         if side == "buy":
             if not (sl < entry < tp):
@@ -117,10 +84,8 @@ class AgentScalper(BaseAgent):
             raw_tp_dist = entry - tp
         else:
             return None
-
         if raw_sl_dist <= 0:
             return None
-
         sl_dist = self._clamp_sl_dist(entry, raw_sl_dist, atr)
         target_tp_dist = entry * self._target_tp_price_pct(leverage)
         tp_floor = max(entry * self.min_tp_pct, sl_dist * self.ratio_min, target_tp_dist)
@@ -128,15 +93,7 @@ class AgentScalper(BaseAgent):
         tp_dist = tp_floor if tp_cap < tp_floor else min(max(raw_tp_dist, tp_floor), tp_cap)
         return self._build_prices_from_distances(side, entry, sl_dist, tp_dist)
 
-    def decide(
-        self,
-        symbol: str,
-        side: str,
-        technical: Dict,
-        regime: Dict,
-        consensus: Dict,
-        orderbook: Optional[Dict] = None,
-    ) -> Dict:
+    def decide(self, symbol: str, side: str, technical: Dict, regime: Dict, consensus: Dict, orderbook: Optional[Dict] = None) -> Dict:
         ind = technical.get("indicators", {}) if isinstance(technical, dict) else {}
         price = float(ind.get("price", 0) or technical.get("price", 0) or 0)
         atr = float(ind.get("atr", 0) or 0)
@@ -144,30 +101,73 @@ class AgentScalper(BaseAgent):
         volratio = float(ind.get("vol_ratio", ind.get("volratio", 1)) or 1)
         bbpos = float(ind.get("bb_position", 50) or 50)
         cons_conf = float(consensus.get("confidence", 0) or 0)
-
         ob = orderbook or {}
         spreadpct = float(ob.get("spread_pct", 0) or 0)
         is_liquid = bool(ob.get("is_liquid_enough", True))
         book_entry = float(ob.get("recommended_entry_price", price) or price)
 
         if price <= 0:
-            return {"entry": 0.0, "sl": 0.0, "tp": 0.0, "confidence": 0.0, "reason": "prix indisponible"}
+            return self._neutral_result("prix indisponible")
+
+        # Lecture features avancees depuis SharedMemory
+        features = {}
+        try:
+            if hasattr(self.memory, "get_features"):
+                features = self.memory.get_features(symbol) or {}
+        except Exception:
+            features = {}
+
+        slope_alignment          = str(features.get("slope_alignment", "unknown"))
+        micro_trend              = str(features.get("micro_trend", "unknown"))
+        vwap_distance_pct        = float(features.get("vwap_distance_pct", 0.0) or 0.0)
+        vol_state                = str(features.get("vol_state", "unknown"))
+        regime_persistence_score = float(features.get("regime_persistence_score", 0.0) or 0.0)
+        ob_imbalance_l5          = float(features.get("ob_imbalance_l5", 0.0) or 0.0)
+        ob_pressure_state        = str(features.get("ob_pressure_state", "unknown"))
+        markov_state             = str(features.get("markov_state", "unknown"))
+        markov_confidence        = float(features.get("markov_confidence", 0.0) or 0.0)
+        hmm_state                = str(features.get("hmm_state", "unknown"))
+        hmm_confidence           = float(features.get("hmm_confidence", 0.0) or 0.0)
+
+        # Garde-fous deterministes
+        side_lower = (side or "").lower()
+        if side_lower == "buy":
+            if slope_alignment == "bearish" and micro_trend == "bearish":
+                logger.info("SCALPER %s garde-fou feature_conflict_buy slope=%s micro=%s", symbol, slope_alignment, micro_trend)
+                return self._neutral_result("feature_conflict_buy")
+            if ob_pressure_state == "ask_dominant" and ob_imbalance_l5 < -0.15:
+                logger.info("SCALPER %s garde-fou orderbook_conflict_buy pressure=%s imb5=%.3f", symbol, ob_pressure_state, ob_imbalance_l5)
+                return self._neutral_result("orderbook_conflict_buy")
+        elif side_lower == "sell":
+            if slope_alignment == "bullish" and micro_trend == "bullish":
+                logger.info("SCALPER %s garde-fou feature_conflict_sell slope=%s micro=%s", symbol, slope_alignment, micro_trend)
+                return self._neutral_result("feature_conflict_sell")
+            if ob_pressure_state == "bid_dominant" and ob_imbalance_l5 > 0.15:
+                logger.info("SCALPER %s garde-fou orderbook_conflict_sell pressure=%s imb5=%.3f", symbol, ob_pressure_state, ob_imbalance_l5)
+                return self._neutral_result("orderbook_conflict_sell")
+
+        logger.info(
+            "SCALPER FEATURES %s side=%s slope=%s micro=%s vwap=%.4f vol=%s persist=%.2f ob=%.3f/%s markov=%s(%.2f) hmm=%s(%.2f)",
+            symbol, side_lower.upper(), slope_alignment, micro_trend, vwap_distance_pct,
+            vol_state, regime_persistence_score, ob_imbalance_l5, ob_pressure_state,
+            markov_state, markov_confidence, hmm_state, hmm_confidence,
+        )
 
         atr_pct = (atr / price * 100.0) if atr > 0 else 0.0
         tp_price_pct = self._target_tp_price_pct(self.default_leverage) * 100.0
         sl_price_pct = self._target_sl_price_pct(self.default_leverage) * 100.0
 
         system = (
-            "Tu es un agent scalper crypto autonome. Le side est imposé. "
-            "Tu dois proposer UNIQUEMENT des prix cohérents d'entrée, SL et TP. "
-            "Le TP et le SL doivent être pensés à partir d'objectifs de PnL (ROE) cibles. "
-            "Réponds UNIQUEMENT en JSON strict avec entryprice, slprice, tpprice, confidence, reason."
+            "Tu es un agent scalper crypto autonome. Le side est impose. "
+            "Tu dois proposer UNIQUEMENT des prix coherents d entree, SL et TP. "
+            "Le TP et le SL doivent etre penses a partir d objectifs de PnL (ROE) cibles. "
+            "Reponds UNIQUEMENT en JSON strict avec entryprice, slprice, tpprice, confidence, reason."
         )
-
-        user = "\n".join([            f"Symbole: {symbol}",
-            f"Side imposé: {side}",
+        user = "\n".join([
+            f"Symbole: {symbol}",
+            f"Side impose: {side}",
             f"Prix spot actuel: {price:.6f}",
-            f"Prix d'entrée suggéré orderbook: {book_entry:.6f}",
+            f"Prix entree suggere orderbook: {book_entry:.6f}",
             f"Confiance consensus: {cons_conf:.2f}",
             f"RSI: {rsi:.1f}",
             f"ATR: {atr:.6f} ({atr_pct:.2f}% du prix)",
@@ -175,14 +175,23 @@ class AgentScalper(BaseAgent):
             f"Position Bollinger: {bbpos:.0f}",
             f"Spread: {spreadpct:.3%}",
             f"Liquide: {is_liquid}",
-            f"Régime: trend={regime.get('trend', '?')} vol={regime.get('volatility', '?')} risk={regime.get('risk', '?')}",
-            f"Levier estimé: {self.default_leverage:.1f}x",
+            f"Regime: trend={regime.get('trend','?')} vol={regime.get('volatility','?')} risk={regime.get('risk','?')}",
+            f"Levier estime: {self.default_leverage:.1f}x",
             f"Objectif TP PnL: +{self.tp_pnl_pct*100:.2f}%",
             f"Objectif SL PnL: -{self.sl_pnl_pct*100:.2f}%",
-            f"Distance TP prix indicative: {tp_price_pct:.3f}% du prix d'entrée",
-            f"Distance SL prix indicative: {sl_price_pct:.3f}% du prix d'entrée",
-            "Scalp court terme: entrée proche du marché, SL crédible, TP court. Pas de texte hors JSON.",
-            'Exemple JSON: {"entryprice": 100.0, "slprice": 99.7333, "tpprice": 100.4, "confidence": 0.63, "reason": "scalp court terme"}',
+            f"Distance TP prix indicative: {tp_price_pct:.3f}% du prix entree",
+            f"Distance SL prix indicative: {sl_price_pct:.3f}% du prix entree",
+            f"Slope alignment: {slope_alignment}",
+            f"Micro trend: {micro_trend}",
+            f"VWAP distance: {vwap_distance_pct:.4%}",
+            f"Volatility state: {vol_state}",
+            f"Regime persistence: {regime_persistence_score:.2f}",
+            f"Orderbook imbalance L5: {ob_imbalance_l5:.3f}",
+            f"Orderbook pressure: {ob_pressure_state}",
+            f"Markov state: {markov_state} conf {markov_confidence:.2f}",
+            f"HMM state: {hmm_state} conf {hmm_confidence:.2f}",
+            "Scalp court terme: entree proche du marche, SL credible, TP court. Pas de texte hors JSON.",
+            '{"entryprice": 100.0, "slprice": 99.7333, "tpprice": 100.4, "confidence": 0.63, "reason": "scalp court terme"}',
         ])
 
         raw = None
@@ -190,21 +199,12 @@ class AgentScalper(BaseAgent):
             raw = self.llm(system, user, temperature=0.15, max_tokens=300) if hasattr(self, "llm") else self._llm(system, user, temperature=0.15, max_tokens=300)
         except Exception as e:
             logger.warning("SCALPER %s LLM error: %r", symbol, e)
+            return self._neutral_result("llm_error")
 
         parsed = self._safe_parse(raw)
         if not parsed:
-            result = self._fallback_prices(side, book_entry or price, atr)
-            logger.info(
-                "SCALPER %s FALLBACK %s entry=%.6f sl=%.6f tp=%.6f conf=%.2f %s",
-                symbol,
-                side.upper(),
-                result["entry"],
-                result["sl"],
-                result["tp"],
-                result["confidence"],
-                result["reason"],
-            )
-            return result
+            logger.info("SCALPER %s INVALID_JSON %s raw=%r", symbol, side.upper(), raw)
+            return self._neutral_result("llm_invalid_json")
 
         entry = float(parsed.get("entryprice") or parsed.get("entry") or book_entry or price)
         sl = float(parsed.get("slprice") or parsed.get("sl") or 0)
@@ -214,25 +214,11 @@ class AgentScalper(BaseAgent):
 
         norm = self._normalize(side=side, entry=entry, sl=sl, tp=tp, atr=atr, leverage=self.default_leverage)
         if not norm:
-            result = self._fallback_prices(side, book_entry or price, atr)
-            result["confidence"] = max(result["confidence"], min(confidence, 1.0))
-            result["reason"] = reason or "fallback après incohérence prix"
-            logger.info(
-                "SCALPER %s FALLBACK %s entry=%.6f sl=%.6f tp=%.6f conf=%.2f %s",
-                symbol,
-                side.upper(),
-                result["entry"],
-                result["sl"],
-                result["tp"],
-                result["confidence"],
-                result["reason"][:120],
-            )
-            return result
+            logger.info("SCALPER %s INVALID_PRICES %s entry=%.6f sl=%.6f tp=%.6f", symbol, side.upper(), entry, sl, tp)
+            return self._neutral_result("llm_invalid_prices")
 
         result = {
-            "entry": norm["entry"],
-            "sl": norm["sl"],
-            "tp": norm["tp"],
+            "entry": norm["entry"], "sl": norm["sl"], "tp": norm["tp"],
             "confidence": max(0.0, min(1.0, confidence)),
             "reason": reason or f"scalp {side}",
         }
@@ -244,26 +230,14 @@ class AgentScalper(BaseAgent):
 
         logger.info(
             "SCALPER %s ENTER %s entry=%.6f sl=%.6f tp=%.6f | pnl_tp=%.2f%% pnl_sl=%.2f%% conf=%.2f %s",
-            symbol,
-            side.upper(),
-            result["entry"],
-            result["sl"],
-            result["tp"],
-            roe_tp * 100,
-            roe_sl * 100,
-            result["confidence"],
-            result["reason"][:120],
+            symbol, side.upper(), result["entry"], result["sl"], result["tp"],
+            roe_tp * 100, roe_sl * 100, result["confidence"], result["reason"][:120],
         )
 
         try:
             if hasattr(self.memory, "add_signal"):
-                self.memory.add_signal(
-                    "agent_scalper",
-                    symbol=symbol,
-                    action="ENTER",
-                    confidence=result["confidence"],
-                    reason=result["reason"][:200],
-                )
+                self.memory.add_signal("agent_scalper", symbol=symbol, action="ENTER",
+                                       confidence=result["confidence"], reason=result["reason"][:200])
         except Exception:
             pass
 

@@ -8,6 +8,8 @@ import pandas as pd
 from typing import Dict, List, Optional
 from .base_agent import BaseAgent
 from memory.shared_memory import SharedMemory
+from agents.feature_engine import ohlcv_to_df, compute_price_features
+from agents.regime_engine import infer_markov_state, infer_hmm_state
 
 logger = logging.getLogger("sdm.technical")
 
@@ -23,9 +25,57 @@ class AgentTechnical(BaseAgent):
             return {}
 
         ind = self._compute_indicators(df)
+        advanced = self._compute_advanced_features(df)
+        ind.update({k: v for k, v in advanced.items() if k not in ind})
+
         result = self._interpret(symbol, ind)
-        self.memory.update_analysis(symbol, "technical", result)
+
+        try:
+            self.memory.update_analysis(symbol, "technical", result)
+        except Exception:
+            pass
+
+        try:
+            if hasattr(self.memory, "merge_features"):
+                self.memory.merge_features(symbol, advanced)
+        except Exception as e:
+            logger.warning("TECH %s merge_features error %r", symbol, e)
+
+        logger.info(
+            "TECH FEATURES %s slope5=%.5f slope20=%.5f slope50=%.5f align=%s vwapdist=%.4f micro=%s persist=%.2f/%s markov=%s(%.2f) hmm=%s(%.2f)",
+            symbol,
+            float(advanced.get("slope_5", 0.0) or 0.0),
+            float(advanced.get("slope_20", 0.0) or 0.0),
+            float(advanced.get("slope_50", 0.0) or 0.0),
+            advanced.get("slope_alignment", "?"),
+            float(advanced.get("vwap_distance_pct", 0.0) or 0.0),
+            advanced.get("micro_trend", "?"),
+            float(advanced.get("regime_persistence_score", 0.0) or 0.0),
+            advanced.get("regime_persistence_side", "?"),
+            advanced.get("markov_state", "?"),
+            float(advanced.get("markov_confidence", 0.0) or 0.0),
+            advanced.get("hmm_state", "?"),
+            float(advanced.get("hmm_confidence", 0.0) or 0.0),
+        )
+
         return result
+
+    def _compute_advanced_features(self, df: pd.DataFrame) -> Dict:
+        try:
+            feat_df = ohlcv_to_df(df) if not isinstance(df, pd.DataFrame) else df
+            if feat_df is None or feat_df.empty:
+                return {"features_valid": False}
+            price_features = compute_price_features(feat_df)
+            markov = infer_markov_state(feat_df["close"])
+            hmm = infer_hmm_state(feat_df["close"])
+            return {
+                **price_features,
+                **markov,
+                **hmm,
+            }
+        except Exception as e:
+            logger.warning("compute_advanced_features error: %r", e)
+            return {"features_valid": False}
 
     def _interpret(self, symbol: str, ind: Dict) -> Dict:
         system = (
