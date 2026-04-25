@@ -20,6 +20,7 @@ import logging
 import logging.handlers
 import math
 import os
+import threading
 import time
 from typing import Dict, List, Optional
 
@@ -108,7 +109,39 @@ BULL_BEAR_REFRESH_SEC = int(getattr(SETTINGS, "BULL_BEAR_REFRESH_SEC", 300))
 
 TRAIL_CHECK_SEC = int(getattr(SETTINGS, "TRAIL_CHECK_SEC", 60))
 TP_ARM_PCT = float(getattr(SETTINGS, "TP_ARM_PCT", 0.0060))
-TRAIL_DROP_PCT = float(getattr(SETTINGS, "TRAIL_DROP_PCT", 0.0025))
+TRAIL_DROP_PCT = float(getattr(SETTINGS, "TRAIL_DROP_PCT", 0.0025))  # laissé temporairement pour compat
+
+# Nouveau trailing natif à effet cliquet
+TRAIL_STEP_ROE = float(getattr(SETTINGS, "TRAIL_STEP_ROE", 0.0020))
+TRAIL_BREAKEVEN_ROE = float(getattr(SETTINGS, "TRAIL_BREAKEVEN_ROE", 0.0000))
+
+# Clamp de sécurité : 0 <= BREAKEVEN < TP_ARM - STEP
+TRAIL_BREAKEVEN_ROE = max(0.0, TRAIL_BREAKEVEN_ROE)
+_TRAIL_BE_MAX = max(0.0, TP_ARM_PCT - TRAIL_STEP_ROE - 1e-9)
+
+if TRAIL_BREAKEVEN_ROE > _TRAIL_BE_MAX:
+    logger.warning(
+        "TRAIL_BREAKEVEN_ROE clampé de %.4f%% à %.4f%% (contrainte: < TP_ARM_PCT - TRAIL_STEP_ROE)",
+        TRAIL_BREAKEVEN_ROE * 100.0,
+        _TRAIL_BE_MAX * 100.0,
+    )
+    TRAIL_BREAKEVEN_ROE = _TRAIL_BE_MAX
+
+    
+FREEZE_LOOKBACK_TRADES = int(getattr(SETTINGS, "FREEZE_LOOKBACK_TRADES", 5))
+FREEZE_MIN_TRADES = int(getattr(SETTINGS, "FREEZE_MIN_TRADES", 3))
+FREEZE_CONSEC_LOSSES = int(getattr(SETTINGS, "FREEZE_CONSEC_LOSSES", 2))
+FREEZE_BAD_COUNT = int(getattr(SETTINGS, "FREEZE_BAD_COUNT", 3))
+FREEZE_WINRATE_MAX = float(getattr(SETTINGS, "FREEZE_WINRATE_MAX", 0.34))
+FREEZE_PNL_SUM_MAX = float(getattr(SETTINGS, "FREEZE_PNL_SUM_MAX", -0.0040))
+FREEZE_SEC_SHORT = int(getattr(SETTINGS, "FREEZE_SEC_SHORT", 3600))
+FREEZE_SEC_LONG = int(getattr(SETTINGS, "FREEZE_SEC_LONG", 4 * 3600))
+
+DEFENSIVE_CUT_ENABLED = bool(getattr(SETTINGS, "DEFENSIVE_CUT_ENABLED", True))
+DEFENSIVE_REGIME_CUT_ON_TREND_CHANGE = bool(getattr(SETTINGS, "DEFENSIVE_REGIME_CUT_ON_TREND_CHANGE", True))
+DEFENSIVE_REGIME_CUT_ON_RISK_HIGH = bool(getattr(SETTINGS, "DEFENSIVE_REGIME_CUT_ON_RISK_HIGH", True))
+DEFENSIVE_CUT_MIN_AGE_SEC = int(getattr(SETTINGS, "DEFENSIVE_CUT_MIN_AGE_SEC", 45))
+DEFENSIVE_CUT_FLAT_PNL_MAX = float(getattr(SETTINGS, "DEFENSIVE_CUT_FLAT_PNL_MAX", 0.0015))
 
 
 def _consensus(bull: Dict, bear: Dict, technical: Dict) -> Dict:
@@ -164,11 +197,17 @@ class SalleDesMarchesV5:
         self.last_whales_ts = 0.0
         self.last_learn_ts = 0.0
         self.last_trail_ts = 0.0
-
+        
         self._trail_guards: Dict[str, Dict] = {}
+        self._trail_lock = threading.RLock()
+        self._stop_event = threading.Event()
+        self._trail_thread = None
+
         self._tick_decimals: Dict[str, int] = {}
         self._prev_open_positions: Dict[str, Dict] = {}
         self._exit_cooldowns: Dict[str, float] = {}
+        self._freeze_until: Dict[str, float] = {}
+        self._entry_regime_ctx: Dict[str, Dict] = {}
 
         if self.simulation and RESET_SIM_POSITIONS:
             self._reset_sim_positions()
@@ -182,6 +221,31 @@ class SalleDesMarchesV5:
             logger.info("SymbolSelector init: symboles actifs=%s", self.symbols)
         except Exception as e:
             logger.warning("SymbolSelector init error: %r", e)
+
+    def _start_trailing_task(self) -> None:
+        if self._trail_thread and self._trail_thread.is_alive():
+            return
+
+        self._trail_thread = threading.Thread(
+            target=self._trail_loop,
+            name="sdm-trailing-fast-task",
+            daemon=True,
+        )
+        self._trail_thread.start()
+        logger.info("TRAIL FAST TASK démarrée | period=%ss", TRAIL_CHECK_SEC)
+
+    def _trail_loop(self) -> None:
+        while not self._stop_event.is_set():
+            started = time.time()
+            try:
+                with self._trail_lock:
+                    self._monitor_trailing()
+            except Exception as e:
+                logger.warning("TRAIL FAST TASK error: %r", e)
+
+            elapsed = time.time() - started
+            sleep_for = max(0.05, TRAIL_CHECK_SEC - elapsed)
+            self._stop_event.wait(sleep_for)
 
     def _reset_sim_positions(self) -> None:
         try:
@@ -212,6 +276,7 @@ class SalleDesMarchesV5:
             if symbol not in current_open:
                 self._mark_trade_exit(symbol, "external_exit")
                 self._trail_guards.pop(symbol, None)
+                self._entry_regime_ctx.pop(symbol, None)
 
         self._prev_open_positions = dict(current_open)
 
@@ -250,6 +315,190 @@ class SalleDesMarchesV5:
         except Exception:
             return fallback
 
+    def _update_native_trailing_sl(
+        self,
+        symbol: str,
+        guard: Dict,
+        protected_roe: float,
+        current_price: float,
+    ) -> None:
+        """
+        Met à jour uniquement le SL natif Hyperliquid en mode cliquet.
+        Règle stricte:
+        - jamais d'annulation
+        - jamais de recréation
+        - modify only
+        - si le modify échoue, on logge et on ne touche à rien
+        """
+        try:
+            side = str(guard.get("side", "buy")).lower()
+            entry_raw = guard.get("entry", 0.0)
+            lev_raw = guard.get("leverage", MAX_LEVERAGE)
+
+            try:
+                entry = float(entry_raw or 0.0)
+            except Exception:
+                logger.warning(
+                    "TRAIL NATIVE SL %s %s: entry invalide %r",
+                    symbol,
+                    side,
+                    entry_raw,
+                )
+                return
+
+            try:
+                lev = float(lev_raw or MAX_LEVERAGE)
+            except Exception:
+                lev = MAX_LEVERAGE
+
+            try:
+                prot = float(protected_roe or 0.0)
+            except Exception:
+                logger.warning(
+                    "TRAIL NATIVE SL %s %s: protected_roe invalide %r",
+                    symbol,
+                    side,
+                    protected_roe,
+                )
+                return
+
+            try:
+                current_price = float(current_price or 0.0)
+            except Exception:
+                logger.warning(
+                    "TRAIL NATIVE SL %s %s: current_price invalide %r",
+                    symbol,
+                    side,
+                    current_price,
+                )
+                return
+
+            if side not in {"buy", "sell"}:
+                logger.warning(
+                    "TRAIL NATIVE SL %s: side invalide %r",
+                    symbol,
+                    side,
+                )
+                return
+
+            if entry <= 0 or prot <= 0.0 or current_price <= 0.0:
+                return
+
+            if lev <= 0:
+                lev = MAX_LEVERAGE
+
+            if side == "buy":
+                raw_sl = entry * (1.0 + prot / lev)
+                raw_sl = min(raw_sl, current_price)
+            else:
+                raw_sl = entry * (1.0 - prot / lev)
+                raw_sl = max(raw_sl, current_price)
+
+            target_sl_px = self._round_px(symbol, raw_sl)
+            if target_sl_px <= 0:
+                logger.warning(
+                    "TRAIL NATIVE SL %s %s: target_sl_px invalide %.8f",
+                    symbol,
+                    side,
+                    target_sl_px,
+                )
+                return
+
+            current_sl_raw = guard.get("native_sl_price", 0.0)
+            try:
+                current_sl_px = float(current_sl_raw or 0.0)
+            except Exception:
+                current_sl_px = 0.0
+
+            if current_sl_px > 0.0:
+                if side == "buy" and target_sl_px <= current_sl_px + 1e-12:
+                    return
+                if side == "sell" and target_sl_px >= current_sl_px - 1e-12:
+                    return
+
+            open_pos = self._get_open_positions()
+            pos = open_pos.get(str(symbol).upper()) or open_pos.get(symbol)
+            if not pos:
+                logger.warning(
+                    "TRAIL NATIVE SL %s %s: position introuvable",
+                    symbol,
+                    side,
+                )
+                return
+
+            qty_raw = pos.get("qty", 0.0)
+            try:
+                qty = abs(float(qty_raw or 0.0))
+            except Exception:
+                logger.warning(
+                    "TRAIL NATIVE SL %s %s: qty invalide %r (pos=%r)",
+                    symbol,
+                    side,
+                    qty_raw,
+                    pos,
+                )
+                return
+
+            if qty <= 0.0:
+                return
+
+            side_close = "sell" if side == "buy" else "buy"
+
+            sl_oid = guard.get("sl_oid")
+            if not sl_oid:
+                logger.warning(
+                    "TRAIL NATIVE SL %s %s: sl_oid absent du guard, aucun modify effectué",
+                    symbol,
+                    side,
+                )
+                return
+        
+            modified = bool(
+                self.exchange.modify_stop_trigger_order(
+                    order_id=str(sl_oid),
+                    symbol=symbol,
+                    side_close=side_close,
+                    qty=qty,
+                    trigger_price=target_sl_px,
+                )
+            )
+
+            if not modified:
+                logger.warning(
+                    "TRAIL NATIVE SL MODIFY FAILED %s %s oid=%s qty=%.6f target=%.4f",
+                    side.upper(),
+                    symbol,
+                    sl_oid,
+                    qty,
+                    target_sl_px,
+                )
+                return
+
+            logger.info(
+                "TRAIL NATIVE SL MODIFY %s %s qty=%.6f protected=%.3f%% -> SL=%.4f (oid=%s | entry=%.4f cur=%.4f lev=%.2f)",
+                side.upper(),
+                symbol,
+                qty,
+                prot * 100.0,
+                target_sl_px,
+                sl_oid,
+                entry,
+                current_price,
+                lev,
+            )
+
+            guard["native_sl_price"] = float(target_sl_px)
+            guard["last_protected_roe"] = float(prot)
+
+        except Exception as e:
+            logger.warning(
+                "TRAIL NATIVE SL guard error %s: %r (side=%s prot=%.4f%%)",
+                symbol,
+                e,
+                guard.get("side", "?"),
+                protected_roe * 100.0 if protected_roe is not None else -1.0,
+            )
+
     def _monitor_trailing(self) -> None:
         if self.simulation:
             return
@@ -270,7 +519,11 @@ class SalleDesMarchesV5:
                 continue
 
             price = self._get_current_price(symbol, entry)
-            pnl_brut = (price - entry) / entry if side == "buy" else (entry - price) / entry
+            pnl_brut = (
+                (price - entry) / entry
+                if side == "buy"
+                else (entry - price) / entry
+            )
             pnl_pct = pnl_brut * leverage
 
             if pnl_pct > guard["best_pnl_pct"]:
@@ -278,6 +531,7 @@ class SalleDesMarchesV5:
 
             best = guard["best_pnl_pct"]
 
+            # Armement du trailing
             if not guard["trail_armed"] and best >= tp_arm:
                 guard["trail_armed"] = True
                 logger.info(
@@ -287,58 +541,51 @@ class SalleDesMarchesV5:
                     tp_arm * 100,
                 )
 
-            reason = None
-            if guard["trail_armed"] and (best - pnl_pct) >= TRAIL_DROP_PCT:
-                reason = (
-                    f"TRAIL (ROE={pnl_pct*100:.3f}% "
-                    f"pic={best*100:.3f}% "
-                    f"recul={(best-pnl_pct)*100:.3f}%)"
+            # Calcul du ROE protégé (breakeven + crans)
+            protected_roe = 0.0
+            if guard["trail_armed"]:
+                if TRAIL_STEP_ROE > 0:
+                    n_steps = max(0, int((best - tp_arm) / TRAIL_STEP_ROE))
+                else:
+                    n_steps = 0
+
+                protected_roe = TRAIL_BREAKEVEN_ROE + n_steps * TRAIL_STEP_ROE
+
+                if protected_roe > best:
+                    protected_roe = best
+
+            last_protected = guard.get("last_protected_roe")
+
+            # On évite de spammer l'API si rien n'a changé
+            if (last_protected is None) or (protected_roe > float(last_protected) + 1e-9):
+                self._update_native_trailing_sl(
+                    symbol=symbol,
+                    guard=guard,
+                    protected_roe=protected_roe,
+                    current_price=price,
                 )
 
-            if reason:
-                logger.warning(
-                    "SORTIE TRAIL %s %s ROE=%.3f%% — %s",
-                    side.upper(),
-                    symbol,
-                    pnl_pct * 100,
-                    reason,
-                )
-                self._close_position_market(symbol, open_pos[symbol])
-                try:
-                    self.trader.cancel_all_tpsl(symbol)
-                except Exception as e:
-                    logger.warning("cancel_all_tpsl %s: %r", symbol, e)
-                try:
-                    self.trader.record_result(
-                        symbol=symbol,
-                        side=side,
-                        entry=entry,
-                        exit_price=price,
-                        reason=reason,
-                    )
-                except Exception:
-                    pass
-                self._trail_guards.pop(symbol, None)
-            else:
-                logger.info(
-                    "TRAIL %s %s ROE=%.3f%% best=%.3f%% armed=%s | TP_arm=%.2f%% lev=%.1fx brut=%.3f%%",
-                    side.upper(),
-                    symbol,
-                    pnl_pct * 100,
-                    best * 100,
-                    guard["trail_armed"],
-                    tp_arm * 100,
-                    leverage,
-                    pnl_brut * 100,
-                )
-
+            logger.info(
+                "TRAIL %s %s ROE=%.3f%% best=%.3f%% protected=%.3f%% armed=%s | TP_arm=%.2f%% lev=%.1fx brut=%.3f%%",
+                side.upper(),
+                symbol,
+                pnl_pct * 100,
+                best * 100,
+                protected_roe * 100,
+                guard["trail_armed"],
+                tp_arm * 100,
+                leverage,
+                pnl_brut * 100,
+            )
+            
     def _register_trail_guard(
         self,
         symbol: str,
         side: str,
         entry: float,
         leverage: float,
-        scalper_prices: Optional[Dict] = None,
+        scalper_prices: Optional[Dict],
+        sl_oid: Optional[int] = None,
     ) -> None:
         tp_arm = TP_ARM_PCT
         raw_tp = None
@@ -348,7 +595,7 @@ class SalleDesMarchesV5:
                 raw_tp = scalper_prices.get("pnl_tp")
                 raw_tp_f = float(raw_tp or 0)
                 if raw_tp_f > 0:
-                    tp_arm = (raw_tp_f / 100.0) * leverage
+                    tp_arm = raw_tp_f / 100.0 / max(1.0, leverage)
                 logger.info(
                     "TRAIL INPUT %s | raw_tp=%s lev=%.1fx -> tp_arm=%.4f",
                     symbol,
@@ -365,11 +612,17 @@ class SalleDesMarchesV5:
 
         self._trail_guards[symbol] = {
             "side": side,
-            "entry": entry,
+            "entry": float(entry),
             "leverage": float(leverage),
-            "tp_arm": tp_arm,
+            "tp_arm": float(tp_arm),
             "best_pnl_pct": 0.0,
             "trail_armed": False,
+            "sl_oid": sl_oid,
+
+            # Trailing natif cliquet
+            "native_sl_price": 0.0,
+            "last_protected_roe": None,
+            "breakeven_moved": False,
         }
 
         logger.info(
@@ -380,6 +633,93 @@ class SalleDesMarchesV5:
             leverage,
             tp_arm * 100,
         )
+        
+    def _recent_symbol_trades(self, symbol: str, lookback: int = FREEZE_LOOKBACK_TRADES) -> List[Dict]:
+        try:
+            trades = self.memory.get_recent_trades(max(lookback * 3, 20)) or []
+        except Exception:
+            trades = self.memory.get("trade_history", [])[-max(lookback * 3, 20):]
+
+        out = [t for t in trades if str(t.get("symbol", "")).upper() == symbol.upper()]
+        return out[-lookback:]
+    
+    def _freeze_symbol(self, symbol: str, seconds: int, cause: str, stats: Optional[Dict] = None) -> None:
+        now = time.time()
+        until = now + max(60, int(seconds))
+        prev = self._freeze_until.get(symbol, 0.0)
+
+        if until <= prev:
+            return
+
+        self._freeze_until[symbol] = until
+        remain = int(until - now)
+
+        if stats:
+            logger.warning(
+                "FREEZE %s %ds cause=%s pnl=%.4f count=%s winrate=%.2f consec=%s",
+                symbol,
+                remain,
+                cause,
+                float(stats.get("pnl_sum", 0.0) or 0.0),
+                stats.get("count_str", "?"),
+                float(stats.get("winrate", 0.0) or 0.0),
+                int(stats.get("consec_losses", 0) or 0),
+            )
+        else:
+            logger.warning("FREEZE %s %ds cause=%s", symbol, remain, cause)
+
+    def _assess_symbol_penalty(self, symbol: str) -> Optional[Dict]:
+        recent = self._recent_symbol_trades(symbol, FREEZE_LOOKBACK_TRADES)
+        if len(recent) < FREEZE_MIN_TRADES:
+            return None
+
+        pnls = [float(t.get("pnl", 0.0) or 0.0) for t in recent]
+        losses = [p for p in pnls if p <= 0]
+        wins = [p for p in pnls if p > 0]
+
+        consec_losses = 0
+        for p in reversed(pnls):
+            if p <= 0:
+                consec_losses += 1
+            else:
+                break
+
+        pnl_sum = sum(pnls)
+        winrate = len(wins) / max(1, len(pnls))
+        bad_count = len(losses)
+
+        learner_bad = False
+        try:
+            regime = self.memory.get_regime() or {}
+            regime_key = f"{regime.get('trend', 'range')}_{regime.get('volatility', 'medium')}"
+            learner_profile = self.memory.get_scalper_profile(symbol, regime_key) or {}
+            lp_samples = int(learner_profile.get("samples", 0) or 0)
+            lp_avg = float(learner_profile.get("avg_pnl", 0.0) or 0.0)
+            lp_wr = float(learner_profile.get("winrate", 0.0) or 0.0)
+            learner_bad = lp_samples >= 3 and lp_avg < 0 and lp_wr <= 0.40
+        except Exception:
+            pass
+
+        short_freeze = consec_losses >= FREEZE_CONSEC_LOSSES
+        long_freeze = (
+            bad_count >= FREEZE_BAD_COUNT
+            and winrate <= FREEZE_WINRATE_MAX
+            and pnl_sum <= FREEZE_PNL_SUM_MAX
+        ) or learner_bad
+
+        if not short_freeze and not long_freeze:
+            return None
+
+        return {
+            "freeze_sec": FREEZE_SEC_LONG if long_freeze else FREEZE_SEC_SHORT,
+            "cause": "losses_recent_long" if long_freeze else "losses_recent_short",
+            "pnl_sum": pnl_sum,
+            "winrate": winrate,
+            "consec_losses": consec_losses,
+            "bad_count": bad_count,
+            "count_str": f"{bad_count}/{len(pnls)}",
+            "recent": pnls,
+        }
 
     def _extract_volratio(self, tech: Dict) -> float:
         ind = tech.get("indicators", {}) if isinstance(tech, dict) else {}
@@ -400,6 +740,21 @@ class SalleDesMarchesV5:
                 return f"position déjà ouverte dans le même sens ({existing_side})"
 
         now = time.time()
+
+        freeze_ts = self._freeze_until.get(symbol)
+        if freeze_ts is not None and now < freeze_ts:
+            return f"freeze symbole actif ({int(freeze_ts - now)}s)"
+
+        penalty = self._assess_symbol_penalty(symbol)
+        if penalty:
+            self._freeze_symbol(
+                symbol,
+                penalty["freeze_sec"],
+                penalty["cause"],
+                stats=penalty,
+            )
+            return f"freeze symbole {penalty['cause']} ({penalty['count_str']} pnl={penalty['pnl_sum']:.4f})"
+
         last = self.last_entry_ts.get(symbol)
         if last is not None and (now - last) < COOLDOWN_SEC and not existing:
             return f"cooldown actif ({int(COOLDOWN_SEC - (now - last))}s)"
@@ -455,17 +810,37 @@ class SalleDesMarchesV5:
     def _round_px(self, symbol: str, px: float) -> float:
         return round(float(px), self._get_tick_decimals(symbol))
 
+    def _get_symbol_risk_factor(self, symbol: str) -> float:
+        """
+        Lit le risk_factor appris par le Learner pour le symbole
+        dans le régime courant.
+        """
+        try:
+            regime = self.memory.get_regime() or {}
+            regime_key = f"{regime.get('trend', 'range')}_{regime.get('volatility', 'medium')}"
+            profile = self.memory.get_scalper_profile(symbol, regime_key) or {}
+            rf = float(profile.get("risk_factor", 1.0) or 1.0)
+            return max(0.50, min(1.25, rf))
+        except Exception as e:
+            logger.warning("RISK FACTOR %s lecture impossible: %r", symbol, e)
+            return 1.0
+
     def _compute_position_size(self, symbol: str, entry: float, sl: float) -> float:
         equity = self._get_account_value_usdt()
         if equity <= 0 or entry <= 0 or sl <= 0 or entry == sl:
             return 0.0
 
-        risk_usdt = max(1.0, equity * RISK_PER_TRADE_PCT)
+        risk_factor = self._get_symbol_risk_factor(symbol)
+        effective_risk_pct = RISK_PER_TRADE_PCT * risk_factor
+        effective_risk_pct = max(0.0025, min(0.02, effective_risk_pct))
+
+        risk_usdt = max(1.0, equity * effective_risk_pct)
         diff = abs(entry - sl)
         if diff <= 0:
             return 0.0
 
         qty_raw = risk_usdt / diff
+
         max_notional = equity * MAX_NOTIONAL_PCT
         if qty_raw * entry > max_notional:
             qty_raw = max_notional / entry
@@ -473,10 +848,14 @@ class SalleDesMarchesV5:
         qty = max(0.0, round(qty_raw, 6))
         margin = qty * entry / MAX_LEVERAGE
         equity_est = equity
+
         logger.info(
-            "SIZING %s | equity=%.2f risk=%.2f diff=%.5f => qty=%.6f notional=%.2f margin=%.2f (%.1f%%)",
+            "SIZING %s | equity=%.2f base_risk=%.2f%% factor=%.2f eff_risk=%.2f%% risk_usdt=%.2f diff=%.5f => qty=%.6f notional=%.2f margin=%.2f (%.1f%%)",
             symbol,
             equity,
+            RISK_PER_TRADE_PCT * 100.0,
+            risk_factor,
+            effective_risk_pct * 100.0,
             risk_usdt,
             diff,
             qty,
@@ -486,12 +865,20 @@ class SalleDesMarchesV5:
         )
         return qty
 
-    def _place_tpsl(self, symbol: str, side: str, qty: float, tp: float, sl: float) -> None:
+    def _place_tpsl(self, symbol: str, side: str, qty: float, tp: float, sl: float) -> Optional[Dict]:
         try:
             res = self.exchange.place_tpsl_native(symbol, side, qty, 0.0, tp, sl)
-            logger.info("[LIVE] TP/SL attachés %s | tp=%.4f sl=%.4f resp=%s", symbol, tp, sl, res)
+            logger.info(
+                "[LIVE] TP/SL attachés %s | tp=%.4f sl=%.4f resp=%s",
+                symbol,
+                tp,
+                sl,
+                res,
+            )
+            return res
         except Exception as e:
             logger.warning("[LIVE] TP/SL ECHEC %s: %r", symbol, e)
+        return None
 
     def _recalc_tpsl_from_fill(
         self,
@@ -617,8 +1004,19 @@ class SalleDesMarchesV5:
             fill_price=fill_price,
         )
 
-        self._place_tpsl(symbol, side, qty, adj_tp, adj_sl)
-        self._register_trail_guard(symbol, side, fill_price, leverage, scalper_prices)
+        tpsl_res = self._place_tpsl(symbol, side, qty, adj_tp, adj_sl)
+        sl_oid = None
+        if isinstance(tpsl_res, dict):
+            sl_oid = tpsl_res.get("sl_oid") or None
+
+        self._register_trail_guard(
+            symbol,
+            side,
+            fill_price,
+            leverage,
+            scalper_prices,
+            sl_oid=sl_oid,
+        )
 
         return {
             "order": res,
@@ -816,6 +1214,8 @@ class SalleDesMarchesV5:
         logger.info("Logs fichier: logs/sdm.log (rotation 10Mo × 5)")
         logger.info("Pipeline V5.9 active: FeatureEngine + RegimeEngine")
 
+        self._start_trailing_task()
+
         while True:
             t0 = time.time()
 
@@ -845,13 +1245,6 @@ class SalleDesMarchesV5:
                 }
 
             self._store_regime(regime)
-
-            if (t0 - self.last_trail_ts) >= TRAIL_CHECK_SEC:
-                try:
-                    self._monitor_trailing()
-                except Exception as e:
-                    logger.warning("_monitor_trailing error: %r", e)
-                self.last_trail_ts = t0
 
             open_positions = self._get_open_positions()
             self._sync_manual_closures(open_positions)
@@ -938,7 +1331,16 @@ class SalleDesMarchesV5:
                             logger.info("SKIP %s — %s", symbol, skip_reason)
                         continue
 
-                    prices = self.scalper.decide(symbol, side, tech, symbol_regime, cons)
+                    effective_leverage = MAX_LEVERAGE
+                    prices = self.scalper.decide(
+                        symbol,
+                        side,
+                        tech,
+                        symbol_regime,
+                        cons,
+                        orderbook=snapshot,
+                        leverage=effective_leverage,
+                    )
                     entry = self._round_px(symbol, float(prices.get("entry", 0)))
                     sl = self._round_px(symbol, float(prices.get("sl", 0)))
                     tp = self._round_px(symbol, float(prices.get("tp", 0)))
@@ -963,6 +1365,12 @@ class SalleDesMarchesV5:
                             "sim": True,
                             "reason": reason[:200],
                         })
+                        self._entry_regime_ctx[symbol] = {
+                            "ts": time.time(),
+                            "trend": str(symbol_regime.get("trend", "range")),
+                            "volatility": str(symbol_regime.get("volatility", "medium")),
+                            "risk": str(symbol_regime.get("risk", "medium")),
+                        }
                         stats["entered"] += 1
                         self.last_entry_ts[symbol] = time.time()
                         continue
@@ -993,6 +1401,12 @@ class SalleDesMarchesV5:
                         "sim": False,
                         "reason": reason[:200],
                     })
+                    self._entry_regime_ctx[symbol] = {
+                        "ts": time.time(),
+                        "trend": str(symbol_regime.get("trend", "range")),
+                        "volatility": str(symbol_regime.get("volatility", "medium")),
+                        "risk": str(symbol_regime.get("risk", "medium")),
+                    }
                     logger.info(
                         "[LIVE] ENTER %s %s | entry=%.4f sl=%.4f tp=%.4f | %s",
                         side.upper(), symbol, fill_price, adj_sl, adj_tp, reason[:120]

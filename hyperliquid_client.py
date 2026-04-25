@@ -6,6 +6,8 @@ Les méthodes publiques (Info) fonctionnent sans wallet.
 Les méthodes privées (Exchange) nécessitent un wallet configuré.
 """
 
+from __future__ import annotations
+
 import json
 import logging
 import math
@@ -55,8 +57,8 @@ class HyperliquidClient:
             self._init_exchange(key, account_address=account_addr)
 
         self._meta_cache: dict | None = None
-        self._meta_cache_time: float = 0
-        self._META_CACHE_TTL = 300
+        self._meta_cache_time: float = 0.0
+        self._META_CACHE_TTL = 300.0
 
         net_str = "TESTNET" if self._testnet else "MAINNET"
         auth_str = "authentifié" if self.exchange else "public uniquement"
@@ -66,15 +68,19 @@ class HyperliquidClient:
         if not os.path.isfile(config_path):
             logger.debug("Fichier config wallet introuvable: %s", config_path)
             return None, None
+
         try:
             with open(config_path, "r", encoding="utf-8") as f:
                 config = json.load(f)
+
             key = config.get("private_key") or config.get("wallet_key") or config.get("key")
             account = config.get("account_address") or config.get("vault_address")
+
             if key:
                 logger.info("Clé wallet chargée depuis %s", config_path)
             if account:
                 logger.info("Compte maître: %s...%s", account[:6], account[-4:])
+
             return key, account
         except (json.JSONDecodeError, OSError) as e:
             logger.warning("Erreur lecture config wallet %s: %s", config_path, e)
@@ -88,12 +94,14 @@ class HyperliquidClient:
             self.wallet = eth_account.Account.from_key(private_key)
             self._wallet_address = account_address or self.wallet.address
             _empty_spot = {"universe": [], "tokens": []}
+
             self.exchange = Exchange(
                 self.wallet,
                 self._api_url,
                 account_address=account_address,
                 spot_meta=_empty_spot,
             )
+
             logger.info(
                 "Exchange client initialisé — wallet %s...%s",
                 self._wallet_address[:6],
@@ -103,6 +111,7 @@ class HyperliquidClient:
             logger.error("Échec initialisation Exchange: %s", e)
             self.exchange = None
             self.wallet = None
+            self._wallet_address = None
 
     def _require_exchange(self) -> None:
         if self.exchange is None:
@@ -165,7 +174,7 @@ class HyperliquidClient:
         universe = self.get_universe()
         for u in universe:
             if u.get("name") == coin:
-                return u.get("szDecimals", 3)
+                return int(u.get("szDecimals", 3))
         return 3
 
     def _get_asset_index(self, coin: str) -> int:
@@ -304,24 +313,29 @@ class HyperliquidClient:
         for ap in state.get("assetPositions", []):
             pos = ap.get("position", {})
             pos_coin = pos.get("coin", "")
-            if coin and pos_coin != coin:
+            if coin and str(pos_coin).upper() != str(coin).upper():
                 continue
-            szi = float(pos.get("szi", 0))
+
+            szi = float(pos.get("szi", 0) or 0)
             if szi == 0:
                 continue
+
+            leverage_raw = pos.get("leverage", 1)
+            leverage = float(
+                leverage_raw.get("value", 1)
+                if isinstance(leverage_raw, dict)
+                else leverage_raw
+            )
+
             positions.append(
                 {
                     "coin": pos_coin,
                     "szi": szi,
                     "size": abs(szi),
                     "side": "long" if szi > 0 else "short",
-                    "entry_px": float(pos.get("entryPx", 0)),
-                    "leverage": float(
-                        pos.get("leverage", {}).get("value", 1)
-                        if isinstance(pos.get("leverage"), dict)
-                        else pos.get("leverage", 1)
-                    ),
-                    "unrealized_pnl": float(pos.get("unrealizedPnl", 0)),
+                    "entry_px": float(pos.get("entryPx", 0) or 0),
+                    "leverage": leverage,
+                    "unrealized_pnl": float(pos.get("unrealizedPnl", 0) or 0),
                     "liquidation_px": float(pos.get("liquidationPx", 0) or 0),
                 }
             )
@@ -337,18 +351,44 @@ class HyperliquidClient:
         result = []
         for o in orders:
             o_coin = o.get("coin", "")
-            if coin and o_coin != coin:
+            if coin and str(o_coin).upper() != str(coin).upper():
                 continue
+
             side_raw = o.get("side", "")
             side = "buy" if side_raw == "B" else "sell"
+
+            order_type = o.get("orderType", o.get("order_type", {}))
+            trigger_px_raw = (
+                o.get("triggerPx")
+                or o.get("trigger_px")
+                or o.get("triggerPrice")
+            )
+
+            reduce_only_raw = (
+                o.get("reduceOnly")
+                if "reduceOnly" in o
+                else o.get("reduce_only", o.get("reduceonly", False))
+            )
+
+            try:
+                trigger_px = float(trigger_px_raw) if trigger_px_raw is not None else None
+            except Exception:
+                trigger_px = None
+
             result.append(
                 {
                     "coin": o_coin,
                     "oid": o.get("oid"),
                     "side": side,
-                    "sz": float(o.get("sz", 0)),
-                    "limit_px": float(o.get("limitPx", 0)),
+                    "sz": float(o.get("sz", 0) or 0),
+                    "limit_px": float(o.get("limitPx", 0) or 0),
                     "timestamp": o.get("timestamp", 0),
+                    "orderType": order_type,
+                    "order_type": order_type,
+                    "triggerPx": trigger_px,
+                    "reduceOnly": bool(reduce_only_raw),
+                    "reduce_only": bool(reduce_only_raw),
+                    "raw": o,
                 }
             )
         return result
@@ -363,17 +403,19 @@ class HyperliquidClient:
         result = []
         for f in fills:
             f_coin = f.get("coin", "")
-            if coin and f_coin != coin:
+            if coin and str(f_coin).upper() != str(coin).upper():
                 continue
+
             side_raw = f.get("side", "")
             side = "buy" if side_raw == "B" else "sell"
+
             result.append(
                 {
                     "coin": f_coin,
                     "side": side,
-                    "sz": float(f.get("sz", 0)),
-                    "px": float(f.get("px", 0)),
-                    "closed_pnl": float(f.get("closedPnl", 0)),
+                    "sz": float(f.get("sz", 0) or 0),
+                    "px": float(f.get("px", 0) or 0),
+                    "closed_pnl": float(f.get("closedPnl", 0) or 0),
                     "fee": float(f.get("fee", 0) or 0),
                     "start_position": float(f.get("startPosition", 0) or 0),
                     "dir": f.get("dir", ""),
@@ -384,7 +426,12 @@ class HyperliquidClient:
             )
         return result[:limit]
 
-    def get_recent_closed_trade(self, coin: str, since_ms: int, max_wait_sec: float = 5.0) -> dict | None:
+    def get_recent_closed_trade(
+        self,
+        coin: str,
+        since_ms: int,
+        max_wait_sec: float = 5.0,
+    ) -> dict | None:
         """
         Attend brièvement qu'un fill de clôture apparaisse pour `coin`,
         puis retourne le plus récent fill avec closed_pnl != 0 ou réduction de position.
@@ -403,9 +450,11 @@ class HyperliquidClient:
             for f in fills:
                 if int(f.get("time", 0) or 0) < int(since_ms):
                     continue
+
                 start_pos = abs(float(f.get("start_position", 0) or 0))
                 fill_sz = abs(float(f.get("sz", 0) or 0))
                 closed_pnl = float(f.get("closed_pnl", 0) or 0)
+
                 is_closing = closed_pnl != 0.0 or (start_pos > 0 and fill_sz <= start_pos)
                 if is_closing:
                     candidates.append(f)
@@ -431,13 +480,14 @@ class HyperliquidClient:
         self._require_exchange()
 
         sz_decimals = self.get_sz_decimals(coin)
-        sz_before = sz
-        sz = math.floor(sz * 10**sz_decimals) / 10**sz_decimals
+        sz_before = float(sz)
+        sz = math.floor(float(sz) * 10**sz_decimals) / 10**sz_decimals
         if sz <= 0:
             raise HyperliquidClientError(f"Taille invalide après arrondi: {sz}")
 
-        limit_px = self.format_price(limit_px, sz_decimals)
+        limit_px = self.format_price(float(limit_px), sz_decimals)
         notional = sz * limit_px
+
         logger.debug(
             "place_order(%s): sz_in=%.6f -> sz=%.6f, px=%.4f, notional=%.2f, szDec=%d, tif=%s",
             coin,
@@ -477,14 +527,16 @@ class HyperliquidClient:
 
         bulk = []
         skipped = 0
+
         for o in orders:
             coin = o["coin"]
             sz_decimals = self.get_sz_decimals(coin)
-            sz = math.floor(o["sz"] * 10**sz_decimals) / 10**sz_decimals
+            sz = math.floor(float(o["sz"]) * 10**sz_decimals) / 10**sz_decimals
             if sz <= 0:
                 skipped += 1
                 continue
-            limit_px = self.format_price(o["limit_px"], sz_decimals)
+
+            limit_px = self.format_price(float(o["limit_px"]), sz_decimals)
             notional = sz * limit_px
             if notional < 10.0 and not o.get("reduce_only", False):
                 logger.warning(
@@ -497,6 +549,7 @@ class HyperliquidClient:
                 )
                 skipped += 1
                 continue
+
             tif = o.get("tif", "Alo")
             bulk.append(
                 {
@@ -531,6 +584,76 @@ class HyperliquidClient:
             logger.warning("Erreur cancel_order(%s, %d): %s", coin, oid, e)
             return False
 
+    def cancel(self, coin: str, oid: int) -> bool:
+        return self.cancel_order(coin, oid)
+
+    def modify_order(
+        self,
+        coin: str,
+        oid: int,
+        is_buy: bool,
+        sz: float,
+        trigger_px: float,
+        *,
+        order_type: str = "sl",
+        reduce_only: bool = True,
+    ) -> bool:
+        self._require_exchange()
+
+        try:
+            sz_decimals = self.get_sz_decimals(coin)
+            sz = math.floor(float(sz) * 10**sz_decimals) / 10**sz_decimals
+            if sz <= 0:
+                return False
+
+            trigger_px = self.format_price(float(trigger_px), sz_decimals)
+
+            trigger_order_type = {
+                "trigger": {
+                    "isMarket": True,
+                    "triggerPx": float(trigger_px),
+                    "tpsl": str(order_type),
+                }
+            }
+
+            if hasattr(self.exchange, "modify_order"):
+                self.exchange.modify_order(
+                    oid=int(oid),
+                    name=coin,
+                    is_buy=bool(is_buy),
+                    sz=float(sz),
+                    limit_px=float(trigger_px),
+                    order_type=trigger_order_type,
+                    reduce_only=bool(reduce_only),
+                )
+                return True
+
+            if hasattr(self.exchange, "modify"):
+                order = {
+                    "coin": coin,
+                    "is_buy": bool(is_buy),
+                    "sz": float(sz),
+                    "limit_px": float(trigger_px),
+                    "order_type": trigger_order_type,
+                    "reduce_only": bool(reduce_only),
+                }
+                self.exchange.modify(int(oid), order)
+                return True
+
+            raise HyperliquidClientError(
+                "Aucune méthode modify/modify_order disponible sur exchange"
+            )
+
+        except Exception as e:
+            logger.warning(
+                "Erreur modify_order(%s, %d, %s): %s",
+                coin,
+                oid,
+                trigger_px,
+                e,
+            )
+            return False
+    
     def cancel_all_orders(self, coin: str | None = None) -> int:
         self._require_exchange()
         try:
@@ -550,7 +673,6 @@ class HyperliquidClient:
             result = self.exchange.market_close(coin)
         except Exception as e:
             raise HyperliquidClientError(f"Erreur market_close({coin}): {e}") from e
-
         return self._parse_order_response(result)
 
     def update_leverage(self, coin: str, leverage: int, is_cross: bool = True) -> bool:
@@ -571,12 +693,27 @@ class HyperliquidClient:
         except Exception as e:
             raise HyperliquidClientError(f"Erreur get_account_value: {e}") from e
 
+    def place_sl_only(
+        self,
+        coin: str,
+        is_long: bool,
+        sz: float,
+        sl_price: float,
+    ) -> dict:
+        return self.place_position_tpsl(
+            coin=coin,
+            is_long=is_long,
+            sz=sz,
+            tp_price=None,
+            sl_price=sl_price,
+        )
+
     def place_position_tpsl(
         self,
         coin: str,
         is_long: bool,
         sz: float,
-        tp_price: float,
+        tp_price: float | None,
         sl_price: float,
     ) -> dict:
         self._require_exchange()
@@ -586,43 +723,55 @@ class HyperliquidClient:
         if sz <= 0:
             raise HyperliquidClientError(f"Taille TPSL invalide: {sz}")
 
-        tp_price = self.format_price(float(tp_price), sz_decimals)
         sl_price = self.format_price(float(sl_price), sz_decimals)
+        tp_price_fmt = None if tp_price is None else self.format_price(float(tp_price), sz_decimals)
+
         asset_index = self._get_asset_index(coin)
         exit_is_buy = not is_long
 
-        action = {
-            "type": "order",
-            "orders": [
+        orders = []
+        order_kinds = []
+
+        if tp_price_fmt is not None and tp_price_fmt > 0:
+            orders.append(
                 {
                     "a": asset_index,
                     "b": exit_is_buy,
-                    "p": str(tp_price),
+                    "p": str(tp_price_fmt),
                     "s": str(sz),
                     "r": True,
                     "t": {
                         "trigger": {
                             "isMarket": True,
-                            "triggerPx": str(tp_price),
+                            "triggerPx": str(tp_price_fmt),
                             "tpsl": "tp",
                         },
                     },
-                },
-                {
-                    "a": asset_index,
-                    "b": exit_is_buy,
-                    "p": str(sl_price),
-                    "s": str(sz),
-                    "r": True,
-                    "t": {
-                        "trigger": {
-                            "isMarket": True,
-                            "triggerPx": str(sl_price),
-                            "tpsl": "sl",
-                        },
+                }
+            )
+            order_kinds.append("tp")
+
+        orders.append(
+            {
+                "a": asset_index,
+                "b": exit_is_buy,
+                "p": str(sl_price),
+                "s": str(sz),
+                "r": True,
+                "t": {
+                    "trigger": {
+                        "isMarket": True,
+                        "triggerPx": str(sl_price),
+                        "tpsl": "sl",
                     },
                 },
-            ],
+            }
+        )
+        order_kinds.append("sl")
+
+        action = {
+            "type": "order",
+            "orders": orders,
             "grouping": "positionTpsl",
         }
 
@@ -632,58 +781,163 @@ class HyperliquidClient:
             if method_name in ("post_action", "_post_action") and callable(method):
                 try:
                     logger.info(
-                        "Envoi TPSL natif positionTpsl %s sz=%.6f tp=%.6f sl=%.6f",
-                        coin, sz, tp_price, sl_price
+                        "Envoi TPSL natif positionTpsl %s sz=%.6f tp=%s sl=%.6f",
+                        coin,
+                        sz,
+                        f"{tp_price_fmt:.6f}" if tp_price_fmt is not None else "None",
+                        sl_price,
                     )
-                    return method(action)
+                    result = method(action)
+                    return self._parse_position_tpsl_response(
+                        result,
+                        order_kinds,
+                        grouping="positionTpsl",
+                    )
                 except Exception as e:
                     logger.warning("Échec %s pour positionTpsl: %s", method_name, e)
 
             if method_name == "bulk_orders" and callable(method):
                 try:
                     logger.info(
-                        "Fallback bulk_orders TP/SL %s sz=%.6f tp=%.6f sl=%.6f",
-                        coin, sz, tp_price, sl_price
+                        "Fallback bulk_orders TP/SL %s sz=%.6f tp=%s sl=%.6f",
+                        coin,
+                        sz,
+                        f"{tp_price_fmt:.6f}" if tp_price_fmt is not None else "None",
+                        sl_price,
                     )
-                    result = method(
-                        [
+
+                    fallback_orders = []
+                    if tp_price_fmt is not None and tp_price_fmt > 0:
+                        fallback_orders.append(
                             {
                                 "coin": coin,
                                 "is_buy": exit_is_buy,
                                 "sz": sz,
-                                "limit_px": tp_price,
+                                "limit_px": tp_price_fmt,
                                 "order_type": {
                                     "trigger": {
                                         "isMarket": True,
-                                        "triggerPx": tp_price,
+                                        "triggerPx": tp_price_fmt,
                                         "tpsl": "tp",
                                     }
                                 },
                                 "reduce_only": True,
+                            }
+                        )
+
+                    fallback_orders.append(
+                        {
+                            "coin": coin,
+                            "is_buy": exit_is_buy,
+                            "sz": sz,
+                            "limit_px": sl_price,
+                            "order_type": {
+                                "trigger": {
+                                    "isMarket": True,
+                                    "triggerPx": sl_price,
+                                    "tpsl": "sl",
+                                }
                             },
-                            {
-                                "coin": coin,
-                                "is_buy": exit_is_buy,
-                                "sz": sz,
-                                "limit_px": sl_price,
-                                "order_type": {
-                                    "trigger": {
-                                        "isMarket": True,
-                                        "triggerPx": sl_price,
-                                        "tpsl": "sl",
-                                    }
-                                },
-                                "reduce_only": True,
-                            },
-                        ]
+                            "reduce_only": True,
+                        }
                     )
-                    return {"status": "ok", "response": result, "grouping": "fallback"}
+
+                    result = method(fallback_orders)
+                    wrapped = {"status": "ok", "response": result, "grouping": "fallback"}
+                    return self._parse_position_tpsl_response(
+                        wrapped,
+                        order_kinds,
+                        grouping="fallback",
+                    )
                 except Exception as e:
                     logger.warning("Échec fallback bulk_orders TPSL: %s", e)
 
         raise HyperliquidClientError(
             "Aucune primitive SDK disponible pour envoyer les TP/SL natifs"
         )
+
+    def _parse_position_tpsl_response(
+        self,
+        raw_result: dict,
+        order_kinds: list[str],
+        grouping: str,
+    ) -> dict:
+        if not isinstance(raw_result, dict):
+            return {
+                "status": "ok",
+                "grouping": grouping,
+                "tp_oid": None,
+                "sl_oid": None,
+                "orders": [],
+                "raw": raw_result,
+            }
+
+        response = raw_result.get("response", raw_result)
+        if isinstance(response, str):
+            try:
+                response = json.loads(response)
+            except Exception:
+                response = {}
+
+        if isinstance(response, dict) and isinstance(response.get("response"), str):
+            try:
+                response["response"] = json.loads(response["response"])
+            except Exception:
+                response["response"] = {}
+
+        inner = response.get("response", response) if isinstance(response, dict) else {}
+        if isinstance(inner, str):
+            try:
+                inner = json.loads(inner)
+            except Exception:
+                inner = {}
+
+        data = inner.get("data", {}) if isinstance(inner, dict) else {}
+        if isinstance(data, str):
+            try:
+                data = json.loads(data)
+            except Exception:
+                data = {}
+
+        statuses = data.get("statuses", []) if isinstance(data, dict) else []
+
+        parsed_orders = []
+        tp_oid = None
+        sl_oid = None
+
+        for idx, kind in enumerate(order_kinds):
+            s = statuses[idx] if idx < len(statuses) else {}
+            item = {"kind": kind, "status": "unknown", "oid": None}
+
+            if "resting" in s:
+                oid = s["resting"].get("oid")
+                item = {"kind": kind, "status": "resting", "oid": oid}
+            elif "filled" in s:
+                item = {
+                    "kind": kind,
+                    "status": "filled",
+                    "oid": None,
+                    "total_sz": float(s["filled"].get("totalSz", 0) or 0),
+                    "avg_px": float(s["filled"].get("avgPx", 0) or 0),
+                }
+            elif "error" in s:
+                item = {"kind": kind, "status": "error", "error": s["error"], "oid": None}
+
+            if kind == "tp":
+                tp_oid = item.get("oid")
+            elif kind == "sl":
+                sl_oid = item.get("oid")
+
+            parsed_orders.append(item)
+
+        return {
+            "status": "ok",
+            "grouping": grouping,
+            "tp_oid": tp_oid,
+            "sl_oid": sl_oid,
+            "orders": parsed_orders,
+            "raw": raw_result,
+        }
 
     def _parse_order_response(self, result: dict) -> dict:
         if result.get("status") != "ok":
@@ -695,21 +949,22 @@ class HyperliquidClient:
                 response = json.loads(response)
             except (json.JSONDecodeError, TypeError):
                 response = {}
+
         data = response.get("data", {}) if isinstance(response, dict) else {}
         if isinstance(data, str):
             try:
                 data = json.loads(data)
             except (json.JSONDecodeError, TypeError):
                 data = {}
-        statuses = data.get("statuses", [])
 
+        statuses = data.get("statuses", [])
         if not statuses:
             return {"status": "ok", "oid": None, "filled": False}
 
         s = statuses[0]
         if "resting" in s:
             return {"status": "ok", "oid": s["resting"]["oid"], "filled": False}
-        elif "filled" in s:
+        if "filled" in s:
             return {
                 "status": "ok",
                 "oid": None,
@@ -717,7 +972,7 @@ class HyperliquidClient:
                 "total_sz": float(s["filled"].get("totalSz", 0)),
                 "avg_px": float(s["filled"].get("avgPx", 0)),
             }
-        elif "error" in s:
+        if "error" in s:
             raise HyperliquidClientError(f"Erreur ordre: {s['error']}")
 
         return {"status": "ok", "oid": None, "filled": False}
@@ -732,17 +987,19 @@ class HyperliquidClient:
                 response = json.loads(response)
             except (json.JSONDecodeError, TypeError):
                 raise HyperliquidClientError(f"Réponse bulk non-parsable: {response[:200]}")
+
         data = response.get("data", {}) if isinstance(response, dict) else {}
         if isinstance(data, str):
             try:
                 data = json.loads(data)
             except (json.JSONDecodeError, TypeError):
                 data = {}
-        statuses = data.get("statuses", [])
 
+        statuses = data.get("statuses", [])
         results = []
         errors_count = 0
         first_error = None
+
         for s in statuses:
             if "resting" in s:
                 results.append({"status": "ok", "oid": s["resting"]["oid"], "filled": False})
@@ -771,4 +1028,5 @@ class HyperliquidClient:
                 len(statuses),
                 first_error,
             )
+
         return results

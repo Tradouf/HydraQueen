@@ -19,14 +19,14 @@ class AgentScalper(BaseAgent):
     def __init__(self, memory: SharedMemory) -> None:
         super().__init__("scalper", memory)
         self.default_leverage = float(getattr(SETTINGS, "DEFAULT_LEVERAGE", 3) or 3)
-        self.tp_pnl_pct = float(getattr(SETTINGS, "SCALP_TP_PNL_PCT", 0.012) or 0.012)
-        self.sl_pnl_pct = float(getattr(SETTINGS, "SCALP_SL_PNL_PCT", 0.008) or 0.008)
-        self.min_sl_pct = 0.0020
-        self.max_sl_pct = 0.0080
-        self.min_tp_pct = 0.0025
-        self.max_tp_pct = 0.00800
-        self.ratio_min = 1.20
-        self.ratio_max = 2.50
+        self.tp_pnl_pct = float(getattr(SETTINGS, "SCALP_TP_PNL_PCT", 0.12) or 0.12)
+        self.sl_pnl_pct = float(getattr(SETTINGS, "SCALP_SL_PNL_PCT", 0.08) or 0.08)
+        self.min_sl_pct = 0.0010
+        self.max_sl_pct = 0.010
+        self.min_tp_pct = 0.0015
+        self.max_tp_pct = 0.01200
+        self.ratio_min = 1.10
+        self.ratio_max = 3.50
 
     def _safe_parse(self, raw) -> Optional[Dict]:
         if raw is None:
@@ -67,32 +67,65 @@ class AgentScalper(BaseAgent):
             return {"entry": round(entry, 8), "sl": round(entry + sl_dist, 8), "tp": round(entry - tp_dist, 8)}
         return {"entry": 0.0, "sl": 0.0, "tp": 0.0}
 
-    def _normalize(self, side: str, entry: float, sl: float, tp: float, atr: float, leverage: float) -> Optional[Dict]:
-        if entry <= 0 or sl <= 0 or tp <= 0:
+    def _normalize(
+        self,
+        side: str,
+        entry: float,
+        sl: float,
+        tp: float,
+        atr: float,
+        leverage: float,
+    ) -> Optional[Dict]:
+        if entry <= 0:
             return None
+
         side = (side or "").lower()
-        if side == "buy":
-            if not (sl < entry < tp):
-                return None
-            raw_sl_dist = entry - sl
-            raw_tp_dist = tp - entry
-        elif side == "sell":
-            if not (tp < entry < sl):
-                return None
-            raw_sl_dist = sl - entry
-            raw_tp_dist = entry - tp
-        else:
+        if side not in ("buy", "sell"):
             return None
+
+        sl = float(sl or 0)
+        tp = float(tp or 0)
+
+        valid_geom = False
+        raw_sl_dist = 0.0
+        raw_tp_dist = 0.0
+
+        if sl > 0 and tp > 0:
+            if side == "buy" and sl < entry < tp:
+                valid_geom = True
+                raw_sl_dist = entry - sl
+                raw_tp_dist = tp - entry
+            elif side == "sell" and tp < entry < sl:
+                valid_geom = True
+                raw_sl_dist = sl - entry
+                raw_tp_dist = entry - tp
+
+        if not valid_geom:
+            raw_sl_dist = entry * self._target_sl_price_pct(leverage)
+            raw_tp_dist = entry * self._target_tp_price_pct(leverage)
+
         if raw_sl_dist <= 0:
             return None
+
         sl_dist = self._clamp_sl_dist(entry, raw_sl_dist, atr)
+
         target_tp_dist = entry * self._target_tp_price_pct(leverage)
         tp_floor = max(entry * self.min_tp_pct, sl_dist * self.ratio_min, target_tp_dist)
         tp_cap = min(entry * self.max_tp_pct, sl_dist * self.ratio_max)
         tp_dist = tp_floor if tp_cap < tp_floor else min(max(raw_tp_dist, tp_floor), tp_cap)
+
         return self._build_prices_from_distances(side, entry, sl_dist, tp_dist)
 
-    def decide(self, symbol: str, side: str, technical: Dict, regime: Dict, consensus: Dict, orderbook: Optional[Dict] = None) -> Dict:
+    def decide(
+    self,
+    symbol: str,
+    side: str,
+    technical: Dict,
+    regime: Dict,
+    consensus: Dict,
+    orderbook: Optional[Dict] = None,
+    leverage: Optional[float] = None,
+) -> Dict:
         ind = technical.get("indicators", {}) if isinstance(technical, dict) else {}
         price = float(ind.get("price", 0) or technical.get("price", 0) or 0)
         atr = float(ind.get("atr", 0) or 0)
@@ -104,7 +137,12 @@ class AgentScalper(BaseAgent):
         spreadpct = float(ob.get("spread_pct", 0) or 0)
         is_liquid = bool(ob.get("is_liquid_enough", True))
         book_entry = float(ob.get("recommended_entry_price", price) or price)
-
+        effective_leverage = float(
+            leverage
+            or getattr(SETTINGS, "MAX_LEVERAGE", None)
+            or self.default_leverage
+            or 3.0
+        )
         if price <= 0:
             return self._neutral_result("prix indisponible")
 
@@ -153,14 +191,70 @@ class AgentScalper(BaseAgent):
         )
 
         atr_pct = (atr / price * 100.0) if atr > 0 else 0.0
-        tp_price_pct = self._target_tp_price_pct(self.default_leverage) * 100.0
-        sl_price_pct = self._target_sl_price_pct(self.default_leverage) * 100.0
+        tp_price_pct = self._target_tp_price_pct(effective_leverage) * 100.0
+        sl_price_pct = self._target_sl_price_pct(effective_leverage) * 100.0
 
-        system = (
-            "Tu es un agent scalper crypto autonome. Le side est impose. "
-            "Tu dois proposer UNIQUEMENT des prix coherents d entree, SL et TP. "
-            "Reponds UNIQUEMENT en JSON strict avec entryprice, slprice, tpprice, confidence, reason."
-        )
+        system = """
+        Tu es un agent scalper crypto professionnel de niveau prop desk.
+
+        Le side est IMPOSE et ne doit jamais être changé.
+
+        Ta mission est de proposer UNIQUEMENT un setup exécutable immédiatement, avec des prix strictement cohérents pour :
+        - entryprice
+        - slprice
+        - tpprice
+        - confidence
+        - reason
+
+        REGLES ABSOLUES DE GEOMETRIE :
+        - Si side = "buy" :
+            - slprice doit être strictement inférieur à entryprice
+            - tpprice doit être strictement supérieur à entryprice
+            - géométrie obligatoire : slprice < entryprice < tpprice
+
+        - Si side = "sell" :
+            - tpprice doit être strictement inférieur à entryprice
+            - slprice doit être strictement supérieur à entryprice
+            - géométrie obligatoire : tpprice < entryprice < slprice
+
+        INTERDICTIONS ABSOLUES :
+        - Ne jamais inverser SL et TP
+        - Ne jamais mettre slprice = entryprice
+        - Ne jamais mettre tpprice = entryprice
+        - Ne jamais retourner un prix négatif ou nul
+        - Ne jamais modifier le side imposé
+        - Ne jamais produire un setup géométriquement invalide
+
+        METHODE OBLIGATOIRE :
+        1. Lire le side imposé
+        2. Choisir une entryprice réaliste et proche du prix courant
+        3. Définir une distance de stop cohérente
+        4. Définir une distance de take profit cohérente
+        5. Construire les prix autour de l’entrée :
+            - buy  => slprice = entryprice - distance_stop ; tpprice = entryprice + distance_tp
+            - sell => slprice = entryprice + distance_stop ; tpprice = entryprice - distance_tp
+        6. Vérifier mentalement la géométrie finale avant de répondre
+        7. Si une seule règle est violée, retourner un setup invalide nul
+
+        FALLBACK OBLIGATOIRE SI LE SETUP N'EST PAS CLAIR OU PAS VALIDE :
+        {"entryprice":0,"slprice":0,"tpprice":0,"confidence":0,"reason":"invalid setup"}
+
+        FORMAT DE SORTIE :
+        - Réponds UNIQUEMENT en JSON strict
+        - Aucun texte hors JSON
+        - Aucune explication
+        - Aucune balise markdown
+
+        SCHEMA JSON EXACT :
+        {
+        "entryprice": <float>,
+        "slprice": <float>,
+        "tpprice": <float>,
+        "confidence": <float entre 0 et 1>,
+        "reason": "<string court>"
+        }
+        """.strip()
+
         user = "\n".join([
             f"Symbole: {symbol}",
             f"Side impose: {side}",
@@ -174,7 +268,7 @@ class AgentScalper(BaseAgent):
             f"Spread: {spreadpct:.3%}",
             f"Liquide: {is_liquid}",
             f"Regime: trend={regime.get('trend','?')} vol={regime.get('volatility','?')} risk={regime.get('risk','?')}",
-            f"Levier: {self.default_leverage:.1f}x | TP cible: +{self.tp_pnl_pct*100:.2f}% | SL cible: -{self.sl_pnl_pct*100:.2f}%",
+            f"Levier: {effective_leverage:.1f}x | TP cible: +{self.tp_pnl_pct*100:.2f}% | SL cible: -{self.sl_pnl_pct*100:.2f}%",
             f"Distance TP prix: {tp_price_pct:.3f}% | Distance SL prix: {sl_price_pct:.3f}%",
             f"Slope multi-horizon: {slope_multi_horizon} (score={slope_alignment_score:.3f})",
             f"Micro trend: {micro_trend}",
@@ -184,7 +278,9 @@ class AgentScalper(BaseAgent):
             f"Transition risk: {hmm_transition_risk:.3f}",
             f"Orderbook imbalance: {ob_imbalance:.3f}",
             "Scalp court terme. Pas de texte hors JSON.",
-            '{"entryprice": 100.0, "slprice": 99.73, "tpprice": 100.4, "confidence": 0.63, "reason": "scalp"}'
+            '{"entryprice": 100.0, "slprice": 99.73, "tpprice": 100.4, "confidence": 0.63, "reason": "scalp_buy_example"}',
+            '{"entryprice": 100.0, "slprice": 100.4, "tpprice": 99.73, "confidence": 0.63, "reason": "scalp_sell_example"}',
+
         ])
 
         raw = None
@@ -193,6 +289,9 @@ class AgentScalper(BaseAgent):
         except Exception as e:
             logger.warning("SCALPER %s LLM error: %r", symbol, e)
             return self._neutral_result("llm_error")
+        
+        # ICI : log de la réponse brute du LLM
+        logger.info("SCALPER RAW %s %r", symbol, raw)
 
         parsed = self._safe_parse(raw)
         if not parsed:
@@ -205,10 +304,22 @@ class AgentScalper(BaseAgent):
         confidence = float(parsed.get("confidence", cons_conf) or cons_conf)
         reason = str(parsed.get("reason", "") or "")[:300]
 
-        norm = self._normalize(side=side, entry=entry, sl=sl, tp=tp, atr=atr, leverage=self.default_leverage)
+        norm = self._normalize(
+            side=side,
+            entry=entry,
+            sl=sl,
+            tp=tp,
+            atr=atr,
+            leverage=effective_leverage,
+        )
         if not norm:
             logger.info("SCALPER %s INVALID_PRICES %s entry=%.6f sl=%.6f tp=%.6f", symbol, side.upper(), entry, sl, tp)
             return self._neutral_result("llm_invalid_prices")
+        
+        logger.info(
+        "SCALPER NORM %s %s entry=%.6f sl=%.6f tp=%.6f",
+        symbol, side.upper(), norm["entry"], norm["sl"], norm["tp"],
+        )
 
         result = {
             "entry": norm["entry"], "sl": norm["sl"], "tp": norm["tp"],
@@ -217,9 +328,9 @@ class AgentScalper(BaseAgent):
         }
 
         move_tp = abs(result["tp"] - result["entry"])
-        roe_tp = (move_tp / result["entry"] * self.default_leverage) if result["entry"] > 0 else 0.0
+        roe_tp = (move_tp / result["entry"] * effective_leverage) if result["entry"] > 0 else 0.0
         move_sl = abs(result["entry"] - result["sl"])
-        roe_sl = (move_sl / result["entry"] * self.default_leverage) if result["entry"] > 0 else 0.0
+        roe_sl = (move_sl / result["entry"] * effective_leverage) if result["entry"] > 0 else 0.0
 
         logger.info(
             "SCALPER %s ENTER %s entry=%.6f sl=%.6f tp=%.6f | pnl_tp=%.2f%% pnl_sl=%.2f%% conf=%.2f %s",

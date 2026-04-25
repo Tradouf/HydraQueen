@@ -6,6 +6,7 @@ pour le projet SalleDesMarches.
 from __future__ import annotations
 
 import json
+import logging
 import time
 import requests
 from pathlib import Path
@@ -20,7 +21,10 @@ from exchanges.base import (
     OrderResult,
     Position,
 )
+
 from hyperliquid_client import HyperliquidClient, HyperliquidClientError
+
+logger = logging.getLogger("sdm.exchange.hyperliquid")
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 HL_CONFIG_PATH = ROOT_DIR / "hl_config.json"
@@ -60,6 +64,7 @@ class HyperliquidExchangeClient(ExchangeClient):
         universe = meta.get("meta", {}).get("universe", [])
         ctxs = meta.get("asset_ctxs", [])
         markets: List[Dict[str, Any]] = []
+
         for i, u in enumerate(universe):
             coin = u.get("name")
             ctx = ctxs[i] if i < len(ctxs) else {}
@@ -132,7 +137,7 @@ class HyperliquidExchangeClient(ExchangeClient):
                 for c in raw
             ]
         except Exception as e:
-            print(f"[get_ohlcv] Erreur pour {symbol}/{interval}: {e}")
+            logger.warning("[get_ohlcv] Erreur pour %s/%s: %r", symbol, interval, e)
             return []
 
     def get_positions(self) -> List[Position]:
@@ -140,6 +145,7 @@ class HyperliquidExchangeClient(ExchangeClient):
             raw_positions = self._client.get_positions(coin=None)
         except HyperliquidClientError:
             return []
+
         return [
             Position(
                 symbol=p.get("coin", ""),
@@ -157,6 +163,7 @@ class HyperliquidExchangeClient(ExchangeClient):
             account_value = self._client.get_account_value()
         except HyperliquidClientError:
             return []
+
         return [
             Balance(
                 asset="USDT",
@@ -165,6 +172,42 @@ class HyperliquidExchangeClient(ExchangeClient):
                 raw={"account_value_usdt": account_value},
             )
         ]
+
+    def place_tpsl_native(
+        self,
+        symbol: str,
+        side: str,
+        qty: float,
+        entry: float,
+        tp: float | None,
+        sl: float,
+    ) -> dict:
+        """
+        Crée les TP/SL natifs pour une position existante.
+
+        Si tp est None -> SL-only natif.
+        Sinon -> TP+SL via primitive positionTpsl.
+        """
+        is_long = side.lower() == "buy"
+        coin = symbol
+
+        # Pas de TP -> SL-only natif
+        if tp is None or tp <= 0:
+            return self._client.place_sl_only(
+                coin=coin,
+                is_long=is_long,
+                sz=float(qty),
+                sl_price=float(sl),
+            )
+
+        # TP+SL natifs
+        return self._client.place_position_tpsl(
+            coin=coin,
+            is_long=is_long,
+            sz=float(qty),
+            tp_price=float(tp),
+            sl_price=float(sl),
+        )
 
     def place_order(self, req: OrderRequest) -> OrderResult:
         is_buy = req.side.lower() == "buy"
@@ -177,11 +220,7 @@ class HyperliquidExchangeClient(ExchangeClient):
                     is_cross=False,
                 )
             except Exception as e:
-                import logging
-
-                logging.getLogger("sdm.exchange").warning(
-                    "update_leverage %s x%s: %s", req.symbol, req.leverage, e
-                )
+                logger.warning("update_leverage %s x%s: %s", req.symbol, req.leverage, e)
 
         if req.order_type == "market":
             limit_px = float(req.price or 0)
@@ -234,9 +273,7 @@ class HyperliquidExchangeClient(ExchangeClient):
         try:
             open_orders = self._client.get_open_orders(coin=None)
         except HyperliquidClientError as e:
-            return CancelResult(
-                order_id=order_id, success=False, raw={"error": str(e)}
-            )
+            return CancelResult(order_id=order_id, success=False, raw={"error": str(e)})
 
         oid_int: Optional[int] = None
         target_coin: Optional[str] = None
@@ -260,26 +297,216 @@ class HyperliquidExchangeClient(ExchangeClient):
         ok = self._client.cancel_order(target_coin, oid_int)
         return CancelResult(order_id=order_id, success=ok, raw={"coin": target_coin})
 
+    def modify_stop_trigger_order(
+        self,
+        order_id: str,
+        symbol: str,
+        side_close: str,
+        qty: float,
+        trigger_price: float,
+    ) -> bool:
+        try:
+            oid_int = int(order_id)
+        except Exception:
+            logger.warning("modify_stop_trigger_order: oid invalide %r", order_id)
+            return False
+
+        is_buy = str(side_close).lower() == "buy"
+
+        try:
+            ok = self._client.modify_order(
+                coin=symbol,
+                oid=oid_int,
+                is_buy=is_buy,
+                sz=float(qty),
+                trigger_px=float(trigger_price),
+                order_type="sl",
+                reduce_only=True,
+            )
+            if ok:
+                logger.info(
+                    "modify_stop_trigger_order OK %s %s oid=%s qty=%.6f trigger=%.8f",
+                    symbol,
+                    side_close,
+                    order_id,
+                    float(qty),
+                    float(trigger_price),
+                )
+            else:
+                logger.warning(
+                    "modify_stop_trigger_order NOK %s %s oid=%s qty=%.6f trigger=%.8f",
+                    symbol,
+                    side_close,
+                    order_id,
+                    float(qty),
+                    float(trigger_price),
+                )
+            return bool(ok)
+        except Exception as e:
+            logger.warning(
+                "modify_stop_trigger_order failed %s %s oid=%s trigger=%.8f: %r",
+                symbol,
+                side_close,
+                order_id,
+                float(trigger_price),
+                e,
+            )
+            return False
+
     def get_candles(self, symbol: str, interval: str = "1h", limit: int = 50) -> list:
         try:
             return self._client.get_candles(symbol, interval=interval, limit=limit)
         except Exception:
             return []
 
-    def place_tpsl_native(
+    def place_position_tpsl(
         self,
-        symbol: str,
-        side: str,
-        qty: float,
-        entry_price: float,
-        tp_price: float,
+        coin: str,
+        is_long: bool,
+        sz: float,
+        tp_price: float | None,
         sl_price: float,
-    ) -> JsonDict:
-        is_long = side.lower() == "buy"
-        return self._client.place_position_tpsl(
-            coin=symbol,
-            is_long=is_long,
-            sz=float(qty),
-            tp_price=float(tp_price),
-            sl_price=float(sl_price),
+    ) -> dict:
+        self._require_exchange()
+
+        sz_decimals = self.get_sz_decimals(coin)
+        sz = math.floor(float(sz) * 10**sz_decimals) / 10**sz_decimals
+        if sz <= 0:
+            raise HyperliquidClientError(f"Taille TPSL invalide: {sz}")
+
+        sl_price = self.format_price(float(sl_price), sz_decimals)
+        tp_price_fmt = None if tp_price is None else self.format_price(float(tp_price), sz_decimals)
+
+        asset_index = self._get_asset_index(coin)
+        exit_is_buy = not is_long
+
+        orders = []
+        order_kinds = []
+
+        if tp_price_fmt is not None and tp_price_fmt > 0:
+            orders.append(
+                {
+                    "a": asset_index,
+                    "b": exit_is_buy,
+                    "p": str(tp_price_fmt),
+                    "s": str(sz),
+                    "r": True,
+                    "t": {
+                        "trigger": {
+                            "isMarket": True,
+                            "triggerPx": str(tp_price_fmt),
+                            "tpsl": "tp",
+                        },
+                    },
+                }
+            )
+            order_kinds.append("tp")
+
+        orders.append(
+            {
+                "a": asset_index,
+                "b": exit_is_buy,
+                "p": str(sl_price),
+                "s": str(sz),
+                "r": True,
+                "t": {
+                    "trigger": {
+                        "isMarket": True,
+                        "triggerPx": str(sl_price),
+                        "tpsl": "sl",
+                    },
+                },
+            }
+        )
+        order_kinds.append("sl")
+
+        action = {
+            "type": "order",
+            "orders": orders,
+            "grouping": "positionTpsl",
+        }
+
+        for method_name in ("post_action", "_post_action", "bulk_orders"):
+            method = getattr(self.exchange, method_name, None)
+
+            if method_name in ("post_action", "_post_action") and callable(method):
+                try:
+                    logger.info(
+                        "Envoi TPSL natif positionTpsl %s sz=%.6f tp=%s sl=%.6f",
+                        coin,
+                        sz,
+                        f"{tp_price_fmt:.6f}" if tp_price_fmt is not None else "None",
+                        sl_price,
+                    )
+                    raw_result = method(action)
+                    return self._parse_position_tpsl_response(
+                        raw_result=raw_result,
+                        order_kinds=order_kinds,
+                        grouping="positionTpsl",
+                    )
+                except Exception as e:
+                    logger.warning("Échec %s pour positionTpsl: %s", method_name, e)
+
+            if method_name == "bulk_orders" and callable(method):
+                try:
+                    logger.info(
+                        "Fallback bulk_orders TP/SL %s sz=%.6f tp=%s sl=%.6f",
+                        coin,
+                        sz,
+                        f"{tp_price_fmt:.6f}" if tp_price_fmt is not None else "None",
+                        sl_price,
+                    )
+
+                    fallback_orders = []
+                    fallback_kinds = []
+
+                    if tp_price_fmt is not None and tp_price_fmt > 0:
+                        fallback_orders.append(
+                            {
+                                "coin": coin,
+                                "is_buy": exit_is_buy,
+                                "sz": sz,
+                                "limit_px": tp_price_fmt,
+                                "order_type": {
+                                    "trigger": {
+                                        "isMarket": True,
+                                        "triggerPx": tp_price_fmt,
+                                        "tpsl": "tp",
+                                    }
+                                },
+                                "reduce_only": True,
+                            }
+                        )
+                        fallback_kinds.append("tp")
+
+                    fallback_orders.append(
+                        {
+                            "coin": coin,
+                            "is_buy": exit_is_buy,
+                            "sz": sz,
+                            "limit_px": sl_price,
+                            "order_type": {
+                                "trigger": {
+                                    "isMarket": True,
+                                    "triggerPx": sl_price,
+                                    "tpsl": "sl",
+                                }
+                            },
+                            "reduce_only": True,
+                        }
+                    )
+                    fallback_kinds.append("sl")
+
+                    raw_result = method(fallback_orders)
+                    wrapped = {"status": "ok", "response": raw_result}
+                    return self._parse_position_tpsl_response(
+                        raw_result=wrapped,
+                        order_kinds=fallback_kinds,
+                        grouping="fallback",
+                    )
+                except Exception as e:
+                    logger.warning("Échec fallback bulk_orders TPSL: %s", e)
+
+        raise HyperliquidClientError(
+            "Aucune primitive SDK disponible pour envoyer les TP/SL natifs"
         )
